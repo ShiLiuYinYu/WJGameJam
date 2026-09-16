@@ -1,0 +1,16 @@
+{
+    "name": "WJ.Levels",
+    "rootNamespace": "WJ.Levels",
+    "references": [
+        "WJ.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

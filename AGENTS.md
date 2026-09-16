@@ -1,0 +1,41 @@
+# AGENTS.md — WJ
+
+Unity 6 (URP 2D) 模拟经营游戏：卖水果拼盘，水果拼成的形状影响售价，含多关卡与存档读档。
+当前为**骨架阶段**：主菜单场景 + 营业场景 + 通用设置面板（BGM 音量）。
+
+## 技术栈
+
+Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.19.0（`activeInputHandler = Both`）· C# 9
+程序集：`WJ.Core` / `WJ.Data` / `WJ.Audio` / `WJ.Levels` / `WJ.Gameplay` / `WJ.UI` / `WJ.Editor`
+
+## 必读文档
+
+- `Assets/doc/rule/program/运行流程.md` — 启动顺序、场景流转时序、模块调用链、存档拟定流程（**改代码前先看这个**）
+- `Assets/doc/rule/program/架构规范.md` — 分层与依赖方向、单例/服务、UI 分层、编辑器工具链
+- `Assets/doc/rule/program/目录结构组织.md` — 目录、命名、包划分
+- `Assets/doc/rule/program/程序规范文档.md` — 提交规范、编码规范、MCP 配置、校验流程
+- `Assets/doc/f1.md` — 需求速记
+
+## 硬约束
+
+- 依赖只能沿 `Core ← Data/Audio/Levels ← Gameplay ← UI` 自上而下，禁止反向引用与循环依赖
+- 场景名只引用 `WJ.Core.SceneNames` 常量；场景切换只走 `WJ.Core.SceneFlow`，UI 不直接调 `SceneManager`
+- **不要手改** `Assets/Scenes/*.unity` 和 `Assets/Prefabs/UI/*.prefab` 的 UI 结构 —— 它们由 `WJ/Setup/3. 生成场景与预制体` 覆盖重建，手改必丢。要改就改 `Assets/Scripts/Editor/WjSceneBuilder.cs` 再重新生成
+- 新增脚本先定归属：目录 = `.asmdef` = 命名空间 `WJ.<模块>`
+- 公开类型/公开成员必须有中文 XML 注释；注释统一中文
+- 文件 UTF-8（无 BOM）、行尾 CRLF、4 空格缩进
+
+## 验证方式（改完必做）
+
+1. `refresh_unity(compile="request", scope="all", wait_for_ready=true)`，再 `read_console(types=["error","warning"], format="detailed")` —— 必须 0 error
+2. 涉及场景/UI：`manage_editor(action="play")` → 截图 → `manage_editor(action="stop")`
+   （**编辑态截图拍不到 Screen Space Overlay 的 UI**，必须进 Play 模式）
+3. 涉及场景流转：完整走一遍 主菜单 → 开始营业 → 结束营业 → 主菜单
+
+## 常见坑
+
+- `SettingsPanel` 首次 `Open()`：必须**先**置 `opened = true` **再** `SetActive(true)`，否则会被随后触发的 `Awake` 立刻收起
+- `FindObjectsByType` 默认不含非激活对象，要取到设置面板需 `FindObjectsInactive.Include`
+- MCP `execute_code` 默认 codedom 编译器（**仅 C# 6**），不能用 C# 7+ 语法
+- MCP 配置仅在 opencode 启动时加载；Unity 侧需 `Window > MCP for Unity` 启动 HTTP 服务（端口 8080）
+- 中文字体依赖 `Assets/TextMesh Pro/`（TMP 基础资源）+ `Assets/Art/Fonts/Deng SDF.asset`，缺失会显示方块

@@ -1,0 +1,26 @@
+{
+    "name": "WJ.Editor",
+    "rootNamespace": "WJ.EditorTools",
+    "references": [
+        "WJ.Core",
+        "WJ.Data",
+        "WJ.Audio",
+        "WJ.Levels",
+        "WJ.Gameplay",
+        "WJ.UI",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.TextMeshPro.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

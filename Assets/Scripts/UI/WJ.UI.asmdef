@@ -1,0 +1,21 @@
+{
+    "name": "WJ.UI",
+    "rootNamespace": "WJ.UI",
+    "references": [
+        "WJ.Core",
+        "WJ.Data",
+        "WJ.Gameplay",
+        "WJ.Levels",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

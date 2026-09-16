@@ -1,0 +1,17 @@
+{
+    "name": "WJ.Audio",
+    "rootNamespace": "WJ.Audio",
+    "references": [
+        "WJ.Core",
+        "WJ.Data"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+    "name": "WJ.Gameplay",
+    "rootNamespace": "WJ.Gameplay",
+    "references": [
+        "WJ.Core",
+        "WJ.Levels"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
