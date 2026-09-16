@@ -28,6 +28,13 @@ namespace WJ.EditorTools
         private static readonly Color NeutralColor = new Color(0.33f, 0.39f, 0.45f, 1f);
         private static readonly Color TextColor = new Color(0.96f, 0.96f, 0.96f, 1f);
         private static readonly Color MutedTextColor = new Color(0.72f, 0.78f, 0.83f, 1f);
+        private static readonly Color InventoryColor = new Color(0.16f, 0.20f, 0.24f, 1f);
+        private static readonly Color PlatterColor = new Color(0.13f, 0.17f, 0.20f, 1f);
+        private static readonly Color PlateColor = new Color(0.24f, 0.29f, 0.34f, 1f);
+        private static readonly Color DragLabelColor = new Color(0.12f, 0.14f, 0.16f, 0.92f);
+
+        private const float SlotSize = 140f;
+        private const float FruitSize = 120f;
 
         private static TMP_FontAsset fontAsset;
 
@@ -120,22 +127,138 @@ namespace WJ.EditorTools
 
             var canvas = CreateCanvas("Canvas");
 
+            // 全屏输入区：统一接收点击，再按指针所在区域分发（放在最底层）
+            var inputCatcher = NewUiObject("InputCatcher", canvas.transform);
+            inputCatcher.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
+            Stretch(Rect(inputCatcher));
+            var controller = inputCatcher.AddComponent<FruitInteractionController>();
+
+            // 左：物品栏（占屏幕 1/4）
+            var inventoryRoot = NewUiObject("InventoryPanel", canvas.transform);
+            var inventoryView = BuildInventoryPanel(inventoryRoot);
+
+            // 右：拼果盘（占屏幕 3/4）
+            var platterRoot = NewUiObject("PlatterPanel", canvas.transform);
+            var platterView = BuildPlatterPanel(platterRoot);
+
+            // 跟随鼠标的水果图标（位于物品栏/拼果盘之上）
+            var dragLayer = NewUiObject("DragLayer", canvas.transform);
+            Stretch(Rect(dragLayer));
+
+            var dragIcon = NewUiObject("DragIcon", dragLayer.transform);
+            var dragImage = dragIcon.AddComponent<Image>();
+            dragImage.raycastTarget = false;
+            Place(Rect(dragIcon), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(FruitSize, FruitSize));
+
+            var dragLabel = CreateLabel("NameLabel", dragIcon.transform, string.Empty, 38f, TextAlignmentOptions.Center);
+            Stretch(Rect(dragLabel.gameObject));
+            dragLabel.color = DragLabelColor;
+            dragIcon.SetActive(false);
+
+            // 右上角：设置按钮 + 营业状态
             var settingsButton = CreateButton("SettingsButton", canvas.transform, "设置", NeutralColor, new Vector2(180f, 60f), 30f);
-            Place(Rect(settingsButton.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -24f), new Vector2(180f, 60f));
+            Place(Rect(settingsButton.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(180f, 60f));
 
-            var statusLabel = CreateLabel("StatusLabel", canvas.transform, "营业中", 34f, TextAlignmentOptions.Left);
-            Place(Rect(statusLabel.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(24f, -100f), new Vector2(700f, 56f));
-
-            var centerHint = CreateLabel("CenterHint", canvas.transform, "营业场景（玩法待实现）", 40f, TextAlignmentOptions.Center);
-            centerHint.color = MutedTextColor;
-            Place(Rect(centerHint.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1200f, 80f));
+            var statusLabel = CreateLabel("StatusLabel", canvas.transform, "营业中", 34f, TextAlignmentOptions.Right);
+            Place(Rect(statusLabel.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -100f), new Vector2(700f, 56f));
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
+
+            SetReference(controller, "inventoryView", inventoryView);
+            SetReference(controller, "platterView", platterView);
+            SetReference(controller, "dragIcon", Rect(dragIcon));
+            SetReference(controller, "dragIconImage", dragImage);
+            SetReference(controller, "dragIconLabel", dragLabel);
+            SetReference(controller, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
 
             var screen = canvas.gameObject.AddComponent<GameScreen>();
             SetReference(screen, "settingsButton", settingsButton);
             SetReference(screen, "statusLabel", statusLabel);
             SetReference(screen, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
+            SetReference(screen, "fruitController", controller);
+        }
+
+        // ------------------------------------------------------- 物品栏 / 拼果盘
+
+        private static InventoryView BuildInventoryPanel(GameObject root)
+        {
+            var background = root.AddComponent<Image>();
+            background.color = InventoryColor;
+            background.raycastTarget = false;
+
+            Anchor(Rect(root), new Vector2(0f, 0f), new Vector2(0.25f, 1f));
+
+            var title = CreateLabel("TitleLabel", root.transform, "物品栏", 42f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(400f, 60f));
+
+            var slotContainer = NewUiObject("SlotContainer", root.transform);
+            Place(Rect(slotContainer), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(360f, 720f));
+
+            var layout = slotContainer.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 24f;
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+
+            var fruits = FruitCatalog.Fruits;
+            for (int i = 0; i < fruits.Count; i++)
+            {
+                CreateInventorySlot(slotContainer.transform, fruits[i].Id);
+            }
+
+            var view = root.AddComponent<InventoryView>();
+            SetReference(view, "slotContainer", Rect(slotContainer));
+            return view;
+        }
+
+        private static void CreateInventorySlot(Transform parent, string fruitId)
+        {
+            var slot = NewUiObject("Slot_" + fruitId, parent);
+            Rect(slot).sizeDelta = new Vector2(SlotSize, SlotSize);
+
+            var icon = slot.AddComponent<Image>();
+            icon.color = NeutralColor;
+            icon.raycastTarget = false;
+
+            var nameLabel = CreateLabel("NameLabel", slot.transform, string.Empty, 30f, TextAlignmentOptions.Center);
+            Stretch(Rect(nameLabel.gameObject));
+            nameLabel.color = DragLabelColor;
+            nameLabel.fontStyle = FontStyles.Bold;
+
+            var countLabel = CreateLabel("CountLabel", slot.transform, "0", 30f, TextAlignmentOptions.BottomRight);
+            Place(Rect(countLabel.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-8f, 6f), new Vector2(64f, 36f));
+            countLabel.color = DragLabelColor;
+            countLabel.fontStyle = FontStyles.Bold;
+
+            var slotView = slot.AddComponent<InventorySlotView>();
+            SetReference(slotView, "icon", icon);
+            SetReference(slotView, "nameLabel", nameLabel);
+            SetReference(slotView, "countLabel", countLabel);
+        }
+
+        private static PlatterView BuildPlatterPanel(GameObject root)
+        {
+            var background = root.AddComponent<Image>();
+            background.color = PlatterColor;
+            background.raycastTarget = false;
+
+            Anchor(Rect(root), new Vector2(0.25f, 0f), new Vector2(1f, 1f));
+
+            var title = CreateLabel("TitleLabel", root.transform, "拼果盘", 42f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(500f, 60f));
+
+            var plate = NewUiObject("Plate", root.transform);
+            var plateImage = plate.AddComponent<Image>();
+            plateImage.color = PlateColor;
+            plateImage.raycastTarget = false;
+            Place(Rect(plate), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(1100f, 760f));
+
+            var view = root.AddComponent<PlatterView>();
+            SetReference(view, "plateRect", Rect(plate));
+            SetReference(view, "fruitFont", fontAsset);
+            return view;
         }
 
         // ------------------------------------------------------------ 设置面板
@@ -246,6 +369,14 @@ namespace WJ.EditorTools
         {
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private static void Anchor(RectTransform rect, Vector2 anchorMin, Vector2 anchorMax)
+        {
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
         }

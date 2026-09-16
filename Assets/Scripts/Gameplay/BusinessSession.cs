@@ -21,9 +21,13 @@ namespace WJ.Gameplay
         /// <summary>当前关卡定义，未配置时返回 null。</summary>
         public LevelDefinition CurrentLevel => LevelCatalog.Get(currentLevelId);
 
+        /// <summary>本次营业的物品栏状态（进入场景时按水果目录初始化）。</summary>
+        public FruitInventory Inventory { get; private set; }
+
         private void Awake()
         {
             Current = this;
+            Inventory = new FruitInventory();
         }
 
         private void OnDestroy()

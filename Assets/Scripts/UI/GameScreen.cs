@@ -7,13 +7,14 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 营业场景 HUD：左上角游戏设置按钮，以及当前营业状态文本。
+    /// 营业场景 HUD：右上角游戏设置按钮、当前营业状态文本，以及结束营业时的拼盘回收。
     /// </summary>
     public class GameScreen : MonoBehaviour
     {
         [SerializeField] private Button settingsButton;
         [SerializeField] private TextMeshProUGUI statusLabel;
         [SerializeField] private SettingsPanel settingsPanel;
+        [SerializeField] private FruitInteractionController fruitController;
 
         private void Start()
         {
@@ -37,7 +38,17 @@ namespace WJ.UI
                 return;
             }
 
-            settingsPanel.Open("结束营业", SceneFlow.GoToMainMenu);
+            settingsPanel.Open("结束营业", OnEndBusinessClicked);
+        }
+
+        private void OnEndBusinessClicked()
+        {
+            if (fruitController != null)
+            {
+                fruitController.RecyclePlatterToInventory();
+            }
+
+            SceneFlow.GoToMainMenu();
         }
     }
 }
