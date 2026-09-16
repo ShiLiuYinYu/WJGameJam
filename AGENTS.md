@@ -31,6 +31,8 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 2. 涉及场景/UI：`manage_editor(action="play")` → 截图 → `manage_editor(action="stop")`
    （**编辑态截图拍不到 Screen Space Overlay 的 UI**，必须进 Play 模式）
 3. 涉及场景流转：完整走一遍 主菜单 → 开始营业 → 结束营业 → 主菜单
+4. 文档同步：本次改动是否改变了某个硬约束 / 某条流程步骤 / 某个已知坑？
+   是 → 更新对应资产（`Assets/doc/rule/program/*.md` / `.opencode/skills/*/SKILL.md` / 本文件）；否 → 跳过
 
 ## 常见坑
 
