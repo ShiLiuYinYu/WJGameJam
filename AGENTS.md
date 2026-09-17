@@ -14,7 +14,7 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 - `Assets/doc/rule/program/架构规范.md` — 分层与依赖方向、单例/服务、UI 分层、编辑器工具链
 - `Assets/doc/rule/program/目录结构组织.md` — 目录、命名、包划分
 - `Assets/doc/rule/program/程序规范文档.md` — 提交规范、编码规范、MCP 配置、校验流程
-- `Assets/doc/f1.md` — 需求速记
+- `Assets/doc/temp*.md` — 需求速记（随迭代新增/清理）
 
 ## 硬约束
 

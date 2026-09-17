@@ -7,15 +7,22 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 水果交互控制器：统一处理「从物品栏取出 / 放到拼果盘 / 放回物品栏 / 移动盘中水果」。
-    /// 挂在全屏输入区上，由它接收左键点击，再按指针所在区域分发；
+    /// 水果交互控制器：统一处理「从物品栏取出 / 放到果盘 / 放回物品栏 / 移动盘中水果 / 拖动果盘到出餐口」。
+    /// 挂在全屏输入区上，由它接收指针事件，再按所在区域分发；
     /// 同时负责让「手持水果」图标跟随鼠标。
+    /// 左键按在果盘空白处并移动 = 拖动果盘，原地按下抬起 = 点击放置/拾取水果。
     /// </summary>
-    public class FruitInteractionController : MonoBehaviour, IPointerClickHandler
+    public class FruitInteractionController : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
     {
+        /// <summary>按下后移动超过该像素距离即视为「拖动果盘」，否则视为点击。</summary>
+        private const float DragThreshold = 12f;
+
         [Header("区域")]
         [SerializeField] private InventoryView inventoryView;
         [SerializeField] private PlatterView platterView;
+
+        [Header("出餐口")]
+        [SerializeField] private ServingStationView servingStation;
 
         [Header("跟随鼠标的水果图标")]
         [SerializeField] private RectTransform dragIcon;
@@ -27,6 +34,9 @@ namespace WJ.UI
 
         private FruitInventory inventory;
         private FruitDefinition held;
+        private bool pressed;
+        private bool draggingPlate;
+        private Vector2 pressPosition;
 
         private void Start()
         {
@@ -52,7 +62,7 @@ namespace WJ.UI
                 return;
             }
 
-            if (settingsPanel != null && settingsPanel.IsOpen)
+            if (IsSettingsOpen())
             {
                 SetDragIconVisible(false);
                 return;
@@ -63,14 +73,67 @@ namespace WJ.UI
         }
 
         /// <inheritdoc />
-        public void OnPointerClick(PointerEventData eventData)
+        public void OnPointerDown(PointerEventData eventData)
         {
-            if (settingsPanel != null && settingsPanel.IsOpen)
+            if (eventData.button != PointerEventData.InputButton.Left || IsSettingsOpen())
             {
                 return;
             }
 
-            if (eventData.button != PointerEventData.InputButton.Left)
+            pressed = true;
+            draggingPlate = false;
+            pressPosition = eventData.position;
+        }
+
+        /// <inheritdoc />
+        public void OnDrag(PointerEventData eventData)
+        {
+            // 手持水果时不拖果盘（此时拖动只是让手持图标跟随鼠标，抬手即放置）
+            if (!pressed || held != null)
+            {
+                return;
+            }
+
+            if (platterView == null)
+            {
+                return;
+            }
+
+            if (!draggingPlate)
+            {
+                if (Vector2.Distance(eventData.position, pressPosition) < DragThreshold || !platterView.BeginPlateDrag(pressPosition))
+                {
+                    return;
+                }
+
+                draggingPlate = true;
+            }
+
+            platterView.DragPlateTo(eventData.position);
+
+            if (servingStation != null)
+            {
+                servingStation.SetHighlight(servingStation.IsPlateReady(platterView.PlateRect));
+            }
+        }
+
+        /// <inheritdoc />
+        public void OnPointerUp(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left || !pressed)
+            {
+                return;
+            }
+
+            pressed = false;
+
+            if (draggingPlate)
+            {
+                EndPlateDrag();
+                return;
+            }
+
+            if (IsSettingsOpen())
             {
                 return;
             }
@@ -97,6 +160,8 @@ namespace WJ.UI
                 {
                     inventory.Put(fruits[i]);
                 }
+
+                platterView.ResetPlatePosition();
             }
 
             if (held != null)
@@ -107,6 +172,32 @@ namespace WJ.UI
             }
 
             RefreshInventoryView();
+        }
+
+        private void EndPlateDrag()
+        {
+            bool ready = servingStation != null && platterView != null && servingStation.IsPlateReady(platterView.PlateRect);
+            if (ready)
+            {
+                servingStation.TryServe();
+            }
+
+            draggingPlate = false;
+
+            if (platterView != null)
+            {
+                platterView.ResetPlatePosition();
+            }
+
+            if (servingStation != null)
+            {
+                servingStation.SetHighlight(false);
+            }
+        }
+
+        private bool IsSettingsOpen()
+        {
+            return settingsPanel != null && settingsPanel.IsOpen;
         }
 
         private void TryPickUp(Vector2 screenPoint)

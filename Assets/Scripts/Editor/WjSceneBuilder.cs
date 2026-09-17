@@ -31,10 +31,22 @@ namespace WJ.EditorTools
         private static readonly Color InventoryColor = new Color(0.16f, 0.20f, 0.24f, 1f);
         private static readonly Color PlatterColor = new Color(0.13f, 0.17f, 0.20f, 1f);
         private static readonly Color PlateColor = new Color(0.24f, 0.29f, 0.34f, 1f);
+        private static readonly Color ServingHatchColor = new Color(0.22f, 0.30f, 0.26f, 1f);
+        private static readonly Color ServingHatchReadyColor = new Color(0.29f, 0.62f, 0.42f, 1f);
+        private static readonly Color RevenueColor = new Color(0.16f, 0.20f, 0.24f, 1f);
         private static readonly Color DragLabelColor = new Color(0.12f, 0.14f, 0.16f, 0.92f);
 
         private const float SlotSize = 140f;
         private const float FruitSize = 120f;
+        private const float PlateWidth = 1000f;
+        private const float PlateHeight = 420f;
+
+        /// <summary>出餐口 / 当日收入条各占右侧 3/4 区域高度比例（上 1/5、下 1/5）。</summary>
+        private const float ServingHatchRatio = 0.2f;
+        private const float RevenueStripRatio = 0.2f;
+
+        /// <summary>左侧物品栏上方 HUD（营业状态 + 设置按钮）占左 1/4 区域高度比例。</summary>
+        private const float InventoryHudRatio = 0.2f;
 
         private static TMP_FontAsset fontAsset;
 
@@ -133,13 +145,15 @@ namespace WJ.EditorTools
             Stretch(Rect(inputCatcher));
             var controller = inputCatcher.AddComponent<FruitInteractionController>();
 
-            // 左：物品栏（占屏幕 1/4）
+            // 左：物品栏（占屏幕 1/4），其上方 1/5 为营业状态 + 设置按钮
             var inventoryRoot = NewUiObject("InventoryPanel", canvas.transform);
-            var inventoryView = BuildInventoryPanel(inventoryRoot);
+            Button settingsButton;
+            TextMeshProUGUI statusLabel;
+            var inventoryView = BuildInventoryPanel(inventoryRoot, out settingsButton, out statusLabel);
 
-            // 右：拼果盘（占屏幕 3/4）
-            var platterRoot = NewUiObject("PlatterPanel", canvas.transform);
-            var platterView = BuildPlatterPanel(platterRoot);
+            // 右：出餐台（占屏幕 3/4）= 上方出餐口 + 中间可拖动果盘 + 下方当日收入
+            var serviceRoot = NewUiObject("ServiceAreaPanel", canvas.transform);
+            var platterView = BuildServiceAreaPanel(serviceRoot, out var servingStation);
 
             // 跟随鼠标的水果图标（位于物品栏/拼果盘之上）
             var dragLayer = NewUiObject("DragLayer", canvas.transform);
@@ -155,17 +169,11 @@ namespace WJ.EditorTools
             dragLabel.color = DragLabelColor;
             dragIcon.SetActive(false);
 
-            // 右上角：设置按钮 + 营业状态
-            var settingsButton = CreateButton("SettingsButton", canvas.transform, "设置", NeutralColor, new Vector2(180f, 60f), 30f);
-            Place(Rect(settingsButton.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(180f, 60f));
-
-            var statusLabel = CreateLabel("StatusLabel", canvas.transform, "营业中", 34f, TextAlignmentOptions.Right);
-            Place(Rect(statusLabel.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -100f), new Vector2(700f, 56f));
-
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
 
             SetReference(controller, "inventoryView", inventoryView);
             SetReference(controller, "platterView", platterView);
+            SetReference(controller, "servingStation", servingStation);
             SetReference(controller, "dragIcon", Rect(dragIcon));
             SetReference(controller, "dragIconImage", dragImage);
             SetReference(controller, "dragIconLabel", dragLabel);
@@ -178,9 +186,12 @@ namespace WJ.EditorTools
             SetReference(screen, "fruitController", controller);
         }
 
-        // ------------------------------------------------------- 物品栏 / 拼果盘
+        // ------------------------------------------------------- 物品栏 / 出餐台
 
-        private static InventoryView BuildInventoryPanel(GameObject root)
+        /// <summary>
+        /// 构建左侧 1/4 物品栏：上方 1/5 为营业状态 + 设置按钮，下方为物品栏标题与水果格子。
+        /// </summary>
+        private static InventoryView BuildInventoryPanel(GameObject root, out Button settingsButton, out TextMeshProUGUI statusLabel)
         {
             var background = root.AddComponent<Image>();
             background.color = InventoryColor;
@@ -188,11 +199,25 @@ namespace WJ.EditorTools
 
             Anchor(Rect(root), new Vector2(0f, 0f), new Vector2(0.25f, 1f));
 
-            var title = CreateLabel("TitleLabel", root.transform, "物品栏", 42f, TextAlignmentOptions.Center);
-            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(400f, 60f));
+            // 上 1/5：营业状态 + 设置按钮
+            var hud = NewUiObject("HudPanel", root.transform);
+            var hudImage = hud.AddComponent<Image>();
+            hudImage.color = PanelColor;
+            hudImage.raycastTarget = false;
+            Anchor(Rect(hud), new Vector2(0f, 1f - InventoryHudRatio), new Vector2(1f, 1f));
+
+            statusLabel = CreateLabel("StatusLabel", hud.transform, "营业中", 32f, TextAlignmentOptions.Center);
+            Place(Rect(statusLabel.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -20f), new Vector2(420f, 48f));
+
+            settingsButton = CreateButton("SettingsButton", hud.transform, "设置", NeutralColor, new Vector2(300f, 66f), 30f);
+            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -86f), new Vector2(300f, 66f));
+
+            // 上 1/5 之下：标题 + 格子（锚在上 1/5 的下边界，随分辨率自适应）
+            var title = CreateLabel("TitleLabel", root.transform, "物品栏", 40f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -22f), new Vector2(400f, 56f));
 
             var slotContainer = NewUiObject("SlotContainer", root.transform);
-            Place(Rect(slotContainer), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -130f), new Vector2(360f, 720f));
+            Place(Rect(slotContainer), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(360f, 600f));
 
             var layout = slotContainer.AddComponent<VerticalLayoutGroup>();
             layout.spacing = 24f;
@@ -238,7 +263,10 @@ namespace WJ.EditorTools
             SetReference(slotView, "countLabel", countLabel);
         }
 
-        private static PlatterView BuildPlatterPanel(GameObject root)
+        /// <summary>
+        /// 构建右侧 3/4 出餐台：上方 1/5 出餐口、下方 1/5 当日收入、中间为可拖动的果盘。
+        /// </summary>
+        private static PlatterView BuildServiceAreaPanel(GameObject root, out ServingStationView servingStation)
         {
             var background = root.AddComponent<Image>();
             background.color = PlatterColor;
@@ -246,18 +274,54 @@ namespace WJ.EditorTools
 
             Anchor(Rect(root), new Vector2(0.25f, 0f), new Vector2(1f, 1f));
 
-            var title = CreateLabel("TitleLabel", root.transform, "拼果盘", 42f, TextAlignmentOptions.Center);
-            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(500f, 60f));
+            // 上 1/5：出餐口（后续显示顾客头像与需求对话框）
+            var hatch = NewUiObject("ServingHatch", root.transform);
+            var hatchImage = hatch.AddComponent<Image>();
+            hatchImage.color = ServingHatchColor;
+            hatchImage.raycastTarget = false;
+            Anchor(Rect(hatch), new Vector2(0f, 1f - ServingHatchRatio), new Vector2(1f, 1f));
 
+            var hatchTitle = CreateLabel("TitleLabel", hatch.transform, "出餐口", 44f, TextAlignmentOptions.Center);
+            Place(Rect(hatchTitle.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(600f, 60f));
+
+            var hatchHint = CreateLabel("HintLabel", hatch.transform, "把果盘拖到这里结算", 28f, TextAlignmentOptions.Center);
+            hatchHint.color = MutedTextColor;
+            Place(Rect(hatchHint.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 32f), new Vector2(900f, 44f));
+
+            // 下 1/5：当日收入
+            var revenue = NewUiObject("RevenuePanel", root.transform);
+            var revenueImage = revenue.AddComponent<Image>();
+            revenueImage.color = RevenueColor;
+            revenueImage.raycastTarget = false;
+            Anchor(Rect(revenue), Vector2.zero, new Vector2(1f, RevenueStripRatio));
+
+            var revenueTitle = CreateLabel("TitleLabel", revenue.transform, "当日收入", 34f, TextAlignmentOptions.Center);
+            revenueTitle.color = MutedTextColor;
+            Place(Rect(revenueTitle.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(600f, 44f));
+
+            var revenueLabel = CreateLabel("ValueLabel", revenue.transform, "¥ 0", 68f, TextAlignmentOptions.Center);
+            revenueLabel.fontStyle = FontStyles.Bold;
+            Place(Rect(revenueLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(600f, 90f));
+
+            // 中间：可拖动果盘（排最后，拖动时显示在出餐口/收入条之上）
             var plate = NewUiObject("Plate", root.transform);
             var plateImage = plate.AddComponent<Image>();
             plateImage.color = PlateColor;
             plateImage.raycastTarget = false;
-            Place(Rect(plate), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -40f), new Vector2(1100f, 760f));
+            Place(Rect(plate), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PlateWidth, PlateHeight));
 
             var view = root.AddComponent<PlatterView>();
             SetReference(view, "plateRect", Rect(plate));
             SetReference(view, "fruitFont", fontAsset);
+
+            servingStation = root.AddComponent<ServingStationView>();
+            SetReference(servingStation, "hatchRect", Rect(hatch));
+            SetReference(servingStation, "hatchImage", hatchImage);
+            SetColor(servingStation, "normalColor", ServingHatchColor);
+            SetColor(servingStation, "readyColor", ServingHatchReadyColor);
+            SetReference(servingStation, "platterView", view);
+            SetReference(servingStation, "revenueLabel", revenueLabel);
+
             return view;
         }
 
@@ -477,6 +541,20 @@ namespace WJ.EditorTools
             }
 
             property.objectReferenceValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetColor(Object target, string fieldName, Color value)
+        {
+            var serialized = new SerializedObject(target);
+            var property = serialized.FindProperty(fieldName);
+            if (property == null)
+            {
+                Debug.LogError($"[WJ] 字段不存在：{target.GetType().Name}.{fieldName}");
+                return;
+            }
+
+            property.colorValue = value;
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 

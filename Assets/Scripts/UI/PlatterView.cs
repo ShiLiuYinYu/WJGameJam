@@ -7,8 +7,8 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 右侧拼果盘视图：在盘子矩形内放置水果色块，后放置的总显示在更上层。
-    /// 盘面坐标以盘子中心为原点（盘子 pivot 必须为 0.5, 0.5）。
+    /// 右侧果盘视图：在盘子矩形内放置水果色块，后放置的总显示在更上层；盘子可被鼠标拖动。
+    /// 盘面坐标以盘子中心为原点（盘子 pivot 必须为 0.5, 0.5），拖动范围钳制在父级区域内。
     /// </summary>
     public class PlatterView : MonoBehaviour
     {
@@ -19,6 +19,9 @@ namespace WJ.UI
         private readonly List<RectTransform> placedFruits = new List<RectTransform>();
         private readonly List<FruitDefinition> placedDefinitions = new List<FruitDefinition>();
         private RectTransform rect;
+        private Vector2 plateHomePosition;
+        private Vector2 grabOffset;
+        private bool homeRecorded;
 
         private RectTransform Plate
         {
@@ -38,13 +41,81 @@ namespace WJ.UI
             }
         }
 
+        /// <summary>盘面矩形（拖动范围与命中判定都以它为准）。</summary>
+        public RectTransform PlateRect => Plate;
+
         /// <summary>盘面上已放置的水果数量。</summary>
         public int PlacedCount => placedFruits.Count;
+
+        /// <summary>盘面上已放置的水果种类（出餐结算用，按放置顺序）。</summary>
+        public IReadOnlyList<FruitDefinition> PlacedFruits => placedDefinitions;
+
+        private void Awake()
+        {
+            RecordHomePosition();
+        }
+
+        /// <summary>记录盘子初始位置，供拖动结束后回位。</summary>
+        public void RecordHomePosition()
+        {
+            plateHomePosition = Plate.anchoredPosition;
+            homeRecorded = true;
+        }
 
         /// <summary>屏幕点是否落在盘子矩形内。</summary>
         public bool ContainsScreenPoint(Vector2 screenPoint)
         {
             return RectTransformUtility.RectangleContainsScreenPoint(Plate, screenPoint, null);
+        }
+
+        /// <summary>屏幕点下是否压着盘面上已有的水果（压在水果上是拾取，不是拖盘子）。</summary>
+        public bool IsFruitAtScreenPoint(Vector2 screenPoint)
+        {
+            return IndexOfFruitAt(screenPoint) >= 0;
+        }
+
+        /// <summary>
+        /// 尝试从屏幕点开始拖动盘子：只有按在盘子空白处才成立（按在水果上属于拾取）。
+        /// </summary>
+        /// <returns>是否可以开始拖动。</returns>
+        public bool BeginPlateDrag(Vector2 screenPoint)
+        {
+            if (!ContainsScreenPoint(screenPoint) || IsFruitAtScreenPoint(screenPoint))
+            {
+                return false;
+            }
+
+            if (!homeRecorded)
+            {
+                RecordHomePosition();
+            }
+
+            var parent = Plate.parent as RectTransform;
+            if (parent == null || !RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, null, out Vector2 localPoint))
+            {
+                return false;
+            }
+
+            grabOffset = Plate.anchoredPosition - localPoint;
+            return true;
+        }
+
+        /// <summary>拖动盘子到屏幕点对应的位置，位置钳制在父级区域内。</summary>
+        public void DragPlateTo(Vector2 screenPoint)
+        {
+            var parent = Plate.parent as RectTransform;
+            if (parent == null || !RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, null, out Vector2 localPoint))
+            {
+                return;
+            }
+
+            Plate.anchoredPosition = ClampToBounds(parent, localPoint + grabOffset);
+        }
+
+        /// <summary>盘子回到拖动前记录的初始位置。</summary>
+        public void ResetPlatePosition()
+        {
+            Plate.anchoredPosition = plateHomePosition;
         }
 
         /// <summary>把水果放置到屏幕点对应的盘面位置，新放置的位于最上层。</summary>
@@ -102,27 +173,23 @@ namespace WJ.UI
         {
             definition = null;
 
-            for (int i = placedFruits.Count - 1; i >= 0; i--)
+            int index = IndexOfFruitAt(screenPoint);
+            if (index < 0)
             {
-                RectTransform fruitRect = placedFruits[i];
-                if (fruitRect == null)
-                {
-                    continue;
-                }
-
-                if (!RectTransformUtility.RectangleContainsScreenPoint(fruitRect, screenPoint, null))
-                {
-                    continue;
-                }
-
-                definition = placedDefinitions[i];
-                placedFruits.RemoveAt(i);
-                placedDefinitions.RemoveAt(i);
-                Destroy(fruitRect.gameObject);
-                return true;
+                return false;
             }
 
-            return false;
+            RectTransform fruitRect = placedFruits[index];
+            definition = placedDefinitions[index];
+            placedFruits.RemoveAt(index);
+            placedDefinitions.RemoveAt(index);
+
+            if (fruitRect != null)
+            {
+                Destroy(fruitRect.gameObject);
+            }
+
+            return true;
         }
 
         /// <summary>取走盘面上全部水果并移除其显示，返回它们的种类（结束营业回收用）。</summary>
@@ -143,6 +210,34 @@ namespace WJ.UI
             return result;
         }
 
+        /// <summary>清空盘面显示但不返回水果（出餐结算卖出用）。</summary>
+        public void ClearPlacedFruits()
+        {
+            for (int i = 0; i < placedFruits.Count; i++)
+            {
+                if (placedFruits[i] != null)
+                {
+                    Destroy(placedFruits[i].gameObject);
+                }
+            }
+
+            placedFruits.Clear();
+            placedDefinitions.Clear();
+        }
+
+        private int IndexOfFruitAt(Vector2 screenPoint)
+        {
+            for (int i = placedFruits.Count - 1; i >= 0; i--)
+            {
+                if (placedFruits[i] != null && RectTransformUtility.RectangleContainsScreenPoint(placedFruits[i], screenPoint, null))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
         private Vector2 ClampToPlate(Vector2 localPoint)
         {
             Vector2 halfPlate = Plate.rect.size * 0.5f;
@@ -150,6 +245,15 @@ namespace WJ.UI
             float maxX = Mathf.Max(0f, halfPlate.x - halfFruit.x);
             float maxY = Mathf.Max(0f, halfPlate.y - halfFruit.y);
             return new Vector2(Mathf.Clamp(localPoint.x, -maxX, maxX), Mathf.Clamp(localPoint.y, -maxY, maxY));
+        }
+
+        private Vector2 ClampToBounds(RectTransform bounds, Vector2 position)
+        {
+            Vector2 halfBounds = bounds.rect.size * 0.5f;
+            Vector2 halfPlate = Plate.rect.size * 0.5f;
+            float maxX = Mathf.Max(0f, halfBounds.x - halfPlate.x);
+            float maxY = Mathf.Max(0f, halfBounds.y - halfPlate.y);
+            return new Vector2(Mathf.Clamp(position.x, -maxX, maxX), Mathf.Clamp(position.y, -maxY, maxY));
         }
     }
 }

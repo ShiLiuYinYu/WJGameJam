@@ -20,12 +20,16 @@ namespace WJ.Gameplay
         /// <summary>进入营业时的默认数量。</summary>
         public int InitialCount { get; }
 
-        public FruitDefinition(string id, string displayName, Color color, int initialCount)
+        /// <summary>单个售价（金币）。骨架阶段统一为 2，后续按种类分别配置。</summary>
+        public int Price { get; }
+
+        public FruitDefinition(string id, string displayName, Color color, int initialCount, int price)
         {
             Id = id;
             DisplayName = displayName;
             Color = color;
             InitialCount = initialCount;
+            Price = price;
         }
     }
 }
