@@ -6,8 +6,8 @@ namespace WJ.Gameplay
 {
     /// <summary>
     /// 单次营业会话的运行时状态。
-    /// 进入营业场景时由场景中的同名物体承载，记录当前关卡、物品栏与当日收入。
-    /// 后续拼盘玩法、售价结算、存档读档在此扩展。
+    /// 进入营业场景时由场景中的同名物体承载，提供当前关卡与玩家物品栏的访问入口。
+    /// 金钱与物品栏等跨场景数据由 <see cref="PlayerProfile"/> 统一持有。
     /// </summary>
     public class BusinessSession : MonoBehaviour
     {
@@ -22,17 +22,13 @@ namespace WJ.Gameplay
         /// <summary>当前关卡定义，未配置时返回 null。</summary>
         public LevelDefinition CurrentLevel => LevelCatalog.Get(currentLevelId);
 
-        /// <summary>本次营业的物品栏状态（进入场景时按水果目录初始化）。</summary>
+        /// <summary>本次营业的物品栏状态（跨场景共享 <see cref="PlayerProfile.Inventory"/>）。</summary>
         public FruitInventory Inventory { get; private set; }
-
-        /// <summary>当日已获得的金钱（会话级，离开营业场景即清零）。</summary>
-        public int DayRevenue { get; private set; }
 
         private void Awake()
         {
             Current = this;
-            Inventory = new FruitInventory();
-            DayRevenue = 0;
+            Inventory = PlayerProfile.Inventory;
         }
 
         private void OnDestroy()
@@ -44,7 +40,7 @@ namespace WJ.Gameplay
         }
 
         /// <summary>
-        /// 结算一次出餐：盘上有水果才按价格公式卖出，收入累加到当日金钱。
+        /// 结算一次出餐：盘上有水果才按价格公式卖出，收入即时计入玩家钱包与当日收入。
         /// </summary>
         /// <param name="fruits">果盘上的水果（空盘不结算）。</param>
         /// <param name="revenue">本次出餐获得的金钱；未结算时为 0。</param>
@@ -59,7 +55,7 @@ namespace WJ.Gameplay
             }
 
             revenue = PlatterPricing.Calculate(fruits);
-            DayRevenue += revenue;
+            PlayerProfile.CreditIncome(revenue);
             return true;
         }
     }

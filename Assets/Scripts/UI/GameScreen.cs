@@ -25,8 +25,7 @@ namespace WJ.UI
 
             if (statusLabel != null)
             {
-                var level = BusinessSession.Current != null ? BusinessSession.Current.CurrentLevel : null;
-                statusLabel.text = level != null ? "营业中 · " + level.DisplayName : "营业中";
+                statusLabel.text = "营业中 · 第 " + PlayerProfile.CurrentDay + " 天";
             }
         }
 

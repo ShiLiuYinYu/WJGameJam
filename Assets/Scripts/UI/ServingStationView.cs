@@ -98,8 +98,7 @@ namespace WJ.UI
                 return;
             }
 
-            var session = BusinessSession.Current;
-            revenueLabel.text = "¥ " + (session != null ? session.DayRevenue : 0);
+            revenueLabel.text = "￥" + PlayerProfile.DayIncome;
         }
     }
 }

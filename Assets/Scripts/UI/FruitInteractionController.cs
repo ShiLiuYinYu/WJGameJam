@@ -83,14 +83,27 @@ namespace WJ.UI
             pressed = true;
             draggingPlate = false;
             pressPosition = eventData.position;
+
+            // 左键按下即拾取，之后拖动鼠标即可移动水果（按下拖动）。
+            if (held == null)
+            {
+                TryPickUp(eventData.position);
+                RefreshInventoryView();
+            }
         }
 
         /// <inheritdoc />
         public void OnDrag(PointerEventData eventData)
         {
-            // 手持水果时不拖果盘（此时拖动只是让手持图标跟随鼠标，抬手即放置）
-            if (!pressed || held != null)
+            if (!pressed)
             {
+                return;
+            }
+
+            // 手持水果时拖动只是让手持图标跟随鼠标，抬手即放置（不拖果盘）
+            if (held != null)
+            {
+                FollowMouse();
                 return;
             }
 
@@ -138,16 +151,11 @@ namespace WJ.UI
                 return;
             }
 
-            if (held == null)
-            {
-                TryPickUp(eventData.position);
-            }
-            else
+            if (held != null)
             {
                 TryDrop(eventData.position);
+                RefreshInventoryView();
             }
-
-            RefreshInventoryView();
         }
 
         /// <summary>结束营业回收：把盘面上与手持的水果全部放回物品栏。</summary>

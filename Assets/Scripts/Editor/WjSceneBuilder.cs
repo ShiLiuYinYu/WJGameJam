@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 namespace WJ.EditorTools
 {
     /// <summary>
-    /// 一键生成骨架资源：SettingsPanel 预制体 + MainMenu / Game 场景，并写入 Build Settings。
+    /// 一键生成骨架资源：SettingsPanel 预制体 + MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
     /// 该工具是可重复执行的「项目脚手架」，修改 UI 结构后重新执行即可覆盖重建。
     /// </summary>
     public static class WjSceneBuilder
@@ -20,6 +20,8 @@ namespace WJ.EditorTools
         private const string SettingsPanelPrefabPath = "Assets/Prefabs/UI/SettingsPanel.prefab";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameScenePath = "Assets/Scenes/Game.unity";
+        private const string ShopScenePath = "Assets/Scenes/Shop.unity";
+        private const string SettlementScenePath = "Assets/Scenes/Settlement.unity";
 
         private static readonly Color BackgroundColor = new Color(0.12f, 0.16f, 0.19f, 1f);
         private static readonly Color PanelColor = new Color(0.19f, 0.24f, 0.28f, 0.98f);
@@ -35,11 +37,19 @@ namespace WJ.EditorTools
         private static readonly Color ServingHatchReadyColor = new Color(0.29f, 0.62f, 0.42f, 1f);
         private static readonly Color RevenueColor = new Color(0.16f, 0.20f, 0.24f, 1f);
         private static readonly Color DragLabelColor = new Color(0.12f, 0.14f, 0.16f, 0.92f);
+        private static readonly Color PortraitColor = new Color(0.20f, 0.26f, 0.31f, 1f);
 
-        private const float SlotSize = 140f;
         private const float FruitSize = 120f;
         private const float PlateWidth = 1000f;
         private const float PlateHeight = 420f;
+
+        /// <summary>物品栏格子尺寸与间距（左侧 1/4 区域，两列布局）。</summary>
+        private const float InventorySlotSize = 130f;
+        private const float InventorySlotSpacing = 16f;
+
+        /// <summary>商店格子尺寸与间距（果摊 / 购物车，5 列 2 行）。</summary>
+        private const float ShopSlotSize = 150f;
+        private const float ShopSlotSpacing = 18f;
 
         /// <summary>出餐口 / 当日收入条各占右侧 3/4 区域高度比例（上 1/5、下 1/5）。</summary>
         private const float ServingHatchRatio = 0.2f;
@@ -47,6 +57,9 @@ namespace WJ.EditorTools
 
         /// <summary>左侧物品栏上方 HUD（营业状态 + 设置按钮）占左 1/4 区域高度比例。</summary>
         private const float InventoryHudRatio = 0.2f;
+
+        /// <summary>商店底部信息栏占屏幕高度比例。</summary>
+        private const float BottomBarRatio = 0.18f;
 
         private static TMP_FontAsset fontAsset;
 
@@ -86,11 +99,23 @@ namespace WJ.EditorTools
             BuildGameScene(panelPrefab);
             EditorSceneManager.SaveScene(gameScene, GameScenePath);
 
-            // 4) Build Settings
+            // 4) 商店场景
+            var shopScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            BuildShopScene();
+            EditorSceneManager.SaveScene(shopScene, ShopScenePath);
+
+            // 5) 结算场景
+            var settlementScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            BuildSettlementScene();
+            EditorSceneManager.SaveScene(settlementScene, SettlementScenePath);
+
+            // 6) Build Settings
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(MainMenuScenePath, true),
                 new EditorBuildSettingsScene(GameScenePath, true),
+                new EditorBuildSettingsScene(ShopScenePath, true),
+                new EditorBuildSettingsScene(SettlementScenePath, true),
             };
 
             EditorSceneManager.OpenScene(MainMenuScenePath);
@@ -108,23 +133,49 @@ namespace WJ.EditorTools
 
             var canvas = CreateCanvas("Canvas");
 
-            var title = CreateLabel("TitleLabel", canvas.transform, "水果拼盘", 120f, TextAlignmentOptions.Center);
-            Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 250f), new Vector2(1400f, 170f));
+            var title = CreateLabel("TitleLabel", canvas.transform, "水果拼盘", 110f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -50f), new Vector2(1200f, 140f));
 
-            var subtitle = CreateLabel("SubtitleLabel", canvas.transform, "模拟经营 · 骨架版", 36f, TextAlignmentOptions.Center);
-            subtitle.color = MutedTextColor;
-            Place(Rect(subtitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 130f), new Vector2(1000f, 60f));
+            // 额度显示（玩家持有金钱）
+            var money = CreateLabel("MoneyLabel", canvas.transform, "￥0", 54f, TextAlignmentOptions.Left);
+            Place(Rect(money.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(80f, -220f), new Vector2(560f, 100f));
 
-            var startButton = CreateButton("StartButton", canvas.transform, "开始营业", PrimaryColor, new Vector2(460f, 110f), 44f);
-            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(460f, 110f));
+            // 开始营业（同一天只能一次）
+            var startButton = CreateButton("StartButton", canvas.transform, "开始营业", PrimaryColor, new Vector2(400f, 120f), 46f);
+            Place(Rect(startButton.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-80f, -210f), new Vector2(400f, 120f));
 
-            var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(460f, 110f), 44f);
-            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -160f), new Vector2(460f, 110f));
+            // 人物立绘占位（美术资源未就绪）
+            var portrait = NewUiObject("PortraitPanel", canvas.transform);
+            portrait.AddComponent<Image>().color = PortraitColor;
+            Place(Rect(portrait), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(380f, 480f));
+            var portraitLabel = CreateLabel("PlaceholderLabel", portrait.transform, "人物立绘", 40f, TextAlignmentOptions.Center);
+            Stretch(Rect(portraitLabel.gameObject));
+            portraitLabel.color = MutedTextColor;
+
+            var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(340f, 100f), 36f);
+            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-620f, 200f), new Vector2(340f, 100f));
+
+            var upgradeButton = CreateButton("UpgradeButton", canvas.transform, "店铺升级", NeutralColor, new Vector2(340f, 100f), 36f);
+            Place(Rect(upgradeButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(620f, 200f), new Vector2(340f, 100f));
+
+            var shopButton = CreateButton("ShopButton", canvas.transform, "进货(商店)", NeutralColor, new Vector2(380f, 96f), 34f);
+            Place(Rect(shopButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-600f, 80f), new Vector2(380f, 96f));
+
+            var dayLabel = CreateLabel("DayLabel", canvas.transform, "第 1 天", 44f, TextAlignmentOptions.Center);
+            Place(Rect(dayLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 86f), new Vector2(500f, 96f));
+
+            var saveLoadButton = CreateButton("SaveLoadButton", canvas.transform, "存档读档", NeutralColor, new Vector2(380f, 96f), 34f);
+            Place(Rect(saveLoadButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(600f, 80f), new Vector2(380f, 96f));
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
 
             var screen = canvas.gameObject.AddComponent<MainMenuScreen>();
+            SetReference(screen, "moneyLabel", money);
+            SetReference(screen, "dayLabel", dayLabel);
             SetReference(screen, "startButton", startButton);
+            SetReference(screen, "shopButton", shopButton);
+            SetReference(screen, "upgradeButton", upgradeButton);
+            SetReference(screen, "saveLoadButton", saveLoadButton);
             SetReference(screen, "settingsButton", settingsButton);
             SetReference(screen, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
         }
@@ -186,10 +237,137 @@ namespace WJ.EditorTools
             SetReference(screen, "fruitController", controller);
         }
 
+        private static void BuildShopScene()
+        {
+            CreateCamera();
+            CreateEventSystem();
+
+            var canvas = CreateCanvas("Canvas");
+
+            // 全屏输入区（放在最底层）
+            var inputCatcher = NewUiObject("InputCatcher", canvas.transform);
+            inputCatcher.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0f);
+            Stretch(Rect(inputCatcher));
+            var controller = inputCatcher.AddComponent<ShopInteractionController>();
+
+            // 左：果摊
+            var stallRoot = NewUiObject("StallPanel", canvas.transform);
+            Anchor(Rect(stallRoot), new Vector2(0f, BottomBarRatio), new Vector2(0.5f, 1f));
+            var stallView = BuildShopPanel(stallRoot, "果摊子", InventoryColor);
+
+            // 右：购物车
+            var cartRoot = NewUiObject("CartPanel", canvas.transform);
+            Anchor(Rect(cartRoot), new Vector2(0.5f, BottomBarRatio), new Vector2(1f, 1f));
+            var cartView = BuildShopPanel(cartRoot, "购物车", PlatterColor);
+
+            // 底部信息栏：目前金钱 / 所需金钱 / 确认结算 / 下一天
+            var bottomBar = NewUiObject("BottomBar", canvas.transform);
+            bottomBar.AddComponent<Image>().color = PanelColor;
+            Anchor(Rect(bottomBar), Vector2.zero, new Vector2(1f, BottomBarRatio));
+
+            var hintLabel = CreateLabel("HintLabel", bottomBar.transform, string.Empty, 26f, TextAlignmentOptions.Center);
+            hintLabel.color = MutedTextColor;
+            Place(Rect(hintLabel.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(1100f, 40f));
+
+            var moneyTitle = CreateLabel("MoneyTitleLabel", bottomBar.transform, "目前金钱", 30f, TextAlignmentOptions.Left);
+            moneyTitle.color = MutedTextColor;
+            Place(Rect(moneyTitle.gameObject), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(60f, 104f), new Vector2(240f, 40f));
+
+            var moneyLabel = CreateLabel("MoneyValueLabel", bottomBar.transform, "￥0", 46f, TextAlignmentOptions.Left);
+            Place(Rect(moneyLabel.gameObject), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(60f, 40f), new Vector2(320f, 60f));
+
+            var costTitle = CreateLabel("CostTitleLabel", bottomBar.transform, "所需金钱", 30f, TextAlignmentOptions.Left);
+            costTitle.color = MutedTextColor;
+            Place(Rect(costTitle.gameObject), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(430f, 104f), new Vector2(240f, 40f));
+
+            var costLabel = CreateLabel("CostValueLabel", bottomBar.transform, "￥0", 46f, TextAlignmentOptions.Left);
+            Place(Rect(costLabel.gameObject), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(430f, 40f), new Vector2(320f, 60f));
+
+            var backButton = CreateButton("BackButton", bottomBar.transform, "返回", NeutralColor, new Vector2(220f, 104f), 34f);
+            Place(Rect(backButton.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-880f, 45f), new Vector2(220f, 104f));
+
+            var checkoutButton = CreateButton("CheckoutButton", bottomBar.transform, "确认结算(运费20)", PrimaryColor, new Vector2(400f, 104f), 32f);
+            Place(Rect(checkoutButton.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-460f, 45f), new Vector2(400f, 104f));
+
+            var nextDayButton = CreateButton("NextDayButton", bottomBar.transform, "下一天", NeutralColor, new Vector2(360f, 104f), 36f);
+            Place(Rect(nextDayButton.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 45f), new Vector2(360f, 104f));
+
+            // 跟随鼠标的水果图标
+            var dragLayer = NewUiObject("DragLayer", canvas.transform);
+            Stretch(Rect(dragLayer));
+
+            var dragIcon = NewUiObject("DragIcon", dragLayer.transform);
+            var dragImage = dragIcon.AddComponent<Image>();
+            dragImage.raycastTarget = false;
+            Place(Rect(dragIcon), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(ShopSlotSize * 0.8f, ShopSlotSize * 0.8f));
+
+            var dragLabel = CreateLabel("NameLabel", dragIcon.transform, string.Empty, 34f, TextAlignmentOptions.Center);
+            Stretch(Rect(dragLabel.gameObject));
+            dragLabel.color = DragLabelColor;
+            dragIcon.SetActive(false);
+
+            SetReference(controller, "stallView", stallView);
+            SetReference(controller, "cartView", cartView);
+            SetReference(controller, "dragIcon", Rect(dragIcon));
+            SetReference(controller, "dragIconImage", dragImage);
+            SetReference(controller, "dragIconLabel", dragLabel);
+
+            var screen = canvas.gameObject.AddComponent<ShopScreen>();
+            SetReference(screen, "stallView", stallView);
+            SetReference(screen, "cartView", cartView);
+            SetReference(screen, "moneyLabel", moneyLabel);
+            SetReference(screen, "costLabel", costLabel);
+            SetReference(screen, "hintLabel", hintLabel);
+            SetReference(screen, "backButton", backButton);
+            SetReference(screen, "checkoutButton", checkoutButton);
+            SetReference(screen, "nextDayButton", nextDayButton);
+
+            SetReference(controller, "shopScreen", screen);
+        }
+
+        private static void BuildSettlementScene()
+        {
+            CreateCamera();
+            CreateEventSystem();
+
+            var canvas = CreateCanvas("Canvas");
+
+            var backdrop = NewUiObject("Backdrop", canvas.transform);
+            backdrop.AddComponent<Image>().color = BackgroundColor;
+            Stretch(Rect(backdrop));
+
+            var title = CreateLabel("TitleLabel", canvas.transform, "第 1 天结算", 68f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 220f), new Vector2(1000f, 100f));
+
+            var incomeTitle = CreateLabel("IncomeTitleLabel", canvas.transform, "当日收入", 36f, TextAlignmentOptions.Right);
+            incomeTitle.color = MutedTextColor;
+            Place(Rect(incomeTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 80f), new Vector2(320f, 60f));
+
+            var incomeValue = CreateLabel("IncomeValueLabel", canvas.transform, "￥0", 56f, TextAlignmentOptions.Left);
+            Place(Rect(incomeValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 80f), new Vector2(420f, 70f));
+
+            var expenseTitle = CreateLabel("ExpenseTitleLabel", canvas.transform, "当日支出", 36f, TextAlignmentOptions.Right);
+            expenseTitle.color = MutedTextColor;
+            Place(Rect(expenseTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, -20f), new Vector2(320f, 60f));
+
+            var expenseValue = CreateLabel("ExpenseValueLabel", canvas.transform, "￥0", 56f, TextAlignmentOptions.Left);
+            Place(Rect(expenseValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, -20f), new Vector2(420f, 70f));
+
+            var hint = CreateLabel("HintLabel", canvas.transform, "按任意键进入下一天", 32f, TextAlignmentOptions.Center);
+            hint.color = MutedTextColor;
+            Place(Rect(hint.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -200f), new Vector2(1000f, 60f));
+
+            var screen = canvas.gameObject.AddComponent<SettlementScreen>();
+            SetReference(screen, "titleLabel", title);
+            SetReference(screen, "incomeLabel", incomeValue);
+            SetReference(screen, "expenseLabel", expenseValue);
+            SetReference(screen, "hintLabel", hint);
+        }
+
         // ------------------------------------------------------- 物品栏 / 出餐台
 
         /// <summary>
-        /// 构建左侧 1/4 物品栏：上方 1/5 为营业状态 + 设置按钮，下方为物品栏标题与水果格子。
+        /// 构建左侧 1/4 物品栏：上方 1/5 为营业状态 + 设置按钮，下方为物品栏标题与水果格子（两列网格）。
         /// </summary>
         private static InventoryView BuildInventoryPanel(GameObject root, out Button settingsButton, out TextMeshProUGUI statusLabel)
         {
@@ -217,20 +395,19 @@ namespace WJ.EditorTools
             Place(Rect(title.gameObject), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -22f), new Vector2(400f, 56f));
 
             var slotContainer = NewUiObject("SlotContainer", root.transform);
-            Place(Rect(slotContainer), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(360f, 600f));
+            Place(Rect(slotContainer), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(320f, 800f));
 
-            var layout = slotContainer.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = 24f;
+            var layout = slotContainer.AddComponent<GridLayoutGroup>();
+            layout.cellSize = new Vector2(InventorySlotSize, InventorySlotSize);
+            layout.spacing = new Vector2(InventorySlotSpacing, InventorySlotSpacing);
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 2;
             layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
 
             var fruits = FruitCatalog.Fruits;
             for (int i = 0; i < fruits.Count; i++)
             {
-                CreateInventorySlot(slotContainer.transform, fruits[i].Id);
+                CreateInventorySlot(slotContainer.transform, fruits[i].Id, InventorySlotSize);
             }
 
             var view = root.AddComponent<InventoryView>();
@@ -238,21 +415,21 @@ namespace WJ.EditorTools
             return view;
         }
 
-        private static void CreateInventorySlot(Transform parent, string fruitId)
+        private static void CreateInventorySlot(Transform parent, string fruitId, float size)
         {
             var slot = NewUiObject("Slot_" + fruitId, parent);
-            Rect(slot).sizeDelta = new Vector2(SlotSize, SlotSize);
+            Rect(slot).sizeDelta = new Vector2(size, size);
 
             var icon = slot.AddComponent<Image>();
             icon.color = NeutralColor;
             icon.raycastTarget = false;
 
-            var nameLabel = CreateLabel("NameLabel", slot.transform, string.Empty, 30f, TextAlignmentOptions.Center);
-            Stretch(Rect(nameLabel.gameObject));
+            var nameLabel = CreateLabel("NameLabel", slot.transform, string.Empty, 28f, TextAlignmentOptions.Center);
+            Place(Rect(nameLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 6f), new Vector2(size - 10f, 40f));
             nameLabel.color = DragLabelColor;
             nameLabel.fontStyle = FontStyles.Bold;
 
-            var countLabel = CreateLabel("CountLabel", slot.transform, "0", 30f, TextAlignmentOptions.BottomRight);
+            var countLabel = CreateLabel("CountLabel", slot.transform, "0", 28f, TextAlignmentOptions.BottomRight);
             Place(Rect(countLabel.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-8f, 6f), new Vector2(64f, 36f));
             countLabel.color = DragLabelColor;
             countLabel.fontStyle = FontStyles.Bold;
@@ -299,7 +476,7 @@ namespace WJ.EditorTools
             revenueTitle.color = MutedTextColor;
             Place(Rect(revenueTitle.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(600f, 44f));
 
-            var revenueLabel = CreateLabel("ValueLabel", revenue.transform, "¥ 0", 68f, TextAlignmentOptions.Center);
+            var revenueLabel = CreateLabel("ValueLabel", revenue.transform, "￥0", 68f, TextAlignmentOptions.Center);
             revenueLabel.fontStyle = FontStyles.Bold;
             Place(Rect(revenueLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(600f, 90f));
 
@@ -323,6 +500,66 @@ namespace WJ.EditorTools
             SetReference(servingStation, "revenueLabel", revenueLabel);
 
             return view;
+        }
+
+        // ------------------------------------------------------------ 商店区域
+
+        /// <summary>
+        /// 构建商店中的一个区域（果摊 / 购物车）：标题 + 5 列 × 2 行的水果格子。
+        /// </summary>
+        private static ShopPanelView BuildShopPanel(GameObject root, string title, Color background)
+        {
+            var image = root.AddComponent<Image>();
+            image.color = background;
+            image.raycastTarget = false;
+
+            var titleLabel = CreateLabel("TitleLabel", root.transform, title, 42f, TextAlignmentOptions.Center);
+            Place(Rect(titleLabel.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -30f), new Vector2(520f, 64f));
+
+            var slotContainer = NewUiObject("SlotContainer", root.transform);
+            Place(Rect(slotContainer), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -30f), new Vector2(840f, 330f));
+
+            var layout = slotContainer.AddComponent<GridLayoutGroup>();
+            layout.cellSize = new Vector2(ShopSlotSize, ShopSlotSize);
+            layout.spacing = new Vector2(ShopSlotSpacing, ShopSlotSpacing);
+            layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 5;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+
+            var fruits = FruitCatalog.Fruits;
+            for (int i = 0; i < fruits.Count; i++)
+            {
+                CreateShopSlot(slotContainer.transform, fruits[i].Id);
+            }
+
+            var view = root.AddComponent<ShopPanelView>();
+            SetReference(view, "slotContainer", Rect(slotContainer));
+            return view;
+        }
+
+        private static void CreateShopSlot(Transform parent, string fruitId)
+        {
+            var slot = NewUiObject("Slot_" + fruitId, parent);
+            Rect(slot).sizeDelta = new Vector2(ShopSlotSize, ShopSlotSize);
+
+            var icon = slot.AddComponent<Image>();
+            icon.color = NeutralColor;
+            icon.raycastTarget = false;
+
+            var nameLabel = CreateLabel("NameLabel", slot.transform, string.Empty, 28f, TextAlignmentOptions.Center);
+            Place(Rect(nameLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 8f), new Vector2(ShopSlotSize - 10f, 40f));
+            nameLabel.color = DragLabelColor;
+            nameLabel.fontStyle = FontStyles.Bold;
+
+            var valueLabel = CreateLabel("ValueLabel", slot.transform, string.Empty, 24f, TextAlignmentOptions.BottomRight);
+            Place(Rect(valueLabel.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-8f, 6f), new Vector2(110f, 32f));
+            valueLabel.color = DragLabelColor;
+            valueLabel.fontStyle = FontStyles.Bold;
+
+            var slotView = slot.AddComponent<ShopSlotView>();
+            SetReference(slotView, "icon", icon);
+            SetReference(slotView, "nameLabel", nameLabel);
+            SetReference(slotView, "valueLabel", valueLabel);
         }
 
         // ------------------------------------------------------------ 设置面板

@@ -17,19 +17,23 @@ namespace WJ.Gameplay
         /// <summary>占位美术颜色（后续替换为精灵图）。</summary>
         public Color Color { get; }
 
-        /// <summary>进入营业时的默认数量。</summary>
+        /// <summary>玩家初始持有的数量。</summary>
         public int InitialCount { get; }
 
-        /// <summary>单个售价（金币）。骨架阶段统一为 2，后续按种类分别配置。</summary>
+        /// <summary>果盘出售时单个水果的价格（金币）。</summary>
         public int Price { get; }
 
-        public FruitDefinition(string id, string displayName, Color color, int initialCount, int price)
+        /// <summary>商店进货单价（= 果盘出售价格的一半）。</summary>
+        public int BuyPrice { get; }
+
+        public FruitDefinition(string id, string displayName, Color color, int initialCount, int price, int buyPrice)
         {
             Id = id;
             DisplayName = displayName;
             Color = color;
             InitialCount = initialCount;
             Price = price;
+            BuyPrice = buyPrice;
         }
     }
 }

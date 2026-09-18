@@ -20,6 +20,18 @@ namespace WJ.Core
             SceneManager.LoadScene(SceneNames.Game);
         }
 
+        /// <summary>进入商店场景。</summary>
+        public static void GoToShop()
+        {
+            SceneManager.LoadScene(SceneNames.Shop);
+        }
+
+        /// <summary>进入结算场景。</summary>
+        public static void GoToSettlement()
+        {
+            SceneManager.LoadScene(SceneNames.Settlement);
+        }
+
         /// <summary>退出游戏（编辑器内停止播放，打包后结束进程）。</summary>
         public static void QuitGame()
         {

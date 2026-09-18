@@ -1,6 +1,6 @@
 ---
 name: unity-scene-workflow
-description: 修改或新增 WJ 项目的 Unity 场景与 UI（按钮、面板、预制体），以及用 unity-mcp 验证改动是否生效。当需要改 MainMenu/Game 场景、调 UI 布局、加界面元素、重建场景预制体、检查编译错误、或进 Play 模式截图验证时使用。
+description: 修改或新增 WJ 项目的 Unity 场景与 UI（按钮、面板、预制体），以及用 unity-mcp 验证改动是否生效。当需要改 MainMenu/Game/Shop/Settlement 场景、调 UI 布局、加界面元素、重建场景预制体、检查编译错误、或进 Play 模式截图验证时使用。
 ---
 
 # Unity 场景 / UI 改动与验证
@@ -12,7 +12,7 @@ WJ 项目的场景与 UI 预制体是**代码生成**的，不是手工搭的。
 ## 铁律
 
 - 生成物（**手改必丢**）：
-  - `Assets/Scenes/MainMenu.unity`、`Assets/Scenes/Game.unity`
+  - `Assets/Scenes/MainMenu.unity`、`Assets/Scenes/Game.unity`、`Assets/Scenes/Shop.unity`、`Assets/Scenes/Settlement.unity`
   - `Assets/Prefabs/UI/SettingsPanel.prefab`
 - 唯一事实来源：`Assets/Scripts/Editor/WjSceneBuilder.cs`（UI 结构 + 场景装配）
 - 运行时交互逻辑在 `Assets/Scripts/UI/*.cs`，与构建代码分开改
@@ -38,7 +38,7 @@ WJ 项目的场景与 UI 预制体是**代码生成**的，不是手工搭的。
 |------|------|--------|
 | `WJ/Setup/1. 导入 TMP 基础资源` | 导入 TMP Settings / 默认字体 / 着色器 | 已存在则跳过 |
 | `WJ/Setup/2. 生成中文字体资源` | 由 `Art/Fonts/Deng.ttf` 生成动态 TMP 字体资源 | 已存在则跳过 |
-| `WJ/Setup/3. 生成场景与预制体` | 重建 SettingsPanel 预制体 + 两个场景 + 写 Build Settings | **覆盖重建** |
+| `WJ/Setup/3. 生成场景与预制体` | 重建 SettingsPanel 预制体 + MainMenu/Game/Shop/Settlement 四个场景 + 写 Build Settings | **覆盖重建** |
 
 > 首次进入项目或字体/中文显示异常时，按 1 → 2 → 3 顺序执行一次。
 
@@ -51,7 +51,8 @@ manage_editor(action="play")
 （等 3~5 秒，让 Play 模式稳定）
 ```
 
-**进入营业场景**（需要时）：`execute_code` 调 `WJ.Core.SceneFlow.GoToGame()`
+**进入其它场景**（需要时）：`execute_code` 调 `WJ.Core.SceneFlow.GoToGame()` / `GoToShop()` / `GoToSettlement()` / `GoToMainMenu()`
+（`LoadScene` 在本帧末才完成，切完场景等 1~2 秒再截图/查询）
 
 **打开设置面板**（面板初始为非激活，直接找会找不到）：
 
