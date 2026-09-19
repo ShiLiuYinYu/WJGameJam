@@ -8,6 +8,12 @@ namespace WJ.Core
     /// </summary>
     public static class SceneFlow
     {
+        /// <summary>进入封面场景（游戏最外层入口）。</summary>
+        public static void GoToCover()
+        {
+            SceneManager.LoadScene(SceneNames.Cover);
+        }
+
         /// <summary>返回主菜单场景。</summary>
         public static void GoToMainMenu()
         {

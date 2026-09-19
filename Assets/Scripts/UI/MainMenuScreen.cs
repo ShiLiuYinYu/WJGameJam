@@ -132,7 +132,7 @@ namespace WJ.UI
                 return;
             }
 
-            settingsPanel.Open("退出游戏", SceneFlow.QuitGame);
+            settingsPanel.Open("返回主菜单", SceneFlow.GoToCover);
         }
     }
 }

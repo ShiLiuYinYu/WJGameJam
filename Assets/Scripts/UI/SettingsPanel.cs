@@ -8,7 +8,7 @@ namespace WJ.UI
 {
     /// <summary>
     /// 通用游戏设置面板：BGM 音量调节 + 一个由调用方决定的上下文操作按钮。
-    /// 主菜单中操作为「退出游戏」，营业场景中为「结束营业」。
+    /// 封面中操作为「退出游戏」，主菜单枢纽中为「返回主菜单」，营业场景中为「结束营业」。
     /// </summary>
     public class SettingsPanel : MonoBehaviour
     {

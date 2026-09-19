@@ -13,13 +13,14 @@ using Object = UnityEngine.Object;
 namespace WJ.EditorTools
 {
     /// <summary>
-    /// 一键生成骨架资源：SettingsPanel 预制体 + MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
+    /// 一键生成骨架资源：SettingsPanel 预制体 + Cover / MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
     /// 该工具是可重复执行的「项目脚手架」，修改 UI 结构后重新执行即可覆盖重建。
     /// </summary>
     public static class WjSceneBuilder
     {
         private const string SettingsPanelPrefabPath = "Assets/Prefabs/UI/SettingsPanel.prefab";
         private const string SaveLoadPanelPrefabPath = "Assets/Prefabs/UI/SaveLoadPanel.prefab";
+        private const string CoverScenePath = "Assets/Scenes/Cover.unity";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameScenePath = "Assets/Scenes/Game.unity";
         private const string ShopScenePath = "Assets/Scenes/Shop.unity";
@@ -106,42 +107,86 @@ namespace WJ.EditorTools
                 return;
             }
 
-            // 3) 主菜单场景
+            // 3) 封面场景（游戏启动入口）
+            var coverScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            BuildCoverScene(panelPrefab, saveLoadPrefab);
+            EditorSceneManager.SaveScene(coverScene, CoverScenePath);
+
+            // 4) 主菜单场景
             var mainMenuScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildMainMenuScene(panelPrefab, saveLoadPrefab);
             EditorSceneManager.SaveScene(mainMenuScene, MainMenuScenePath);
 
-            // 4) 营业场景
+            // 5) 营业场景
             var gameScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildGameScene(panelPrefab);
             EditorSceneManager.SaveScene(gameScene, GameScenePath);
 
-            // 5) 商店场景
+            // 6) 商店场景
             var shopScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildShopScene();
             EditorSceneManager.SaveScene(shopScene, ShopScenePath);
 
-            // 6) 结算场景
+            // 7) 结算场景
             var settlementScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildSettlementScene();
             EditorSceneManager.SaveScene(settlementScene, SettlementScenePath);
 
-            // 7) Build Settings
+            // 8) Build Settings
             EditorBuildSettings.scenes = new[]
             {
+                new EditorBuildSettingsScene(CoverScenePath, true),
                 new EditorBuildSettingsScene(MainMenuScenePath, true),
                 new EditorBuildSettingsScene(GameScenePath, true),
                 new EditorBuildSettingsScene(ShopScenePath, true),
                 new EditorBuildSettingsScene(SettlementScenePath, true),
             };
 
-            EditorSceneManager.OpenScene(MainMenuScenePath);
+            EditorSceneManager.OpenScene(CoverScenePath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[WJ] 场景与预制体生成完成。");
         }
 
         // ---------------------------------------------------------------- 场景
+
+        /// <summary>
+        /// 构建封面场景：居中纵向排列「游戏标题 + 开始游戏 / 读取存档 / 游戏设置 / 退出游戏」。
+        /// 美术资源未就绪，统一使用纯色块占位。
+        /// </summary>
+        private static void BuildCoverScene(GameObject panelPrefab, GameObject saveLoadPrefab)
+        {
+            CreateCamera();
+            CreateEventSystem();
+
+            var canvas = CreateCanvas("Canvas");
+
+            var title = CreateLabel("TitleLabel", canvas.transform, "小镇果商", 120f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), new Vector2(1200f, 160f));
+
+            var startButton = CreateButton("StartButton", canvas.transform, "开始游戏", PrimaryColor, new Vector2(460f, 120f), 44f);
+            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 150f), new Vector2(460f, 120f));
+
+            var loadButton = CreateButton("LoadButton", canvas.transform, "读取存档", NeutralColor, new Vector2(460f, 120f), 44f);
+            Place(Rect(loadButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(460f, 120f));
+
+            var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(460f, 120f), 44f);
+            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -150f), new Vector2(460f, 120f));
+
+            var quitButton = CreateButton("QuitButton", canvas.transform, "退出游戏", NeutralColor, new Vector2(460f, 120f), 44f);
+            Place(Rect(quitButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -300f), new Vector2(460f, 120f));
+
+            var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
+            var saveLoadInstance = InstantiatePanel(saveLoadPrefab, canvas.transform);
+
+            var screen = canvas.gameObject.AddComponent<CoverScreen>();
+            SetReference(screen, "startButton", startButton);
+            SetReference(screen, "loadButton", loadButton);
+            SetReference(screen, "settingsButton", settingsButton);
+            SetReference(screen, "quitButton", quitButton);
+            SetReference(screen, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
+            SetReference(screen, "saveLoadPanel", saveLoadInstance.GetComponent<SaveLoadPanel>());
+        }
 
         private static void BuildMainMenuScene(GameObject panelPrefab, GameObject saveLoadPrefab)
         {

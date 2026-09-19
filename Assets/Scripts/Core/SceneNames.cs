@@ -6,7 +6,10 @@ namespace WJ.Core
     /// </summary>
     public static class SceneNames
     {
-        /// <summary>主菜单场景：开始营业 / 进货 / 游戏设置 / 店铺升级 / 存档读档。</summary>
+        /// <summary>封面场景（游戏启动入口）：开始游戏 / 读取存档 / 游戏设置 / 退出游戏。</summary>
+        public const string Cover = "Cover";
+
+        /// <summary>主菜单场景（游戏内枢纽）：开始营业 / 进货 / 游戏设置 / 店铺升级 / 存档读档。</summary>
         public const string MainMenu = "MainMenu";
 
         /// <summary>营业场景：拼果盘出餐经营玩法。</summary>

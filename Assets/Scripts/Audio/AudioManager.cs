@@ -12,6 +12,9 @@ namespace WJ.Audio
     /// </summary>
     public class AudioManager : Singleton<AudioManager>
     {
+        /// <summary>封面场景 BGM 的 Resources 相对路径（不含扩展名）。</summary>
+        public const string BgmCover = "Audio/BGM/Cover";
+
         /// <summary>主菜单 BGM 的 Resources 相对路径（不含扩展名）。</summary>
         public const string BgmMainMenu = "Audio/BGM/MainMenu";
 
@@ -22,7 +25,7 @@ namespace WJ.Audio
         public const string BgmSettlement = "Audio/BGM/Settlement";
 
         /// <summary>默认 BGM 的 Resources 相对路径（不含扩展名）。</summary>
-        public const string DefaultBgmResourcePath = BgmMainMenu;
+        public const string DefaultBgmResourcePath = BgmCover;
 
         /// <summary>点击音效的 Resources 相对路径（不含扩展名）。</summary>
         public const string SfxClick = "Audio/SFX/Click";
