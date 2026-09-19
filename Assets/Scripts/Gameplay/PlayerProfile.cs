@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
+using WJ.Data;
 
 namespace WJ.Gameplay
 {
     /// <summary>
     /// 玩家跨场景的运行时状态：金钱、当前天数、物品栏、当日收支与待收货水果。
     /// 主菜单 / 营业场景 / 商店场景 / 结算场景共享同一份数据。
-    /// 骨架阶段仅保存在内存中；后续接入 `WJ.Data` 存档时，从这里序列化落盘。
+    /// 通过 <see cref="CaptureSaveData"/> / <see cref="ApplySaveData"/> 与 <see cref="SaveSystem"/> 双向转换；
+    /// 推进到第二天时自动写入自动存档槽（槽位 0）。
     /// </summary>
     public static class PlayerProfile
     {
@@ -187,6 +189,87 @@ namespace WJ.Gameplay
             return pendingDeliveries.TryGetValue(fruit.Id, out int count) ? count : 0;
         }
 
+        /// <summary>把当前玩家状态导出为可落盘的存档数据。</summary>
+        public static SaveData CaptureSaveData()
+        {
+            EnsureInitialized();
+
+            var data = new SaveData
+            {
+                day = currentDay,
+                money = money,
+                businessDoneToday = businessDoneToday,
+                dayIncome = dayIncome,
+                dayExpense = dayExpense,
+            };
+
+            var fruits = FruitCatalog.Fruits;
+            for (int i = 0; i < fruits.Count; i++)
+            {
+                FruitDefinition fruit = fruits[i];
+                data.inventory.Add(new FruitCount
+                {
+                    fruitId = fruit.Id,
+                    count = inventory.GetCount(fruit),
+                });
+                data.pendingDeliveries.Add(new FruitCount
+                {
+                    fruitId = fruit.Id,
+                    count = GetPendingCount(fruit),
+                });
+            }
+
+            return data;
+        }
+
+        /// <summary>用存档数据覆盖当前玩家状态（读档）。null 时忽略。</summary>
+        public static void ApplySaveData(SaveData data)
+        {
+            if (data == null)
+            {
+                return;
+            }
+
+            // 先重置为初始状态，避免存档中未记录的水果沿用旧数据。
+            Reset();
+
+            money = data.money;
+            currentDay = data.day > 0 ? data.day : 1;
+            businessDoneToday = data.businessDoneToday;
+            dayIncome = data.dayIncome;
+            dayExpense = data.dayExpense;
+
+            var fruits = FruitCatalog.Fruits;
+            for (int i = 0; i < fruits.Count; i++)
+            {
+                FruitDefinition fruit = fruits[i];
+                inventory.SetCount(fruit, FindCount(data.inventory, fruit.Id));
+                int pending = FindCount(data.pendingDeliveries, fruit.Id);
+                if (pending > 0)
+                {
+                    pendingDeliveries[fruit.Id] = pending;
+                }
+            }
+        }
+
+        private static int FindCount(List<FruitCount> entries, string fruitId)
+        {
+            if (entries == null)
+            {
+                return 0;
+            }
+
+            for (int i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].fruitId == fruitId)
+                {
+                    return entries[i].count;
+                }
+            }
+
+            return 0;
+        }
+
         /// <summary>
         /// 进入下一天：待收货水果到货写入物品栏，清空当日收支、重置营业标记、天数 +1。
         /// </summary>
@@ -209,6 +292,9 @@ namespace WJ.Gameplay
             businessDoneToday = false;
             dayIncome = 0;
             dayExpense = 0;
+
+            // 推进到第二天即写入自动存档槽（槽位 0）。
+            SaveSystem.Save(SaveSystem.AutoSlotIndex, CaptureSaveData());
         }
     }
 }

@@ -5,6 +5,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using WJ.Data;
 using WJ.Gameplay;
 using WJ.UI;
 using Object = UnityEngine.Object;
@@ -18,6 +19,7 @@ namespace WJ.EditorTools
     public static class WjSceneBuilder
     {
         private const string SettingsPanelPrefabPath = "Assets/Prefabs/UI/SettingsPanel.prefab";
+        private const string SaveLoadPanelPrefabPath = "Assets/Prefabs/UI/SaveLoadPanel.prefab";
         private const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
         private const string GameScenePath = "Assets/Scenes/Game.unity";
         private const string ShopScenePath = "Assets/Scenes/Shop.unity";
@@ -61,6 +63,10 @@ namespace WJ.EditorTools
         /// <summary>商店底部信息栏占屏幕高度比例。</summary>
         private const float BottomBarRatio = 0.18f;
 
+        /// <summary>存档读档面板每个槽位行的高度与行间距。</summary>
+        private const float SaveSlotRowHeight = 150f;
+        private const float SaveSlotRowSpacing = 24f;
+
         private static TMP_FontAsset fontAsset;
 
         [MenuItem(WjSetupMenus.MenuRoot + "/3. 生成场景与预制体")]
@@ -89,27 +95,38 @@ namespace WJ.EditorTools
                 return;
             }
 
-            // 2) 主菜单场景
+            // 2) 生成存档读档面板预制体
+            var saveLoadRoot = BuildSaveLoadPanelObject();
+            var saveLoadPrefab = PrefabUtility.SaveAsPrefabAsset(saveLoadRoot, SaveLoadPanelPrefabPath);
+            Object.DestroyImmediate(saveLoadRoot);
+
+            if (saveLoadPrefab == null)
+            {
+                Debug.LogError("[WJ] 存档读档面板预制体生成失败，已中止。");
+                return;
+            }
+
+            // 3) 主菜单场景
             var mainMenuScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildMainMenuScene(panelPrefab);
+            BuildMainMenuScene(panelPrefab, saveLoadPrefab);
             EditorSceneManager.SaveScene(mainMenuScene, MainMenuScenePath);
 
-            // 3) 营业场景
+            // 4) 营业场景
             var gameScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildGameScene(panelPrefab);
             EditorSceneManager.SaveScene(gameScene, GameScenePath);
 
-            // 4) 商店场景
+            // 5) 商店场景
             var shopScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildShopScene();
             EditorSceneManager.SaveScene(shopScene, ShopScenePath);
 
-            // 5) 结算场景
+            // 6) 结算场景
             var settlementScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             BuildSettlementScene();
             EditorSceneManager.SaveScene(settlementScene, SettlementScenePath);
 
-            // 6) Build Settings
+            // 7) Build Settings
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(MainMenuScenePath, true),
@@ -126,7 +143,7 @@ namespace WJ.EditorTools
 
         // ---------------------------------------------------------------- 场景
 
-        private static void BuildMainMenuScene(GameObject panelPrefab)
+        private static void BuildMainMenuScene(GameObject panelPrefab, GameObject saveLoadPrefab)
         {
             CreateCamera();
             CreateEventSystem();
@@ -168,6 +185,7 @@ namespace WJ.EditorTools
             Place(Rect(saveLoadButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(600f, 80f), new Vector2(380f, 96f));
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
+            var saveLoadInstance = InstantiatePanel(saveLoadPrefab, canvas.transform);
 
             var screen = canvas.gameObject.AddComponent<MainMenuScreen>();
             SetReference(screen, "moneyLabel", money);
@@ -178,6 +196,7 @@ namespace WJ.EditorTools
             SetReference(screen, "saveLoadButton", saveLoadButton);
             SetReference(screen, "settingsButton", settingsButton);
             SetReference(screen, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
+            SetReference(screen, "saveLoadPanel", saveLoadInstance.GetComponent<SaveLoadPanel>());
         }
 
         private static void BuildGameScene(GameObject panelPrefab)
@@ -616,10 +635,113 @@ namespace WJ.EditorTools
             return root;
         }
 
-        private static GameObject InstantiatePanel(GameObject panelPrefab, Transform parent)
+        private static GameObject BuildSaveLoadPanelObject()
+        {
+            var root = NewUiObject("SaveLoadPanel", null);
+            Stretch(Rect(root));
+
+            var dim = NewUiObject("Dim", root.transform);
+            dim.AddComponent<Image>().color = DimColor;
+            Stretch(Rect(dim));
+
+            var window = NewUiObject("Window", root.transform);
+            window.AddComponent<Image>().color = PanelColor;
+            Place(Rect(window), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1280f, 800f));
+
+            var title = CreateLabel("TitleLabel", window.transform, "存档读档", 48f, TextAlignmentOptions.Center);
+            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -34f), new Vector2(600f, 72f));
+
+            var backButton = CreateButton("BackButton", window.transform, "返回", NeutralColor, new Vector2(150f, 64f), 30f);
+            Place(Rect(backButton.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(28f, -28f), new Vector2(150f, 64f));
+
+            var hint = CreateLabel("HintLabel", window.transform, string.Empty, 28f, TextAlignmentOptions.Center);
+            hint.color = MutedTextColor;
+            Place(Rect(hint.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 40f), new Vector2(1160f, 50f));
+
+            var slots = new SaveSlotView[SaveSystem.SlotCount];
+            for (int i = 0; i < slots.Length; i++)
+            {
+                float rowY = -140f - i * (SaveSlotRowHeight + SaveSlotRowSpacing);
+                slots[i] = CreateSaveSlotRow(window.transform, i, rowY);
+            }
+
+            // 确认弹窗（叠在窗口之上）
+            var confirmRoot = NewUiObject("ConfirmRoot", root.transform);
+            Stretch(Rect(confirmRoot));
+
+            var confirmDim = NewUiObject("Dim", confirmRoot.transform);
+            confirmDim.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.72f);
+            Stretch(Rect(confirmDim));
+
+            var confirmWindow = NewUiObject("Window", confirmRoot.transform);
+            confirmWindow.AddComponent<Image>().color = PanelColor;
+            Place(Rect(confirmWindow), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820f, 360f));
+
+            var confirmLabel = CreateLabel("MessageLabel", confirmWindow.transform, string.Empty, 34f, TextAlignmentOptions.Center);
+            Place(Rect(confirmLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 50f), new Vector2(740f, 140f));
+
+            var yesButton = CreateButton("YesButton", confirmWindow.transform, "确认", PrimaryColor, new Vector2(220f, 80f), 34f);
+            Place(Rect(yesButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-130f, -90f), new Vector2(220f, 80f));
+
+            var noButton = CreateButton("NoButton", confirmWindow.transform, "取消", NeutralColor, new Vector2(220f, 80f), 34f);
+            Place(Rect(noButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(130f, -90f), new Vector2(220f, 80f));
+
+            confirmRoot.SetActive(false);
+
+            var panel = root.AddComponent<SaveLoadPanel>();
+            SetObjectArray(panel, "slots", slots);
+            SetReference(panel, "backButton", backButton);
+            SetReference(panel, "hintLabel", hint);
+            SetReference(panel, "confirmRoot", confirmRoot);
+            SetReference(panel, "confirmLabel", confirmLabel);
+            SetReference(panel, "confirmYesButton", yesButton);
+            SetReference(panel, "confirmNoButton", noButton);
+
+            return root;
+        }
+
+        private static SaveSlotView CreateSaveSlotRow(Transform parent, int index, float topY)
+        {
+            var row = NewUiObject("Slot_" + index, parent);
+            var background = row.AddComponent<Image>();
+            background.color = PlateColor;
+
+            var button = row.AddComponent<Button>();
+            button.targetGraphic = background;
+            row.AddComponent<ButtonClickSfx>();
+
+            Place(Rect(row), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, topY), new Vector2(1160f, SaveSlotRowHeight));
+
+            var title = CreateLabel("TitleLabel", row.transform, "空存档位", 34f, TextAlignmentOptions.Left);
+            Place(Rect(title.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(36f, 26f), new Vector2(700f, 48f));
+
+            var subtitle = CreateLabel("SubtitleLabel", row.transform, string.Empty, 28f, TextAlignmentOptions.Left);
+            subtitle.color = MutedTextColor;
+            Place(Rect(subtitle.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(36f, -26f), new Vector2(700f, 40f));
+
+            var deleteButton = CreateButton("DeleteButton", row.transform, "删除", NeutralColor, new Vector2(150f, 52f), 26f);
+            Place(Rect(deleteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, 34f), new Vector2(150f, 52f));
+
+            var overwriteButton = CreateButton("OverwriteButton", row.transform, "覆盖", NeutralColor, new Vector2(150f, 52f), 26f);
+            Place(Rect(overwriteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, -34f), new Vector2(150f, 52f));
+
+            var view = row.AddComponent<SaveSlotView>();
+            SetReference(view, "mainButton", button);
+            SetReference(view, "titleLabel", title);
+            SetReference(view, "subtitleLabel", subtitle);
+            SetReference(view, "deleteButton", deleteButton);
+            SetReference(view, "overwriteButton", overwriteButton);
+            return view;
+        }
+
+        private static GameObject InstantiatePanel(GameObject panelPrefab, Transform parent, string name = null)
         {
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(panelPrefab, parent);
-            instance.name = "SettingsPanel";
+            if (!string.IsNullOrEmpty(name))
+            {
+                instance.name = name;
+            }
+
             instance.SetActive(false);
             return instance;
         }
@@ -790,6 +912,25 @@ namespace WJ.EditorTools
             }
 
             property.objectReferenceValue = value;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetObjectArray(Object target, string fieldName, Object[] values)
+        {
+            var serialized = new SerializedObject(target);
+            var property = serialized.FindProperty(fieldName);
+            if (property == null || !property.isArray)
+            {
+                Debug.LogError($"[WJ] 数组字段不存在：{target.GetType().Name}.{fieldName}");
+                return;
+            }
+
+            property.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++)
+            {
+                property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            }
+
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 

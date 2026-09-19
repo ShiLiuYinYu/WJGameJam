@@ -3,6 +3,7 @@
     "rootNamespace": "WJ.Gameplay",
     "references": [
         "WJ.Core",
+        "WJ.Data",
         "WJ.Levels"
     ],
     "includePlatforms": [],

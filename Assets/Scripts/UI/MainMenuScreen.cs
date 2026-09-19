@@ -31,6 +31,9 @@ namespace WJ.UI
         [Header("设置面板")]
         [SerializeField] private SettingsPanel settingsPanel;
 
+        [Header("存档读档面板")]
+        [SerializeField] private SaveLoadPanel saveLoadPanel;
+
         private void Start()
         {
             AudioManager.Instance.PlayBgm(AudioManager.BgmMainMenu);
@@ -112,7 +115,13 @@ namespace WJ.UI
 
         private void OnSaveLoadClicked()
         {
-            Debug.Log("[MainMenuScreen] 存档读档暂未实现（占位按钮）。");
+            if (saveLoadPanel == null)
+            {
+                Debug.LogWarning("[MainMenuScreen] 未绑定 SaveLoadPanel。");
+                return;
+            }
+
+            saveLoadPanel.Open(Refresh);
         }
 
         private void OnSettingsClicked()

@@ -1,9 +1,10 @@
 # AGENTS.md — WJ
 
 Unity 6 (URP 2D) 模拟经营游戏：卖水果拼盘，水果拼成的形状影响售价，含多关卡与存档读档。
-当前为**骨架阶段**：主菜单（枢纽：开始营业 / 进货 / 店铺升级占位 / 存档读档占位）+ 营业场景（拼果盘出餐）+ 商店场景（拖货进货）+ 结算场景（按任意键下一天）+ 通用设置面板（BGM / 音效音量）。
+当前为**骨架阶段**：主菜单（枢纽：开始营业 / 进货 / 店铺升级占位 / 存档读档）+ 营业场景（拼果盘出餐）+ 商店场景（拖货进货）+ 结算场景（按任意键下一天）+ 通用设置面板（BGM / 音效音量）。
 音频系统已接入：每场景独立 BGM + 点击 / 放置水果 / 收钱 / 付钱音效（`WJ.Audio.AudioManager`，资源在 `Assets/Resources/Audio/`）。
 10 种水果，玩家金钱 / 天数 / 物品栏由 `WJ.Gameplay.PlayerProfile` 跨场景承载。
+存档读档已接入：3 个槽位（槽 0 自动存档），JSON 落盘 `<persistentDataPath>/saves/`（`WJ.Data.SaveSystem`），存档读档面板 `WJ.UI.SaveLoadPanel`。
 
 ## 技术栈
 
@@ -12,7 +13,7 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 
 ## 必读文档
 
-- `Assets/doc/rule/program/运行流程.md` — 启动顺序、场景流转时序、模块调用链、存档拟定流程（**改代码前先看这个**）
+- `Assets/doc/rule/program/运行流程.md` — 启动顺序、场景流转时序、模块调用链、存档读档流程（**改代码前先看这个**）
 - `Assets/doc/rule/program/架构规范.md` — 分层与依赖方向、单例/服务、UI 分层、编辑器工具链
 - `Assets/doc/rule/program/目录结构组织.md` — 目录、命名、包划分
 - `Assets/doc/rule/program/程序规范文档.md` — 提交规范、编码规范、MCP 配置、校验流程
@@ -33,7 +34,8 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 2. 涉及场景/UI：`manage_editor(action="play")` → 截图 → `manage_editor(action="stop")`
    （**编辑态截图拍不到 Screen Space Overlay 的 UI**，必须进 Play 模式）
 3. 涉及场景流转：完整走一遍 主菜单 → 开始营业 → 结束营业 → 主菜单 → 进货(商店) → 确认结算 → 下一天 → 结算 → 主菜单（天数 +1、待收货水果到货）
-4. 文档同步：本次改动是否改变了某个硬约束 / 某条流程步骤 / 某个已知坑？
+4. 涉及存档读档：主菜单「存档读档」→ 空槽新建 / 已有槽读取 / 删除 / 覆盖（每次均弹确认窗）；推进到第二天后检查自动槽（槽 0）已写入 `<persistentDataPath>/saves/slot0.json`
+5. 文档同步：本次改动是否改变了某个硬约束 / 某条流程步骤 / 某个已知坑？
    是 → 更新对应资产（`Assets/doc/rule/program/*.md` / `.opencode/skills/*/SKILL.md` / 本文件）；否 → 跳过
 
 ## 常见坑

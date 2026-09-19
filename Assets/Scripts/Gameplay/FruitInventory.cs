@@ -73,5 +73,16 @@ namespace WJ.Gameplay
 
             counts[fruit.Id] = GetCount(fruit) + amount;
         }
+
+        /// <summary>直接设置某种水果的数量（读档还原时使用），负数按 0 处理。</summary>
+        public void SetCount(FruitDefinition fruit, int amount)
+        {
+            if (fruit == null)
+            {
+                return;
+            }
+
+            counts[fruit.Id] = amount > 0 ? amount : 0;
+        }
     }
 }
