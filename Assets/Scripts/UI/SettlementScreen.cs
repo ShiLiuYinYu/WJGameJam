@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using WJ.Audio;
 using WJ.Core;
 using WJ.Gameplay;
 
@@ -21,6 +22,8 @@ namespace WJ.UI
 
         private void Start()
         {
+            AudioManager.Instance.PlayBgm(AudioManager.BgmSettlement);
+
             if (titleLabel != null)
             {
                 titleLabel.text = "第 " + PlayerProfile.CurrentDay + " 天结算";

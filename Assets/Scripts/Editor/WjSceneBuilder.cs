@@ -575,7 +575,7 @@ namespace WJ.EditorTools
 
             var window = NewUiObject("Window", root.transform);
             window.AddComponent<Image>().color = PanelColor;
-            Place(Rect(window), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 560f));
+            Place(Rect(window), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 720f));
 
             var title = CreateLabel("TitleLabel", window.transform, "游戏设置", 46f, TextAlignmentOptions.Center);
             Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-60f, -40f), new Vector2(500f, 70f));
@@ -584,20 +584,31 @@ namespace WJ.EditorTools
             Place(Rect(closeButton.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(120f, 56f));
 
             var bgmLabel = CreateLabel("BgmLabel", window.transform, "BGM 音量", 34f, TextAlignmentOptions.Center);
-            Place(Rect(bgmLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 110f), new Vector2(500f, 56f));
+            Place(Rect(bgmLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 190f), new Vector2(500f, 56f));
 
             var bgmSlider = CreateSlider("BgmSlider", window.transform, new Vector2(520f, 40f));
-            Place(Rect(bgmSlider.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 40f), new Vector2(520f, 40f));
+            Place(Rect(bgmSlider.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 130f), new Vector2(520f, 40f));
 
             var bgmValue = CreateLabel("BgmValueLabel", window.transform, "80%", 32f, TextAlignmentOptions.Center);
-            Place(Rect(bgmValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -20f), new Vector2(300f, 50f));
+            Place(Rect(bgmValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 74f), new Vector2(300f, 50f));
+
+            var sfxLabel = CreateLabel("SfxLabel", window.transform, "音效音量", 34f, TextAlignmentOptions.Center);
+            Place(Rect(sfxLabel.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 10f), new Vector2(500f, 56f));
+
+            var sfxSlider = CreateSlider("SfxSlider", window.transform, new Vector2(520f, 40f));
+            Place(Rect(sfxSlider.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -50f), new Vector2(520f, 40f));
+
+            var sfxValue = CreateLabel("SfxValueLabel", window.transform, "80%", 32f, TextAlignmentOptions.Center);
+            Place(Rect(sfxValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -106f), new Vector2(300f, 50f));
 
             var actionButton = CreateButton("ActionButton", window.transform, "退出游戏", PrimaryColor, new Vector2(320f, 86f), 36f);
-            Place(Rect(actionButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -150f), new Vector2(320f, 86f));
+            Place(Rect(actionButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -230f), new Vector2(320f, 86f));
 
             var panel = root.AddComponent<SettingsPanel>();
             SetReference(panel, "bgmSlider", bgmSlider);
             SetReference(panel, "bgmValueLabel", bgmValue);
+            SetReference(panel, "sfxSlider", sfxSlider);
+            SetReference(panel, "sfxValueLabel", sfxValue);
             SetReference(panel, "actionButton", actionButton);
             SetReference(panel, "actionLabel", actionButton.GetComponentInChildren<TextMeshProUGUI>());
             SetReference(panel, "closeButton", closeButton);
@@ -717,6 +728,7 @@ namespace WJ.EditorTools
 
             var button = go.AddComponent<Button>();
             button.targetGraphic = image;
+            go.AddComponent<ButtonClickSfx>();
 
             Rect(go).sizeDelta = size;
 

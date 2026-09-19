@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using WJ.Audio;
 using WJ.Core;
 using WJ.Gameplay;
 
@@ -32,6 +33,8 @@ namespace WJ.UI
 
         private void Start()
         {
+            AudioManager.Instance.PlayBgm(AudioManager.BgmMainMenu);
+
             if (startButton != null)
             {
                 startButton.onClick.AddListener(OnStartClicked);

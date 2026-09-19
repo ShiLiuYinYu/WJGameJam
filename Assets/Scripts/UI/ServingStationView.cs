@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using WJ.Audio;
 using WJ.Gameplay;
 
 namespace WJ.UI
@@ -87,6 +88,7 @@ namespace WJ.UI
             }
 
             platterView.ClearPlacedFruits();
+            AudioManager.Instance.PlaySfx(AudioManager.SfxCollectMoney);
             RefreshRevenueLabel();
             return true;
         }

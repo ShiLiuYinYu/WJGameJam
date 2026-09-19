@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using WJ.Audio;
 using WJ.Gameplay;
 
 namespace WJ.UI
@@ -100,7 +101,10 @@ namespace WJ.UI
             {
                 if (mode == DragMode.Add && cartView != null && cartView.ContainsScreenPoint(eventData.position))
                 {
-                    shopScreen.TryAddToCart(dragFruit);
+                    if (shopScreen.TryAddToCart(dragFruit))
+                    {
+                        AudioManager.Instance.PlaySfx(AudioManager.SfxPlaceFruit);
+                    }
                 }
                 else if (mode == DragMode.Remove && stallView != null && stallView.ContainsScreenPoint(eventData.position))
                 {

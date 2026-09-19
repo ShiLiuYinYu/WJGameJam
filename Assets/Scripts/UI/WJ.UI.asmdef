@@ -4,6 +4,7 @@
     "references": [
         "WJ.Core",
         "WJ.Data",
+        "WJ.Audio",
         "WJ.Gameplay",
         "WJ.Levels",
         "UnityEngine.UI",

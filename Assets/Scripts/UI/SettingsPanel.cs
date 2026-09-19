@@ -16,6 +16,10 @@ namespace WJ.UI
         [SerializeField] private Slider bgmSlider;
         [SerializeField] private TextMeshProUGUI bgmValueLabel;
 
+        [Header("音效音量")]
+        [SerializeField] private Slider sfxSlider;
+        [SerializeField] private TextMeshProUGUI sfxValueLabel;
+
         [Header("上下文操作按钮")]
         [SerializeField] private Button actionButton;
         [SerializeField] private TextMeshProUGUI actionLabel;
@@ -59,6 +63,15 @@ namespace WJ.UI
                 bgmSlider.onValueChanged.AddListener(OnBgmSliderChanged);
             }
 
+            if (sfxSlider != null)
+            {
+                sfxSlider.minValue = 0f;
+                sfxSlider.maxValue = 1f;
+                sfxSlider.wholeNumbers = false;
+                sfxSlider.SetValueWithoutNotify(SettingsService.SfxVolume);
+                sfxSlider.onValueChanged.AddListener(OnSfxSliderChanged);
+            }
+
             if (closeButton != null)
             {
                 closeButton.onClick.AddListener(Close);
@@ -87,7 +100,8 @@ namespace WJ.UI
             }
 
             gameObject.SetActive(true);
-            RefreshVolumeLabel(SettingsService.BgmVolume);
+            RefreshVolumeLabel(bgmValueLabel, SettingsService.BgmVolume);
+            RefreshVolumeLabel(sfxValueLabel, SettingsService.SfxVolume);
         }
 
         /// <summary>关闭面板。</summary>
@@ -99,14 +113,20 @@ namespace WJ.UI
         private void OnBgmSliderChanged(float value)
         {
             SettingsService.BgmVolume = value;
-            RefreshVolumeLabel(value);
+            RefreshVolumeLabel(bgmValueLabel, value);
         }
 
-        private void RefreshVolumeLabel(float value)
+        private void OnSfxSliderChanged(float value)
         {
-            if (bgmValueLabel != null)
+            SettingsService.SfxVolume = value;
+            RefreshVolumeLabel(sfxValueLabel, value);
+        }
+
+        private static void RefreshVolumeLabel(TextMeshProUGUI label, float value)
+        {
+            if (label != null)
             {
-                bgmValueLabel.text = Mathf.RoundToInt(value * 100f) + "%";
+                label.text = Mathf.RoundToInt(value * 100f) + "%";
             }
         }
 

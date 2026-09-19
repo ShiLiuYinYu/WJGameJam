@@ -2,6 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using WJ.Audio;
 using WJ.Gameplay;
 
 namespace WJ.UI
@@ -243,6 +244,7 @@ namespace WJ.UI
             if (platterView != null && platterView.ContainsScreenPoint(screenPoint))
             {
                 platterView.PlaceFruit(held, screenPoint);
+                AudioManager.Instance.PlaySfx(AudioManager.SfxPlaceFruit);
                 held = null;
                 SetDragIconVisible(false);
             }

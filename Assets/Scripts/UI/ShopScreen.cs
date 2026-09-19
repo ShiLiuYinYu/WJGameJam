@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using WJ.Audio;
 using WJ.Core;
 using WJ.Gameplay;
 
@@ -30,6 +31,8 @@ namespace WJ.UI
 
         private void Start()
         {
+            AudioManager.Instance.PlayBgm(AudioManager.BgmGameplay);
+
             if (backButton != null)
             {
                 backButton.onClick.AddListener(OnBackClicked);
@@ -120,6 +123,7 @@ namespace WJ.UI
             }
 
             cart.Clear();
+            AudioManager.Instance.PlaySfx(AudioManager.SfxPayMoney);
             SetHint("已确认结算：支出 ￥" + total + "（含运费 ￥" + PlayerProfile.ShippingFee + "），水果次日到货。");
             Refresh();
         }
