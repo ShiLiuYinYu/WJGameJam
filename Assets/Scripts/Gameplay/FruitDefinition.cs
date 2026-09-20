@@ -4,7 +4,8 @@ namespace WJ.Gameplay
 {
     /// <summary>
     /// 单个水果种类的静态定义。
-    /// 骨架阶段没有美术资源，用颜色块占位；后续替换为精灵图，接口保持不变。
+    /// 显示优先使用 <c>Assets/Art/Sprites/fruit/&lt;Id&gt;.png</c> 精灵图，
+    /// 缺图时回退到 <see cref="Color"/> 色块占位。
     /// </summary>
     public sealed class FruitDefinition
     {
@@ -14,7 +15,7 @@ namespace WJ.Gameplay
         /// <summary>水果显示名（如「苹果」）。</summary>
         public string DisplayName { get; }
 
-        /// <summary>占位美术颜色（后续替换为精灵图）。</summary>
+        /// <summary>缺图时的占位颜色（有精灵图时不再使用）。</summary>
         public Color Color { get; }
 
         /// <summary>玩家初始持有的数量。</summary>

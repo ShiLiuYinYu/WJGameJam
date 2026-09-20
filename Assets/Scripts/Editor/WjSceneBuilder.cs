@@ -40,11 +40,22 @@ namespace WJ.EditorTools
         private static readonly Color ServingHatchReadyColor = new Color(0.29f, 0.62f, 0.42f, 1f);
         private static readonly Color RevenueColor = new Color(0.16f, 0.20f, 0.24f, 1f);
         private static readonly Color DragLabelColor = new Color(0.12f, 0.14f, 0.16f, 0.92f);
-        private static readonly Color PortraitColor = new Color(0.20f, 0.26f, 0.31f, 1f);
+        private static readonly Color ButtonTextColor = new Color(0.34f, 0.18f, 0.19f, 1f);
+        private static readonly Color PaperTextColor = new Color(0.40f, 0.26f, 0.18f, 1f);
+        private static readonly Color PaperMutedColor = new Color(0.55f, 0.40f, 0.28f, 1f);
+
+        /// <summary>按钮底图 9 宫格边框的缩放系数（把 100px 圆角缩到约 18px）。</summary>
+        private const float ButtonCornerScale = 5.5f;
+
+        /// <summary>Game 场景各面板的叠加透明度（露出背景图，同时保证文字可读）。</summary>
+        private const float GameOverlayAlpha = 0.25f;
+        private const float GameHudAlpha = 0.45f;
+        private const float GameHatchAlpha = 0.45f;
+        private const float GamePlateAlpha = 0.30f;
 
         private const float FruitSize = 120f;
-        private const float PlateWidth = 1000f;
-        private const float PlateHeight = 420f;
+        private const float PlateWidth = 660f;
+        private const float PlateHeight = 545f;
 
         /// <summary>物品栏格子尺寸与间距（左侧 1/4 区域，两列布局）。</summary>
         private const float InventorySlotSize = 130f;
@@ -161,20 +172,20 @@ namespace WJ.EditorTools
 
             var canvas = CreateCanvas("Canvas");
 
-            var title = CreateLabel("TitleLabel", canvas.transform, "小镇果商", 120f, TextAlignmentOptions.Center);
-            Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 330f), new Vector2(1200f, 160f));
+            CreateBackground(canvas.transform, "cover", BackgroundColor);
 
-            var startButton = CreateButton("StartButton", canvas.transform, "开始游戏", PrimaryColor, new Vector2(460f, 120f), 44f);
-            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 150f), new Vector2(460f, 120f));
+            // 按钮统一放在右侧「小镇果商」logo 下方
+            var startButton = CreateButton("StartButton", canvas.transform, "开始游戏", PrimaryColor, new Vector2(420f, 104f), 40f);
+            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -120f), new Vector2(420f, 104f));
 
-            var loadButton = CreateButton("LoadButton", canvas.transform, "读取存档", NeutralColor, new Vector2(460f, 120f), 44f);
-            Place(Rect(loadButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(460f, 120f));
+            var loadButton = CreateButton("LoadButton", canvas.transform, "读取存档", NeutralColor, new Vector2(420f, 104f), 40f);
+            Place(Rect(loadButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -234f), new Vector2(420f, 104f));
 
-            var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(460f, 120f), 44f);
-            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -150f), new Vector2(460f, 120f));
+            var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(420f, 104f), 40f);
+            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -348f), new Vector2(420f, 104f));
 
-            var quitButton = CreateButton("QuitButton", canvas.transform, "退出游戏", NeutralColor, new Vector2(460f, 120f), 44f);
-            Place(Rect(quitButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -300f), new Vector2(460f, 120f));
+            var quitButton = CreateButton("QuitButton", canvas.transform, "退出游戏", NeutralColor, new Vector2(420f, 104f), 40f);
+            Place(Rect(quitButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -462f), new Vector2(420f, 104f));
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
             var saveLoadInstance = InstantiatePanel(saveLoadPrefab, canvas.transform);
@@ -195,24 +206,21 @@ namespace WJ.EditorTools
 
             var canvas = CreateCanvas("Canvas");
 
+            CreateBackground(canvas.transform, "main_menu", BackgroundColor);
+
             var title = CreateLabel("TitleLabel", canvas.transform, "水果拼盘", 110f, TextAlignmentOptions.Center);
             Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -50f), new Vector2(1200f, 140f));
 
-            // 额度显示（玩家持有金钱）
-            var money = CreateLabel("MoneyLabel", canvas.transform, "￥0", 54f, TextAlignmentOptions.Left);
-            Place(Rect(money.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(80f, -220f), new Vector2(560f, 100f));
+            // 额度显示（玩家持有金钱，落在背景「额度显示」木牌上）
+            var money = CreateLabel("MoneyLabel", canvas.transform, "￥0", 44f, TextAlignmentOptions.Left);
+            money.color = ButtonTextColor;
+            Place(Rect(money.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(272f, -295f), new Vector2(150f, 60f));
 
             // 开始营业（同一天只能一次）
             var startButton = CreateButton("StartButton", canvas.transform, "开始营业", PrimaryColor, new Vector2(400f, 120f), 46f);
             Place(Rect(startButton.gameObject), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-80f, -210f), new Vector2(400f, 120f));
 
-            // 人物立绘占位（美术资源未就绪）
-            var portrait = NewUiObject("PortraitPanel", canvas.transform);
-            portrait.AddComponent<Image>().color = PortraitColor;
-            Place(Rect(portrait), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -60f), new Vector2(380f, 480f));
-            var portraitLabel = CreateLabel("PlaceholderLabel", portrait.transform, "人物立绘", 40f, TextAlignmentOptions.Center);
-            Stretch(Rect(portraitLabel.gameObject));
-            portraitLabel.color = MutedTextColor;
+            // 人物立绘已包含在主菜单背景图中，不再单独放置占位。
 
             var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(340f, 100f), 36f);
             Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-620f, 200f), new Vector2(340f, 100f));
@@ -223,8 +231,9 @@ namespace WJ.EditorTools
             var shopButton = CreateButton("ShopButton", canvas.transform, "进货(商店)", NeutralColor, new Vector2(380f, 96f), 34f);
             Place(Rect(shopButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-600f, 80f), new Vector2(380f, 96f));
 
-            var dayLabel = CreateLabel("DayLabel", canvas.transform, "第 1 天", 44f, TextAlignmentOptions.Center);
-            Place(Rect(dayLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 86f), new Vector2(500f, 96f));
+            var dayLabel = CreateLabel("DayLabel", canvas.transform, "第 1 天", 34f, TextAlignmentOptions.Left);
+            dayLabel.color = ButtonTextColor;
+            Place(Rect(dayLabel.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(256f, -612f), new Vector2(160f, 60f));
 
             var saveLoadButton = CreateButton("SaveLoadButton", canvas.transform, "存档读档", NeutralColor, new Vector2(380f, 96f), 34f);
             Place(Rect(saveLoadButton.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(600f, 80f), new Vector2(380f, 96f));
@@ -253,6 +262,8 @@ namespace WJ.EditorTools
             sessionGo.AddComponent<BusinessSession>();
 
             var canvas = CreateCanvas("Canvas");
+
+            CreateBackground(canvas.transform, "game", BackgroundColor);
 
             // 全屏输入区：统一接收点击，再按指针所在区域分发（放在最底层）
             var inputCatcher = NewUiObject("InputCatcher", canvas.transform);
@@ -436,7 +447,7 @@ namespace WJ.EditorTools
         private static InventoryView BuildInventoryPanel(GameObject root, out Button settingsButton, out TextMeshProUGUI statusLabel)
         {
             var background = root.AddComponent<Image>();
-            background.color = InventoryColor;
+            background.color = WithAlpha(InventoryColor, GameOverlayAlpha);
             background.raycastTarget = false;
 
             Anchor(Rect(root), new Vector2(0f, 0f), new Vector2(0.25f, 1f));
@@ -444,7 +455,7 @@ namespace WJ.EditorTools
             // 上 1/5：营业状态 + 设置按钮
             var hud = NewUiObject("HudPanel", root.transform);
             var hudImage = hud.AddComponent<Image>();
-            hudImage.color = PanelColor;
+            hudImage.color = WithAlpha(PanelColor, GameHudAlpha);
             hudImage.raycastTarget = false;
             Anchor(Rect(hud), new Vector2(0f, 1f - InventoryHudRatio), new Vector2(1f, 1f));
 
@@ -459,13 +470,13 @@ namespace WJ.EditorTools
             Place(Rect(title.gameObject), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -22f), new Vector2(400f, 56f));
 
             var slotContainer = NewUiObject("SlotContainer", root.transform);
-            Place(Rect(slotContainer), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(320f, 800f));
+            Place(Rect(slotContainer), new Vector2(0.5f, 1f - InventoryHudRatio), new Vector2(0.5f, 1f), new Vector2(0f, -96f), new Vector2(452f, 800f));
 
             var layout = slotContainer.AddComponent<GridLayoutGroup>();
             layout.cellSize = new Vector2(InventorySlotSize, InventorySlotSize);
             layout.spacing = new Vector2(InventorySlotSpacing, InventorySlotSpacing);
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            layout.constraintCount = 2;
+            layout.constraintCount = 3;
             layout.childAlignment = TextAnchor.UpperCenter;
 
             var fruits = FruitCatalog.Fruits;
@@ -485,7 +496,10 @@ namespace WJ.EditorTools
             Rect(slot).sizeDelta = new Vector2(size, size);
 
             var icon = slot.AddComponent<Image>();
-            icon.color = NeutralColor;
+            var sprite = LoadFruitSprite(fruitId);
+            icon.sprite = sprite;
+            icon.preserveAspect = sprite != null;
+            icon.color = sprite != null ? Color.white : NeutralColor;
             icon.raycastTarget = false;
 
             var nameLabel = CreateLabel("NameLabel", slot.transform, string.Empty, 28f, TextAlignmentOptions.Center);
@@ -495,7 +509,7 @@ namespace WJ.EditorTools
 
             var countLabel = CreateLabel("CountLabel", slot.transform, "0", 28f, TextAlignmentOptions.BottomRight);
             Place(Rect(countLabel.gameObject), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-8f, 6f), new Vector2(64f, 36f));
-            countLabel.color = DragLabelColor;
+            countLabel.color = TextColor;
             countLabel.fontStyle = FontStyles.Bold;
 
             var slotView = slot.AddComponent<InventorySlotView>();
@@ -504,13 +518,19 @@ namespace WJ.EditorTools
             SetReference(slotView, "countLabel", countLabel);
         }
 
+        /// <summary>按水果标识加载精灵图；资源缺失时返回 null（界面回退为色块）。</summary>
+        private static Sprite LoadFruitSprite(string fruitId)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/fruit/" + fruitId + ".png");
+        }
+
         /// <summary>
         /// 构建右侧 3/4 出餐台：上方 1/5 出餐口、下方 1/5 当日收入、中间为可拖动的果盘。
         /// </summary>
         private static PlatterView BuildServiceAreaPanel(GameObject root, out ServingStationView servingStation)
         {
             var background = root.AddComponent<Image>();
-            background.color = PlatterColor;
+            background.color = WithAlpha(PlatterColor, GameOverlayAlpha);
             background.raycastTarget = false;
 
             Anchor(Rect(root), new Vector2(0.25f, 0f), new Vector2(1f, 1f));
@@ -518,7 +538,7 @@ namespace WJ.EditorTools
             // 上 1/5：出餐口（后续显示顾客头像与需求对话框）
             var hatch = NewUiObject("ServingHatch", root.transform);
             var hatchImage = hatch.AddComponent<Image>();
-            hatchImage.color = ServingHatchColor;
+            hatchImage.color = WithAlpha(ServingHatchColor, GameHatchAlpha);
             hatchImage.raycastTarget = false;
             Anchor(Rect(hatch), new Vector2(0f, 1f - ServingHatchRatio), new Vector2(1f, 1f));
 
@@ -532,7 +552,7 @@ namespace WJ.EditorTools
             // 下 1/5：当日收入
             var revenue = NewUiObject("RevenuePanel", root.transform);
             var revenueImage = revenue.AddComponent<Image>();
-            revenueImage.color = RevenueColor;
+            revenueImage.color = WithAlpha(RevenueColor, GameHatchAlpha);
             revenueImage.raycastTarget = false;
             Anchor(Rect(revenue), Vector2.zero, new Vector2(1f, RevenueStripRatio));
 
@@ -547,7 +567,10 @@ namespace WJ.EditorTools
             // 中间：可拖动果盘（排最后，拖动时显示在出餐口/收入条之上）
             var plate = NewUiObject("Plate", root.transform);
             var plateImage = plate.AddComponent<Image>();
-            plateImage.color = PlateColor;
+            var plateSprite = LoadUiSprite("basket");
+            plateImage.sprite = plateSprite;
+            plateImage.preserveAspect = plateSprite != null;
+            plateImage.color = plateSprite != null ? Color.white : WithAlpha(PlateColor, GamePlateAlpha);
             plateImage.raycastTarget = false;
             Place(Rect(plate), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PlateWidth, PlateHeight));
 
@@ -558,8 +581,8 @@ namespace WJ.EditorTools
             servingStation = root.AddComponent<ServingStationView>();
             SetReference(servingStation, "hatchRect", Rect(hatch));
             SetReference(servingStation, "hatchImage", hatchImage);
-            SetColor(servingStation, "normalColor", ServingHatchColor);
-            SetColor(servingStation, "readyColor", ServingHatchReadyColor);
+            SetColor(servingStation, "normalColor", WithAlpha(ServingHatchColor, GameHatchAlpha));
+            SetColor(servingStation, "readyColor", WithAlpha(ServingHatchReadyColor, 0.75f));
             SetReference(servingStation, "platterView", view);
             SetReference(servingStation, "revenueLabel", revenueLabel);
 
@@ -689,15 +712,15 @@ namespace WJ.EditorTools
             dim.AddComponent<Image>().color = DimColor;
             Stretch(Rect(dim));
 
+            // 存档界面不铺底板，直接以纸签 + 图标呈现（Dim 仍保留以承接点击）。
             var window = NewUiObject("Window", root.transform);
-            window.AddComponent<Image>().color = PanelColor;
             Place(Rect(window), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1280f, 800f));
 
             var title = CreateLabel("TitleLabel", window.transform, "存档读档", 48f, TextAlignmentOptions.Center);
             Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -34f), new Vector2(600f, 72f));
 
-            var backButton = CreateButton("BackButton", window.transform, "返回", NeutralColor, new Vector2(150f, 64f), 30f);
-            Place(Rect(backButton.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(28f, -28f), new Vector2(150f, 64f));
+            var backButton = CreateIconButton("BackButton", window.transform, "icon_back", "返回", new Vector2(96f, 96f));
+            Place(Rect(backButton.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(36f, -30f), new Vector2(96f, 96f));
 
             var hint = CreateLabel("HintLabel", window.transform, string.Empty, 28f, TextAlignmentOptions.Center);
             hint.color = MutedTextColor;
@@ -749,7 +772,10 @@ namespace WJ.EditorTools
         {
             var row = NewUiObject("Slot_" + index, parent);
             var background = row.AddComponent<Image>();
-            background.color = PlateColor;
+            var paper = LoadUiSprite("save_paper");
+            background.sprite = paper;
+            background.preserveAspect = false;
+            background.color = paper != null ? Color.white : PlateColor;
 
             var button = row.AddComponent<Button>();
             button.targetGraphic = background;
@@ -758,17 +784,18 @@ namespace WJ.EditorTools
             Place(Rect(row), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, topY), new Vector2(1160f, SaveSlotRowHeight));
 
             var title = CreateLabel("TitleLabel", row.transform, "空存档位", 34f, TextAlignmentOptions.Left);
-            Place(Rect(title.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(36f, 26f), new Vector2(700f, 48f));
+            title.color = PaperTextColor;
+            Place(Rect(title.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(56f, 26f), new Vector2(700f, 48f));
 
             var subtitle = CreateLabel("SubtitleLabel", row.transform, string.Empty, 28f, TextAlignmentOptions.Left);
-            subtitle.color = MutedTextColor;
-            Place(Rect(subtitle.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(36f, -26f), new Vector2(700f, 40f));
+            subtitle.color = PaperMutedColor;
+            Place(Rect(subtitle.gameObject), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(56f, -26f), new Vector2(700f, 40f));
 
-            var deleteButton = CreateButton("DeleteButton", row.transform, "删除", NeutralColor, new Vector2(150f, 52f), 26f);
-            Place(Rect(deleteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, 34f), new Vector2(150f, 52f));
+            var deleteButton = CreateIconButton("DeleteButton", row.transform, "icon_delete", "删除", new Vector2(76f, 76f));
+            Place(Rect(deleteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-112f, 0f), new Vector2(76f, 76f));
 
-            var overwriteButton = CreateButton("OverwriteButton", row.transform, "覆盖", NeutralColor, new Vector2(150f, 52f), 26f);
-            Place(Rect(overwriteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, -34f), new Vector2(150f, 52f));
+            var overwriteButton = CreateIconButton("OverwriteButton", row.transform, "icon_overwrite", "覆盖", new Vector2(76f, 76f));
+            Place(Rect(overwriteButton.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-24f, 0f), new Vector2(76f, 76f));
 
             var view = row.AddComponent<SaveSlotView>();
             SetReference(view, "mainButton", button);
@@ -804,6 +831,43 @@ namespace WJ.EditorTools
             camera.orthographicSize = 5.4f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = BackgroundColor;
+        }
+
+        /// <summary>在 Canvas 最底层铺一张全屏背景图；缺图时回退纯色底。</summary>
+        private static void CreateBackground(Transform canvas, string spriteName, Color fallbackColor)
+        {
+            var go = NewUiObject("Background", canvas);
+            var image = go.AddComponent<Image>();
+            image.sprite = LoadBackgroundSprite(spriteName);
+            image.preserveAspect = false;
+            image.color = image.sprite != null ? Color.white : fallbackColor;
+            image.raycastTarget = false;
+            Stretch(Rect(go));
+            Rect(go).SetAsFirstSibling();
+        }
+
+        /// <summary>按名称加载背景图精灵；资源缺失返回 null。</summary>
+        private static Sprite LoadBackgroundSprite(string spriteName)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/background/" + spriteName + ".png");
+        }
+
+        /// <summary>加载通用按钮底图精灵；资源缺失返回 null（回退纯色块）。</summary>
+        private static Sprite LoadButtonSprite()
+        {
+            return LoadUiSprite("button");
+        }
+
+        /// <summary>按名称加载 UI 精灵（Assets/Art/Sprites/ui）；资源缺失返回 null。</summary>
+        private static Sprite LoadUiSprite(string spriteName)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/ui/" + spriteName + ".png");
+        }
+
+        /// <summary>返回同色但指定透明度的颜色。</summary>
+        private static Color WithAlpha(Color color, float alpha)
+        {
+            return new Color(color.r, color.g, color.b, alpha);
         }
 
         private static void CreateEventSystem()
@@ -891,7 +955,20 @@ namespace WJ.EditorTools
         {
             var go = NewUiObject(name, parent);
             var image = go.AddComponent<Image>();
-            image.color = color;
+            var sprite = LoadButtonSprite();
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.type = Image.Type.Sliced;
+                // 底图圆角约 100px，直接用会因按钮高度小于圆角直径而被压成椭圆；
+                // 用 pixelsPerUnitMultiplier 把 9 宫格边框缩到约 18px，保持圆角矩形观感。
+                image.pixelsPerUnitMultiplier = ButtonCornerScale;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.color = color;
+            }
 
             var button = go.AddComponent<Button>();
             button.targetGraphic = image;
@@ -901,6 +978,35 @@ namespace WJ.EditorTools
 
             var label = CreateLabel("Label", go.transform, text, fontSize, TextAlignmentOptions.Center);
             Stretch(Rect(label.gameObject));
+            if (sprite != null)
+            {
+                label.color = ButtonTextColor;
+            }
+
+            return button;
+        }
+
+        /// <summary>用 UI 精灵做图标按钮（不显示文字）；缺图时回退纯色块 + fallbackText。</summary>
+        private static Button CreateIconButton(string name, Transform parent, string spriteName, string fallbackText, Vector2 size)
+        {
+            var go = NewUiObject(name, parent);
+            var image = go.AddComponent<Image>();
+            var sprite = LoadUiSprite(spriteName);
+            image.sprite = sprite;
+            image.preserveAspect = true;
+            image.color = sprite != null ? Color.white : NeutralColor;
+
+            var button = go.AddComponent<Button>();
+            button.targetGraphic = image;
+            go.AddComponent<ButtonClickSfx>();
+
+            Rect(go).sizeDelta = size;
+
+            if (sprite == null)
+            {
+                var label = CreateLabel("Label", go.transform, fallbackText, 26f, TextAlignmentOptions.Center);
+                Stretch(Rect(label.gameObject));
+            }
 
             return button;
         }

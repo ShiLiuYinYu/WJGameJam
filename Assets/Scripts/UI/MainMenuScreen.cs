@@ -86,7 +86,15 @@ namespace WJ.UI
 
                 if (startButton.image != null)
                 {
-                    startButton.image.color = available ? StartEnabledColor : StartDisabledColor;
+                    // 使用按钮底图精灵时用「白/灰」相乘着色，回退色块时用原来的绿/灰。
+                    if (startButton.image.sprite != null)
+                    {
+                        startButton.image.color = available ? Color.white : StartDisabledColor;
+                    }
+                    else
+                    {
+                        startButton.image.color = available ? StartEnabledColor : StartDisabledColor;
+                    }
                 }
             }
         }

@@ -58,6 +58,28 @@ namespace WJ.UI
             return RectTransformUtility.RectangleContainsScreenPoint(PanelRect, screenPoint, null);
         }
 
+        /// <summary>取某个水果种类对应格子的图标精灵；没有精灵时返回 false。</summary>
+        public bool TryGetIconSprite(FruitDefinition definition, out Sprite sprite)
+        {
+            sprite = null;
+
+            if (definition == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].Definition == definition)
+                {
+                    sprite = slots[i].IconSprite;
+                    return sprite != null;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>取屏幕点下（最上层）格子对应的水果种类；没有命中返回 false。</summary>
         public bool TryGetFruitAtScreenPoint(Vector2 screenPoint, out FruitDefinition definition)
         {

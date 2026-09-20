@@ -6,7 +6,7 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 物品栏中的单个格子：显示水果色块、名称与右下角数量。
+    /// 物品栏中的单个格子：显示水果图标（精灵图，缺图时回退色块）、名称与右下角数量。
     /// </summary>
     public class InventorySlotView : MonoBehaviour
     {
@@ -18,6 +18,12 @@ namespace WJ.UI
 
         /// <summary>该格子对应的水果种类，未绑定时为 null。</summary>
         public FruitDefinition Definition { get; private set; }
+
+        /// <summary>该格子图标使用的精灵图，未配置时为 null（此时回退为色块）。</summary>
+        public Sprite IconSprite
+        {
+            get { return icon != null ? icon.sprite : null; }
+        }
 
         private RectTransform SlotRect
         {
@@ -37,21 +43,30 @@ namespace WJ.UI
         {
             Definition = definition;
 
+            bool hasSprite = icon != null && icon.sprite != null;
+
             if (nameLabel != null)
             {
-                nameLabel.text = definition != null ? definition.DisplayName : string.Empty;
+                nameLabel.text = definition != null && !hasSprite ? definition.DisplayName : string.Empty;
             }
 
             if (icon != null && definition != null)
             {
-                Color color = definition.Color;
-                if (count <= 0)
+                if (hasSprite)
                 {
-                    color *= 0.4f;
+                    icon.color = new Color(1f, 1f, 1f, count <= 0 ? 0.35f : 1f);
                 }
+                else
+                {
+                    Color color = definition.Color;
+                    if (count <= 0)
+                    {
+                        color *= 0.4f;
+                    }
 
-                color.a = 1f;
-                icon.color = color;
+                    color.a = 1f;
+                    icon.color = color;
+                }
             }
 
             SetCount(count);

@@ -243,7 +243,13 @@ namespace WJ.UI
 
             if (platterView != null && platterView.ContainsScreenPoint(screenPoint))
             {
-                platterView.PlaceFruit(held, screenPoint);
+                Sprite sprite = null;
+                if (inventoryView != null)
+                {
+                    inventoryView.TryGetIconSprite(held, out sprite);
+                }
+
+                platterView.PlaceFruit(held, sprite, screenPoint);
                 AudioManager.Instance.PlaySfx(AudioManager.SfxPlaceFruit);
                 held = null;
                 SetDragIconVisible(false);
@@ -252,14 +258,24 @@ namespace WJ.UI
 
         private void ShowHeldIcon()
         {
-            if (dragIconImage != null && held != null)
+            if (held == null)
             {
-                dragIconImage.color = held.Color;
+                return;
             }
 
-            if (dragIconLabel != null && held != null)
+            Sprite sprite = null;
+            bool hasSprite = inventoryView != null && inventoryView.TryGetIconSprite(held, out sprite);
+
+            if (dragIconImage != null)
             {
-                dragIconLabel.text = held.DisplayName;
+                dragIconImage.sprite = hasSprite ? sprite : null;
+                dragIconImage.preserveAspect = hasSprite;
+                dragIconImage.color = hasSprite ? Color.white : held.Color;
+            }
+
+            if (dragIconLabel != null)
+            {
+                dragIconLabel.text = hasSprite ? string.Empty : held.DisplayName;
             }
 
             SetDragIconVisible(true);

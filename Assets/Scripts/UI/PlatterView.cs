@@ -118,8 +118,8 @@ namespace WJ.UI
             Plate.anchoredPosition = plateHomePosition;
         }
 
-        /// <summary>把水果放置到屏幕点对应的盘面位置，新放置的位于最上层。</summary>
-        public void PlaceFruit(FruitDefinition definition, Vector2 screenPoint)
+        /// <summary>把水果放置到屏幕点对应的盘面位置，新放置的位于最上层；sprite 为 null 时回退色块。</summary>
+        public void PlaceFruit(FruitDefinition definition, Sprite sprite, Vector2 screenPoint)
         {
             if (definition == null)
             {
@@ -135,8 +135,18 @@ namespace WJ.UI
             fruitRect.sizeDelta = fruitSize;
 
             var image = fruit.GetComponent<Image>();
-            image.color = definition.Color;
             image.raycastTarget = false;
+
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.preserveAspect = true;
+                image.color = Color.white;
+            }
+            else
+            {
+                image.color = definition.Color;
+            }
 
             var nameObject = new GameObject("Name", typeof(RectTransform));
             var nameRect = (RectTransform)nameObject.transform;
@@ -147,7 +157,7 @@ namespace WJ.UI
             nameRect.offsetMax = Vector2.zero;
 
             var label = nameObject.AddComponent<TextMeshProUGUI>();
-            label.text = definition.DisplayName;
+            label.text = sprite != null ? string.Empty : definition.DisplayName;
             label.fontSize = fruitSize.x * 0.32f;
             label.alignment = TextAlignmentOptions.Center;
             label.color = new Color(0.12f, 0.14f, 0.16f, 0.92f);
