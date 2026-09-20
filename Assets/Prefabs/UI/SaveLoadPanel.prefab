@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -204,8 +204,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7A7A\u5B58\u6863\u4F4D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -708,8 +708,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u786E\u8BA4"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -845,8 +845,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7A7A\u5B58\u6863\u4F4D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1479,8 +1479,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1616,8 +1616,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u5B58\u6863\u8BFB\u6863"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2082,8 +2082,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2219,8 +2219,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u7A7A\u5B58\u6863\u4F4D"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2925,8 +2925,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3195,8 +3195,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -3468,8 +3468,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: "\u53D6\u6D88"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
-  m_sharedMaterial: {fileID: 5596568063558382305, guid: cd43ccafad2a08942897a78e57704b3c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
+  m_sharedMaterial: {fileID: -3828213564118981523, guid: 7cb060e08182b454e8dbcf3971fbfb85, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

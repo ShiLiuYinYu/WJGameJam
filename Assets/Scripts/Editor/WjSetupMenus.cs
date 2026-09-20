@@ -16,11 +16,11 @@ namespace WJ.EditorTools
         /// <summary>编辑器菜单根路径。</summary>
         public const string MenuRoot = "WJ/Setup";
 
-        /// <summary>源字体路径（开发用占位字体，发布前需替换为商用授权字体）。</summary>
-        public const string SourceFontPath = "Assets/Art/Fonts/Deng.ttf";
+        /// <summary>源字体路径（站酷庆科黄油体，SIL OFL 1.1，可商用，许可证见同目录 OFL 文本）。</summary>
+        public const string SourceFontPath = "Assets/Art/Fonts/ZCOOLQingKeHuangYou-Regular.ttf";
 
         /// <summary>生成的 TMP 字体资源路径。</summary>
-        public const string FontAssetPath = "Assets/Art/Fonts/Deng SDF.asset";
+        public const string FontAssetPath = "Assets/Art/Fonts/ZCOOLQingKeHuangYou SDF.asset";
 
         /// <summary>导入 TMP 基础资源（TMP Settings / 默认字体 / 着色器等）。</summary>
         [MenuItem(MenuRoot + "/1. 导入 TMP 基础资源")]

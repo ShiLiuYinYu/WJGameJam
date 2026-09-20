@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f4ac1ac7b413946489e521fdfc9db0b5
+guid: 0d19ee2641e096e4da7135aef3779d53
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - DengXian
+  - ZCOOL QingKe HuangYou
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
