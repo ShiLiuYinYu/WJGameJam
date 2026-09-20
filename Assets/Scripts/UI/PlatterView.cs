@@ -14,7 +14,12 @@ namespace WJ.UI
     {
         [SerializeField] private RectTransform plateRect;
         [SerializeField] private TMP_FontAsset fruitFont;
+
+        /// <summary>水果显示尺寸（固定，不随体积缩放）。</summary>
         [SerializeField] private Vector2 fruitSize = new Vector2(120f, 120f);
+
+        /// <summary>常驻容量提示文本（显示「果盘 已用/总容量 格」）。</summary>
+        [SerializeField] private TextMeshProUGUI capacityLabel;
 
         private readonly List<RectTransform> placedFruits = new List<RectTransform>();
         private readonly List<FruitDefinition> placedDefinitions = new List<FruitDefinition>();
@@ -22,6 +27,8 @@ namespace WJ.UI
         private Vector2 plateHomePosition;
         private Vector2 grabOffset;
         private bool homeRecorded;
+        private int capacity = PlayerProfile.BasePlatterCapacity;
+        private int currentVolume;
 
         private RectTransform Plate
         {
@@ -50,9 +57,25 @@ namespace WJ.UI
         /// <summary>盘面上已放置的水果种类（出餐结算用，按放置顺序）。</summary>
         public IReadOnlyList<FruitDefinition> PlacedFruits => placedDefinitions;
 
+        /// <summary>果盘容量（格）。</summary>
+        public int Capacity
+        {
+            get { return capacity; }
+            set
+            {
+                capacity = value > 0 ? value : PlayerProfile.BasePlatterCapacity;
+                RefreshCapacityLabel();
+            }
+        }
+
+        /// <summary>盘面上已占用的体积（格）。</summary>
+        public int PlacedVolume => currentVolume;
+
         private void Awake()
         {
+            capacity = PlayerProfile.PlatterCapacity;
             RecordHomePosition();
+            RefreshCapacityLabel();
         }
 
         /// <summary>记录盘子初始位置，供拖动结束后回位。</summary>
@@ -119,12 +142,14 @@ namespace WJ.UI
         }
 
         /// <summary>把水果放置到屏幕点对应的盘面位置，新放置的位于最上层；sprite 为 null 时回退色块。</summary>
-        public void PlaceFruit(FruitDefinition definition, Sprite sprite, Vector2 screenPoint)
+        public bool PlaceFruit(FruitDefinition definition, Sprite sprite, Vector2 screenPoint)
         {
             if (definition == null)
             {
-                return;
+                return false;
             }
+
+            Vector2 displaySize = fruitSize;
 
             var fruit = new GameObject("Fruit_" + definition.Id, typeof(RectTransform), typeof(Image));
             var fruitRect = (RectTransform)fruit.transform;
@@ -132,7 +157,7 @@ namespace WJ.UI
             fruitRect.anchorMin = new Vector2(0.5f, 0.5f);
             fruitRect.anchorMax = new Vector2(0.5f, 0.5f);
             fruitRect.pivot = new Vector2(0.5f, 0.5f);
-            fruitRect.sizeDelta = fruitSize;
+            fruitRect.sizeDelta = displaySize;
 
             var image = fruit.GetComponent<Image>();
             image.raycastTarget = false;
@@ -158,7 +183,7 @@ namespace WJ.UI
 
             var label = nameObject.AddComponent<TextMeshProUGUI>();
             label.text = sprite != null ? string.Empty : definition.DisplayName;
-            label.fontSize = fruitSize.x * 0.32f;
+            label.fontSize = displaySize.x * 0.32f;
             label.alignment = TextAlignmentOptions.Center;
             label.color = new Color(0.12f, 0.14f, 0.16f, 0.92f);
             label.raycastTarget = false;
@@ -169,13 +194,31 @@ namespace WJ.UI
 
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle(Plate, screenPoint, null, out Vector2 localPoint))
             {
-                fruitRect.anchoredPosition = ClampToPlate(localPoint);
+                fruitRect.anchoredPosition = ClampToPlate(localPoint, displaySize);
             }
 
             fruitRect.SetAsLastSibling();
 
             placedFruits.Add(fruitRect);
             placedDefinitions.Add(definition);
+            currentVolume += definition.Volume;
+            RefreshCapacityLabel();
+            return true;
+        }
+
+        /// <summary>盘面剩余容量是否放得下该水果（体积之和 ≤ 容量）。</summary>
+        public bool CanPlace(FruitDefinition definition)
+        {
+            return definition != null && currentVolume + definition.Volume <= capacity;
+        }
+
+        /// <summary>刷新常驻容量提示文本（果盘 已用/总容量 格）。</summary>
+        private void RefreshCapacityLabel()
+        {
+            if (capacityLabel != null)
+            {
+                capacityLabel.text = "果盘 " + currentVolume + "/" + capacity + " 格";
+            }
         }
 
         /// <summary>取屏幕点下最上层的水果并从盘面移除；成功时返回其种类。</summary>
@@ -193,12 +236,14 @@ namespace WJ.UI
             definition = placedDefinitions[index];
             placedFruits.RemoveAt(index);
             placedDefinitions.RemoveAt(index);
+            currentVolume -= definition.Volume;
 
             if (fruitRect != null)
             {
                 Destroy(fruitRect.gameObject);
             }
 
+            RefreshCapacityLabel();
             return true;
         }
 
@@ -217,6 +262,8 @@ namespace WJ.UI
 
             placedFruits.Clear();
             placedDefinitions.Clear();
+            currentVolume = 0;
+            RefreshCapacityLabel();
             return result;
         }
 
@@ -233,6 +280,8 @@ namespace WJ.UI
 
             placedFruits.Clear();
             placedDefinitions.Clear();
+            currentVolume = 0;
+            RefreshCapacityLabel();
         }
 
         private int IndexOfFruitAt(Vector2 screenPoint)
@@ -248,10 +297,10 @@ namespace WJ.UI
             return -1;
         }
 
-        private Vector2 ClampToPlate(Vector2 localPoint)
+        private Vector2 ClampToPlate(Vector2 localPoint, Vector2 fruitDisplaySize)
         {
             Vector2 halfPlate = Plate.rect.size * 0.5f;
-            Vector2 halfFruit = fruitSize * 0.5f;
+            Vector2 halfFruit = fruitDisplaySize * 0.5f;
             float maxX = Mathf.Max(0f, halfPlate.x - halfFruit.x);
             float maxY = Mathf.Max(0f, halfPlate.y - halfFruit.y);
             return new Vector2(Mathf.Clamp(localPoint.x, -maxX, maxX), Mathf.Clamp(localPoint.y, -maxY, maxY));

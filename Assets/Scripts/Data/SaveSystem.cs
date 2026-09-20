@@ -18,7 +18,7 @@ namespace WJ.Data
         public const int AutoSlotIndex = 0;
 
         /// <summary>当前存档格式版本号。</summary>
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         private const string SaveFolderName = "saves";
         private const string SlotFileNameFormat = "slot{0}.json";

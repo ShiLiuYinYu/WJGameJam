@@ -40,7 +40,7 @@ namespace WJ.UI
             slots.AddRange(slotContainer.GetComponentsInChildren<ShopSlotView>(true));
         }
 
-        /// <summary>按果摊语义展示全部水果（附带文本为进货单价）。</summary>
+        /// <summary>按果摊语义展示全部水果（已解锁显示进货单价，未解锁显示锁定态与解锁天数）。</summary>
         public void ShowStall()
         {
             var fruits = FruitCatalog.Fruits;
@@ -48,8 +48,22 @@ namespace WJ.UI
             for (int i = 0; i < slots.Count; i++)
             {
                 FruitDefinition definition = i < fruits.Count ? fruits[i] : null;
-                string value = definition != null ? "￥" + definition.BuyPrice : string.Empty;
-                slots[i].Bind(definition, value, false);
+                bool locked = definition != null && !PlayerProfile.IsFruitUnlocked(definition);
+                string value;
+                if (definition == null)
+                {
+                    value = string.Empty;
+                }
+                else if (locked)
+                {
+                    value = "第 " + definition.UnlockDay + " 天解锁";
+                }
+                else
+                {
+                    value = "￥" + definition.BuyPrice;
+                }
+
+                slots[i].Bind(definition, value, locked, locked);
             }
         }
 
@@ -101,7 +115,7 @@ namespace WJ.UI
 
             for (int i = slots.Count - 1; i >= 0; i--)
             {
-                if (slots[i].Definition != null && slots[i].ContainsScreenPoint(screenPoint))
+                if (slots[i].Definition != null && !slots[i].IsLocked && slots[i].ContainsScreenPoint(screenPoint))
                 {
                     definition = slots[i].Definition;
                     return true;

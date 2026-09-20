@@ -26,10 +26,51 @@ namespace WJ.UI
                 settingsButton.onClick.AddListener(OnSettingsClicked);
             }
 
-            if (statusLabel != null)
+            if (settingsPanel != null)
             {
-                statusLabel.text = "营业中 · 第 " + PlayerProfile.CurrentDay + " 天";
+                settingsPanel.Closed += OnSettingsClosed;
             }
+
+            var session = BusinessSession.Current;
+            if (session != null)
+            {
+                session.StateChanged += RefreshStatus;
+            }
+
+            RefreshStatus();
+        }
+
+        private void OnDestroy()
+        {
+            if (settingsPanel != null)
+            {
+                settingsPanel.Closed -= OnSettingsClosed;
+            }
+
+            var session = BusinessSession.Current;
+            if (session != null)
+            {
+                session.StateChanged -= RefreshStatus;
+            }
+        }
+
+        private void RefreshStatus()
+        {
+            if (statusLabel == null)
+            {
+                return;
+            }
+
+            var session = BusinessSession.Current;
+            string text = "营业中 · 第 " + PlayerProfile.CurrentDay + " 天";
+            if (session != null)
+            {
+                text += session.AllCustomersServed
+                    ? " · 今日已接待完"
+                    : " · 剩余顾客 " + session.RemainingCustomers;
+            }
+
+            statusLabel.text = text;
         }
 
         private void OnSettingsClicked()
@@ -40,7 +81,22 @@ namespace WJ.UI
                 return;
             }
 
+            var session = BusinessSession.Current;
+            if (session != null)
+            {
+                session.Paused = true;
+            }
+
             settingsPanel.Open("结束营业", OnEndBusinessClicked);
+        }
+
+        private void OnSettingsClosed()
+        {
+            var session = BusinessSession.Current;
+            if (session != null)
+            {
+                session.Paused = false;
+            }
         }
 
         private void OnEndBusinessClicked()

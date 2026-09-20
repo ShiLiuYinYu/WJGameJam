@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: ca71dae27c127064aa0feb2468c8e0ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8007310789138073339
+    second: middle_girl_0
+  - first:
+      213: 5127385188686346332
+    second: middle_girl_1
+  - first:
+      213: -1178942686159547136
+    second: middle_girl_2
+  - first:
+      213: 8096300065360069268
+    second: middle_girl_3
+  - first:
+      213: 2426363613236350258
+    second: middle_girl_4
+  - first:
+      213: 7325242515717708139
+    second: middle_girl_5
+  - first:
+      213: -7572256562251453114
+    second: middle_girl_6
+  - first:
+      213: 8381598344580772600
+    second: middle_girl_7
+  - first:
+      213: -8091438063235035731
+    second: middle_girl_8
+  - first:
+      213: -5846307389793413160
+    second: middle_girl_9
+  - first:
+      213: 4541060783226126645
+    second: middle_girl_10
+  - first:
+      213: 6814091767259496717
+    second: middle_girl_11
+  - first:
+      213: 2161644461076294153
+    second: middle_girl_12
+  - first:
+      213: 5076572628851296696
+    second: middle_girl_13
+  - first:
+      213: -3805727100182251185
+    second: middle_girl_14
+  - first:
+      213: 660943741851447348
+    second: middle_girl_15
+  - first:
+      213: -6729095511537565100
+    second: middle_girl_16
+  - first:
+      213: 4039683733492362784
+    second: middle_girl_17
+  - first:
+      213: 8698731404808510858
+    second: middle_girl_18
+  - first:
+      213: 7566982362290498522
+    second: middle_girl_19
+  - first:
+      213: 3047136741200988061
+    second: middle_girl_20
+  - first:
+      213: 6397818968545959484
+    second: middle_girl_21
+  - first:
+      213: -7767631910864265554
+    second: middle_girl_22
+  - first:
+      213: -1131279184033958077
+    second: middle_girl_23
+  - first:
+      213: 8164617491528950022
+    second: middle_girl_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: middle_girl_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c17a9eba20b0864fb6d37ef8e681b52
+      internalID: -8007310789138073339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d53d9d339afc5084dbc8440e8ebe9056
+      internalID: 5127385188686346332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_2
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffd244bb413d6054ca00419c1f287ffd
+      internalID: -1178942686159547136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9ce9b660dcf5094ca7512da30c57cd3
+      internalID: 8096300065360069268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ff9a04965fc144f9aa3a1b23f4f596
+      internalID: 2426363613236350258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e58ca3048c6ce4d49b89c856904e3601
+      internalID: 7325242515717708139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1feca3f82de6654c987dc750f761a94
+      internalID: -7572256562251453114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_7
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c491e09a8db4d3c438cd337118212d30
+      internalID: 8381598344580772600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_8
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 341bde905073ad445b8daae6d6d6a682
+      internalID: -8091438063235035731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_9
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8f683b7cbf66734e99a150162192071
+      internalID: -5846307389793413160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 998a8dc0280e88a40a66599c8a202c78
+      internalID: 4541060783226126645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_11
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c1de8b2872f75240a8c1383015ab2a5
+      internalID: 6814091767259496717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_12
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 763eab5a64b5eb042b098dcc71efa843
+      internalID: 2161644461076294153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_13
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 820a0800f91c80a44901a8f8651bf3b3
+      internalID: 5076572628851296696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_14
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ef3115e378e71c4ab0052a03a4ebb76
+      internalID: -3805727100182251185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 151edb862a17e2b44affb3360fe80088
+      internalID: 660943741851447348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_16
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c58f7bc10e3ee534e9fb21de4e0822d0
+      internalID: -6729095511537565100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_17
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3fc0e608d6eb334b9a7d5269e3b1884
+      internalID: 4039683733492362784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_18
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb9ce4cc54d572d4099a04a226170bf9
+      internalID: 8698731404808510858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_19
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0b1247384e17b4fa60e7c0ea33ea01
+      internalID: 7566982362290498522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 193dbf005ca34464eaef783916ce0e5c
+      internalID: 3047136741200988061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_21
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b5825067ffb2f94f951d024886a9d83
+      internalID: 6397818968545959484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_22
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65fa798e3fccab841b7cd25094a77ffa
+      internalID: -7767631910864265554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_23
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96e30ccab04358748ac69b5a16af0457
+      internalID: -1131279184033958077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: middle_girl_24
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9be9b945330dd9b45b8ced5978438b39
+      internalID: 8164617491528950022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      middle_girl_0: -8007310789138073339
+      middle_girl_1: 5127385188686346332
+      middle_girl_10: 4541060783226126645
+      middle_girl_11: 6814091767259496717
+      middle_girl_12: 2161644461076294153
+      middle_girl_13: 5076572628851296696
+      middle_girl_14: -3805727100182251185
+      middle_girl_15: 660943741851447348
+      middle_girl_16: -6729095511537565100
+      middle_girl_17: 4039683733492362784
+      middle_girl_18: 8698731404808510858
+      middle_girl_19: 7566982362290498522
+      middle_girl_2: -1178942686159547136
+      middle_girl_20: 3047136741200988061
+      middle_girl_21: 6397818968545959484
+      middle_girl_22: -7767631910864265554
+      middle_girl_23: -1131279184033958077
+      middle_girl_24: 8164617491528950022
+      middle_girl_3: 8096300065360069268
+      middle_girl_4: 2426363613236350258
+      middle_girl_5: 7325242515717708139
+      middle_girl_6: -7572256562251453114
+      middle_girl_7: 8381598344580772600
+      middle_girl_8: -8091438063235035731
+      middle_girl_9: -5846307389793413160
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -34,9 +34,19 @@ namespace WJ.UI
         [Header("存档读档面板")]
         [SerializeField] private SaveLoadPanel saveLoadPanel;
 
+        [Header("店铺升级确认弹窗")]
+        [SerializeField] private UpgradePanel upgradePanel;
+
+        private TextMeshProUGUI upgradeLabel;
+
         private void Start()
         {
             AudioManager.Instance.PlayBgm(AudioManager.BgmMainMenu);
+
+            if (upgradeButton != null)
+            {
+                upgradeLabel = upgradeButton.GetComponentInChildren<TextMeshProUGUI>();
+            }
 
             if (startButton != null)
             {
@@ -97,6 +107,27 @@ namespace WJ.UI
                     }
                 }
             }
+
+            if (upgradeButton != null)
+            {
+                upgradeButton.interactable = PlayerProfile.CanUpgradeShop;
+            }
+
+            if (upgradeLabel != null)
+            {
+                if (PlayerProfile.ShopLevel >= PlayerProfile.MaxShopLevel)
+                {
+                    upgradeLabel.text = "店铺升级(已满级)";
+                }
+                else if (PlayerProfile.UpgradedToday)
+                {
+                    upgradeLabel.text = "店铺升级(今日已升级)";
+                }
+                else
+                {
+                    upgradeLabel.text = "店铺升级(￥" + PlayerProfile.NextShopUpgradeCost + ")";
+                }
+            }
         }
 
         private void OnStartClicked()
@@ -118,7 +149,34 @@ namespace WJ.UI
 
         private void OnUpgradeClicked()
         {
-            Debug.Log("[MainMenuScreen] 店铺升级暂未实现（占位按钮）。");
+            if (upgradePanel == null)
+            {
+                Debug.LogWarning("[MainMenuScreen] 未绑定 UpgradePanel。");
+                return;
+            }
+
+            if (!PlayerProfile.CanUpgradeShop)
+            {
+                return;
+            }
+
+            int cost = PlayerProfile.NextShopUpgradeCost;
+            upgradePanel.Open(
+                "升级店铺需要 ￥" + cost + "（每天只能升级一次）。\n当前等级 " + PlayerProfile.ShopLevel + "。确定升级吗？",
+                ConfirmUpgrade);
+        }
+
+        private void ConfirmUpgrade()
+        {
+            int cost;
+            if (!PlayerProfile.TryUpgradeShop(out cost))
+            {
+                Refresh();
+                return;
+            }
+
+            AudioManager.Instance.PlaySfx(AudioManager.SfxPayMoney);
+            Refresh();
         }
 
         private void OnSaveLoadClicked()

@@ -33,11 +33,15 @@ namespace WJ.UI
         [Header("依赖")]
         [SerializeField] private SettingsPanel settingsPanel;
 
+        [Header("提示文本")]
+        [SerializeField] private TextMeshProUGUI hintLabel;
+
         private FruitInventory inventory;
         private FruitDefinition held;
         private bool pressed;
         private bool draggingPlate;
         private Vector2 pressPosition;
+        private float hintClearTime;
 
         private void Start()
         {
@@ -58,6 +62,12 @@ namespace WJ.UI
 
         private void Update()
         {
+            if (hintLabel != null && hintClearTime > 0f && Time.unscaledTime >= hintClearTime)
+            {
+                hintLabel.text = string.Empty;
+                hintClearTime = 0f;
+            }
+
             if (held == null)
             {
                 return;
@@ -249,11 +259,33 @@ namespace WJ.UI
                     inventoryView.TryGetIconSprite(held, out sprite);
                 }
 
+                // 果盘按体积限容：放不下时退回物品栏并提示。
+                if (!platterView.CanPlace(held))
+                {
+                    ShowHint("果盘放不下了");
+                    inventory.Put(held);
+                    held = null;
+                    SetDragIconVisible(false);
+                    return;
+                }
+
                 platterView.PlaceFruit(held, sprite, screenPoint);
                 AudioManager.Instance.PlaySfx(AudioManager.SfxPlaceFruit);
                 held = null;
                 SetDragIconVisible(false);
             }
+        }
+
+        /// <summary>在提示文本上显示一条限时消息。</summary>
+        private void ShowHint(string message)
+        {
+            if (hintLabel == null)
+            {
+                return;
+            }
+
+            hintLabel.text = message;
+            hintClearTime = Time.unscaledTime + 2f;
         }
 
         private void ShowHeldIcon()

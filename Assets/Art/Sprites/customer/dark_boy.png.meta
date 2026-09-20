@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 929797e2668090a40937f24238f1e11d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3002549175693415643
+    second: dark_boy_0
+  - first:
+      213: 2160105264982179242
+    second: dark_boy_1
+  - first:
+      213: -8750252934549234963
+    second: dark_boy_2
+  - first:
+      213: -4989408042984659568
+    second: dark_boy_3
+  - first:
+      213: -1108660297543984414
+    second: dark_boy_4
+  - first:
+      213: 5229331861652521276
+    second: dark_boy_5
+  - first:
+      213: 3309646968746526462
+    second: dark_boy_6
+  - first:
+      213: -667661842558371210
+    second: dark_boy_7
+  - first:
+      213: 7157813105094236480
+    second: dark_boy_8
+  - first:
+      213: -976440377247096955
+    second: dark_boy_9
+  - first:
+      213: -1722055686020039833
+    second: dark_boy_10
+  - first:
+      213: 7930594078425831266
+    second: dark_boy_11
+  - first:
+      213: -8436417907124879124
+    second: dark_boy_12
+  - first:
+      213: -846139873439937494
+    second: dark_boy_13
+  - first:
+      213: -7869522883973638722
+    second: dark_boy_14
+  - first:
+      213: 5543113972631688996
+    second: dark_boy_15
+  - first:
+      213: -4848040462432065141
+    second: dark_boy_16
+  - first:
+      213: 7493128264113136205
+    second: dark_boy_17
+  - first:
+      213: -2237267439098236253
+    second: dark_boy_18
+  - first:
+      213: 5714176736204323226
+    second: dark_boy_19
+  - first:
+      213: 1159962633416229027
+    second: dark_boy_20
+  - first:
+      213: -5188098186086309586
+    second: dark_boy_21
+  - first:
+      213: 1689005615656943322
+    second: dark_boy_22
+  - first:
+      213: 1911548144069526533
+    second: dark_boy_23
+  - first:
+      213: -8817628175235678505
+    second: dark_boy_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dark_boy_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05057a5a6d2e1d040b2aeb213a9465c1
+      internalID: 3002549175693415643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5be82013761d5ed4093d6352d6a84a53
+      internalID: 2160105264982179242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_2
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ac2a207bd11d143954b440315f2af7
+      internalID: -8750252934549234963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 742bac8d191371c4b89b4033cfde466e
+      internalID: -4989408042984659568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b6ea1a77a7d4534ebb24206e343d098
+      internalID: -1108660297543984414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ad1b134e4b5a1a4a996796fd58fb176
+      internalID: 5229331861652521276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9233c95fe9971b498087e98d0568e05
+      internalID: 3309646968746526462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_7
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccbe3a9f3c0ea8a44b6a593e55958827
+      internalID: -667661842558371210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_8
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00071aa88cf5cc54182d97560a2d36d4
+      internalID: 7157813105094236480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_9
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 912b94372a52ea14baae19dba8196642
+      internalID: -976440377247096955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59e7508254ca1054481cdbb133e5860e
+      internalID: -1722055686020039833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_11
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c0bc82567cb70b459e50c04e50f1ccc
+      internalID: 7930594078425831266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_12
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93299ae7f43c807479d79b2027069dc4
+      internalID: -8436417907124879124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_13
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a347b43c3856714cab3493b61463dfa
+      internalID: -846139873439937494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_14
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13e19e1e7cef09344b004365f8a2cf6a
+      internalID: -7869522883973638722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ba2756cc39287942aa65d33e7500d65
+      internalID: 5543113972631688996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_16
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f1e3bac807ac9447a235033af89d4b4
+      internalID: -4848040462432065141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_17
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9864c5c9c021bd46b597c7f2fc04153
+      internalID: 7493128264113136205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_18
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7c278d117592b748b62170e819c8fe4
+      internalID: -2237267439098236253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_19
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3d0591713df8b44bb76c5ad2a60c9cc
+      internalID: 5714176736204323226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70cb82d3cac31d47b99a9b92d55d2e7
+      internalID: 1159962633416229027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_21
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b171808f4bf587545a50a8f4a558762d
+      internalID: -5188098186086309586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_22
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: badbac1e95ec7c64f83a75b818fe5109
+      internalID: 1689005615656943322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_23
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa1cb8ca68e1e04688c3d277a6203ab
+      internalID: 1911548144069526533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dark_boy_24
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57112c8bc2e1c8844bede3e19bb25f17
+      internalID: -8817628175235678505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dark_boy_0: 3002549175693415643
+      dark_boy_1: 2160105264982179242
+      dark_boy_10: -1722055686020039833
+      dark_boy_11: 7930594078425831266
+      dark_boy_12: -8436417907124879124
+      dark_boy_13: -846139873439937494
+      dark_boy_14: -7869522883973638722
+      dark_boy_15: 5543113972631688996
+      dark_boy_16: -4848040462432065141
+      dark_boy_17: 7493128264113136205
+      dark_boy_18: -2237267439098236253
+      dark_boy_19: 5714176736204323226
+      dark_boy_2: -8750252934549234963
+      dark_boy_20: 1159962633416229027
+      dark_boy_21: -5188098186086309586
+      dark_boy_22: 1689005615656943322
+      dark_boy_23: 1911548144069526533
+      dark_boy_24: -8817628175235678505
+      dark_boy_3: -4989408042984659568
+      dark_boy_4: -1108660297543984414
+      dark_boy_5: 5229331861652521276
+      dark_boy_6: 3309646968746526462
+      dark_boy_7: -667661842558371210
+      dark_boy_8: 7157813105094236480
+      dark_boy_9: -976440377247096955
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

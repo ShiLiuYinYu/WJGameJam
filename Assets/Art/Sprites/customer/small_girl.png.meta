@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: a03f9e6e9001851488f863ffd532b9d9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6641386554090787105
+    second: small_girl_0
+  - first:
+      213: -1619300687055643397
+    second: small_girl_1
+  - first:
+      213: 6148869082589337111
+    second: small_girl_2
+  - first:
+      213: 8281099467696150283
+    second: small_girl_3
+  - first:
+      213: 7082059298416516262
+    second: small_girl_4
+  - first:
+      213: 8621695546310810497
+    second: small_girl_5
+  - first:
+      213: -742675752575993369
+    second: small_girl_6
+  - first:
+      213: -3309405060892487069
+    second: small_girl_7
+  - first:
+      213: -3047057214078790779
+    second: small_girl_8
+  - first:
+      213: -3677269753659344321
+    second: small_girl_9
+  - first:
+      213: -5419708603699775472
+    second: small_girl_10
+  - first:
+      213: -124540698529828755
+    second: small_girl_11
+  - first:
+      213: 2564996312743373947
+    second: small_girl_12
+  - first:
+      213: 6967323032646992509
+    second: small_girl_13
+  - first:
+      213: 2345228531349031391
+    second: small_girl_14
+  - first:
+      213: 2582122492239620959
+    second: small_girl_15
+  - first:
+      213: -7694412674999162784
+    second: small_girl_16
+  - first:
+      213: -5159589624171223770
+    second: small_girl_17
+  - first:
+      213: -7582085117932825938
+    second: small_girl_18
+  - first:
+      213: -865360843010573143
+    second: small_girl_19
+  - first:
+      213: 6470248641842415205
+    second: small_girl_20
+  - first:
+      213: 7277465209941845387
+    second: small_girl_21
+  - first:
+      213: 5091547363791478175
+    second: small_girl_22
+  - first:
+      213: -5493017697521979182
+    second: small_girl_23
+  - first:
+      213: -1959187603596621791
+    second: small_girl_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: small_girl_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cb5bc9fc72b3e244b128b83922c42a9
+      internalID: 6641386554090787105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 891ced2cba704fb4485021441798a5df
+      internalID: -1619300687055643397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_2
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b90b3c220f300f24a9a25beebe245e7f
+      internalID: 6148869082589337111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48bdfa77389a07a45a40479f8991d7ea
+      internalID: 8281099467696150283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd502c53e1aa87744a565a25a4cd65ef
+      internalID: 7082059298416516262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97116517da778934ea72d86c9a185050
+      internalID: 8621695546310810497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9acb11ef0ea769348a8d21f1c1b466e7
+      internalID: -742675752575993369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_7
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 182856070a2d05a4980924a689d373bb
+      internalID: -3309405060892487069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_8
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a44d7db45bf41c48b65030f6dc78aef
+      internalID: -3047057214078790779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_9
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 327b6c3410a79914c82cecb0826dd99d
+      internalID: -3677269753659344321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b74c280bde270994383a19307aa84201
+      internalID: -5419708603699775472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_11
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da86f6a7d8839c74681a71b354f33602
+      internalID: -124540698529828755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_12
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbfc8c2154852a6488c000ab7db545e1
+      internalID: 2564996312743373947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_13
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785ad382e80f9bf4286d54874bd9e0f1
+      internalID: 6967323032646992509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_14
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fa09345016d0e748abb34591c725cff
+      internalID: 2345228531349031391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37b63c7a1c7d1bb4eb514a9b71a2cdff
+      internalID: 2582122492239620959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_16
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eaa3594abb333742a785eab65f61fea
+      internalID: -7694412674999162784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_17
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e684f88348ebe94aaeb164b4220e7ae
+      internalID: -5159589624171223770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_18
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3005427037ff9064891a9e7d244433fb
+      internalID: -7582085117932825938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_19
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f39d10d654d0324ea907ab26b708132
+      internalID: -865360843010573143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 367a56aeffa2d614985b872991dbd259
+      internalID: 6470248641842415205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_21
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 340103975a33bc342b8a5ee5a957b271
+      internalID: 7277465209941845387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_22
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ed6a2f94ff14ea4db42c0fa3847d7c9
+      internalID: 5091547363791478175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_23
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46e7f551a0365644684f35d4fd27d92a
+      internalID: -5493017697521979182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: small_girl_24
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5938d555f883df8459089ae1cae60426
+      internalID: -1959187603596621791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      small_girl_0: 6641386554090787105
+      small_girl_1: -1619300687055643397
+      small_girl_10: -5419708603699775472
+      small_girl_11: -124540698529828755
+      small_girl_12: 2564996312743373947
+      small_girl_13: 6967323032646992509
+      small_girl_14: 2345228531349031391
+      small_girl_15: 2582122492239620959
+      small_girl_16: -7694412674999162784
+      small_girl_17: -5159589624171223770
+      small_girl_18: -7582085117932825938
+      small_girl_19: -865360843010573143
+      small_girl_2: 6148869082589337111
+      small_girl_20: 6470248641842415205
+      small_girl_21: 7277465209941845387
+      small_girl_22: 5091547363791478175
+      small_girl_23: -5493017697521979182
+      small_girl_24: -1959187603596621791
+      small_girl_3: 8281099467696150283
+      small_girl_4: 7082059298416516262
+      small_girl_5: 8621695546310810497
+      small_girl_6: -742675752575993369
+      small_girl_7: -3309405060892487069
+      small_girl_8: -3047057214078790779
+      small_girl_9: -3677269753659344321
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

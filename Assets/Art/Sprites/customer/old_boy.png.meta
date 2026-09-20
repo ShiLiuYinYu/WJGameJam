@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: f8018c9ae6d481a4eb7b1ca6f7ce25dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3564398559929789968
+    second: old_boy_0
+  - first:
+      213: 5845942726867435616
+    second: old_boy_1
+  - first:
+      213: 4441674324645022420
+    second: old_boy_2
+  - first:
+      213: -6572610672300075656
+    second: old_boy_3
+  - first:
+      213: -4751527219899737894
+    second: old_boy_4
+  - first:
+      213: -2152139441174234751
+    second: old_boy_5
+  - first:
+      213: -7566802263061767158
+    second: old_boy_6
+  - first:
+      213: 3819431294040500269
+    second: old_boy_7
+  - first:
+      213: -6810823376696393138
+    second: old_boy_8
+  - first:
+      213: 5952792169413328261
+    second: old_boy_9
+  - first:
+      213: 3102177908408125564
+    second: old_boy_10
+  - first:
+      213: 1063495246636414215
+    second: old_boy_11
+  - first:
+      213: -8218939226518667475
+    second: old_boy_12
+  - first:
+      213: -6412796285164591427
+    second: old_boy_13
+  - first:
+      213: 5902329273507430224
+    second: old_boy_14
+  - first:
+      213: 6914220538115886007
+    second: old_boy_15
+  - first:
+      213: -6611528949403890252
+    second: old_boy_16
+  - first:
+      213: -6481004651370422810
+    second: old_boy_17
+  - first:
+      213: 9086532997040982025
+    second: old_boy_18
+  - first:
+      213: 2824185478674983053
+    second: old_boy_19
+  - first:
+      213: 2372141587688632168
+    second: old_boy_20
+  - first:
+      213: 244602323242962854
+    second: old_boy_21
+  - first:
+      213: 6691556342218840323
+    second: old_boy_22
+  - first:
+      213: 7401649545721660733
+    second: old_boy_23
+  - first:
+      213: 1531776918183476326
+    second: old_boy_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: old_boy_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad108b4141422748992298fd5b25ab4
+      internalID: 3564398559929789968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_1
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0de83030e2ec4cc428f3f96e519e583e
+      internalID: 5845942726867435616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_2
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eb860aeee253444091da918b4925ad7
+      internalID: 4441674324645022420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_3
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eb6f5f8c2380264786a4c0cc84b1dbc
+      internalID: -6572610672300075656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 752
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51ac4131df1ed57429df39505e3090b9
+      internalID: -4751527219899737894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf44d3748d7199a44a716c05b9f4e246
+      internalID: -2152139441174234751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_6
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ddd2c15c8358a24791aec0ae8a801e9
+      internalID: -7566802263061767158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_7
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de3f2fab5978ae146afc71de0ea1109a
+      internalID: 3819431294040500269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_8
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01f422bf9b179c4ca49e54cfd21f169
+      internalID: -6810823376696393138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_9
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 564
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab3f520c8ed3fa449b675766e47e771
+      internalID: 5952792169413328261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ffdc6a9c534a1a49b547a06f5324243
+      internalID: 3102177908408125564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_11
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82e72b4af3f2c6947b5fa24e9274dea4
+      internalID: 1063495246636414215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_12
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02e406ca0ef529c47a0770b1e5df8dea
+      internalID: -8218939226518667475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_13
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf57782a18765124e92009030a752dcf
+      internalID: -6412796285164591427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_14
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 376
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c067e175373c2542973ab16540908a6
+      internalID: 5902329273507430224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 527be1fd7019e8646a96034bea4db16c
+      internalID: 6914220538115886007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_16
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 781726c4e1020334995149127b519cc6
+      internalID: -6611528949403890252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_17
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6b3a88b9ff60514eab678a2a24532eb
+      internalID: -6481004651370422810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_18
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3f4cd68fc60c40418ba54d87941ea18
+      internalID: 9086532997040982025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_19
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 188
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d25ce2f30a52e4890f61d1571eea34
+      internalID: 2824185478674983053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27c6e0decce755040bba469be359152e
+      internalID: 2372141587688632168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_21
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7923ad4c75e527e4d9415a7d3de1f827
+      internalID: 244602323242962854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_22
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e1e230174bf179429c90bfe426685f3
+      internalID: 6691556342218840323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_23
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603830a20cf91b547af4a284846074d1
+      internalID: 7401649545721660733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: old_boy_24
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 0
+        width: 328
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b19eb2b3bee2ebc419e0ff76bea20ce0
+      internalID: 1531776918183476326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      old_boy_0: 3564398559929789968
+      old_boy_1: 5845942726867435616
+      old_boy_10: 3102177908408125564
+      old_boy_11: 1063495246636414215
+      old_boy_12: -8218939226518667475
+      old_boy_13: -6412796285164591427
+      old_boy_14: 5902329273507430224
+      old_boy_15: 6914220538115886007
+      old_boy_16: -6611528949403890252
+      old_boy_17: -6481004651370422810
+      old_boy_18: 9086532997040982025
+      old_boy_19: 2824185478674983053
+      old_boy_2: 4441674324645022420
+      old_boy_20: 2372141587688632168
+      old_boy_21: 244602323242962854
+      old_boy_22: 6691556342218840323
+      old_boy_23: 7401649545721660733
+      old_boy_24: 1531776918183476326
+      old_boy_3: -6572610672300075656
+      old_boy_4: -4751527219899737894
+      old_boy_5: -2152139441174234751
+      old_boy_6: -7566802263061767158
+      old_boy_7: 3819431294040500269
+      old_boy_8: -6810823376696393138
+      old_boy_9: 5952792169413328261
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

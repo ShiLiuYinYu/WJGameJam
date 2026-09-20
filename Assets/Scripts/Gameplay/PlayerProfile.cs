@@ -15,10 +15,29 @@ namespace WJ.Gameplay
         /// <summary>每次结算固定运费。</summary>
         public const int ShippingFee = 20;
 
+        /// <summary>商店最高等级（0 ~ 3）。</summary>
+        public const int MaxShopLevel = 3;
+
+        /// <summary>基础果盘容量（3 × 3 = 9 格）。</summary>
+        public const int BasePlatterCapacity = 9;
+
+        /// <summary>第 1 次升级后的果盘容量（3 × 4 = 12 格）。</summary>
+        public const int UpgradedPlatterCapacity = 12;
+
+        /// <summary>基础每日顾客数。</summary>
+        public const int BaseCustomersPerDay = 3;
+
+        /// <summary>每日顾客数随天数增长：每 N 天 +1。</summary>
+        public const int CustomerGrowthDays = 2;
+
+        private static readonly int[] ShopUpgradeCosts = { 50, 100, 200 };
+
         private static bool initialized;
         private static int money;
         private static int currentDay;
         private static bool businessDoneToday;
+        private static bool upgradedToday;
+        private static int shopLevel;
         private static int dayIncome;
         private static int dayExpense;
         private static FruitInventory inventory;
@@ -51,6 +70,61 @@ namespace WJ.Gameplay
             {
                 EnsureInitialized();
                 return businessDoneToday;
+            }
+        }
+
+        /// <summary>今天是否已经升级过店铺（同一天只能升级一次）。</summary>
+        public static bool UpgradedToday
+        {
+            get
+            {
+                EnsureInitialized();
+                return upgradedToday;
+            }
+        }
+
+        /// <summary>当前商店等级（0 ~ <see cref="MaxShopLevel"/>）。</summary>
+        public static int ShopLevel
+        {
+            get
+            {
+                EnsureInitialized();
+                return shopLevel;
+            }
+        }
+
+        /// <summary>当前果盘容量（格）：第 1 次升级后为 3 × 4，否则为 3 × 3。</summary>
+        public static int PlatterCapacity
+        {
+            get
+            {
+                EnsureInitialized();
+                return shopLevel >= 1 ? UpgradedPlatterCapacity : BasePlatterCapacity;
+            }
+        }
+
+        /// <summary>
+        /// 今日顾客数 = 基础 3 人 + 每 <see cref="CustomerGrowthDays"/> 天 +1（按已过天数），
+        /// 第 3 次升级后再 +1。
+        /// </summary>
+        public static int CustomersPerDay
+        {
+            get
+            {
+                EnsureInitialized();
+                int growth = (currentDay - 1) / CustomerGrowthDays;
+                int upgradeBonus = shopLevel >= 3 ? 1 : 0;
+                return BaseCustomersPerDay + growth + upgradeBonus;
+            }
+        }
+
+        /// <summary>是否还能升级店铺（未满级且今天未升级过）。</summary>
+        public static bool CanUpgradeShop
+        {
+            get
+            {
+                EnsureInitialized();
+                return shopLevel < MaxShopLevel && !upgradedToday;
             }
         }
 
@@ -107,6 +181,8 @@ namespace WJ.Gameplay
             money = 0;
             currentDay = 1;
             businessDoneToday = false;
+            upgradedToday = false;
+            shopLevel = 0;
             dayIncome = 0;
             dayExpense = 0;
             inventory = new FruitInventory();
@@ -164,6 +240,51 @@ namespace WJ.Gameplay
             businessDoneToday = true;
         }
 
+        /// <summary>某种水果在当前天数是否已解锁（解锁天 ≤ 当前天数）。</summary>
+        public static bool IsFruitUnlocked(FruitDefinition fruit)
+        {
+            EnsureInitialized();
+            return fruit != null && currentDay >= fruit.UnlockDay;
+        }
+
+        /// <summary>升到下一级商店所需费用；已满级时返回 0。</summary>
+        public static int NextShopUpgradeCost
+        {
+            get
+            {
+                EnsureInitialized();
+                return shopLevel < MaxShopLevel ? ShopUpgradeCosts[shopLevel] : 0;
+            }
+        }
+
+        /// <summary>
+        /// 尝试升级商店：未满级、今天未升级过且金钱足够时扣款并提升等级（同时写自动存档）。
+        /// </summary>
+        /// <param name="cost">本次实际花费；失败时为 0。</param>
+        /// <returns>是否升级成功。</returns>
+        public static bool TryUpgradeShop(out int cost)
+        {
+            EnsureInitialized();
+            cost = 0;
+
+            if (!CanUpgradeShop)
+            {
+                return false;
+            }
+
+            int price = ShopUpgradeCosts[shopLevel];
+            if (!TrySpend(price))
+            {
+                return false;
+            }
+
+            cost = price;
+            shopLevel++;
+            upgradedToday = true;
+            SaveSystem.Save(SaveSystem.AutoSlotIndex, CaptureSaveData());
+            return true;
+        }
+
         /// <summary>把购买的水果加入待收货队列，在下一天统一到货。</summary>
         public static void QueueDelivery(FruitDefinition fruit, int amount)
         {
@@ -199,6 +320,8 @@ namespace WJ.Gameplay
                 day = currentDay,
                 money = money,
                 businessDoneToday = businessDoneToday,
+                upgradedToday = upgradedToday,
+                shopLevel = shopLevel,
                 dayIncome = dayIncome,
                 dayExpense = dayExpense,
             };
@@ -236,6 +359,8 @@ namespace WJ.Gameplay
             money = data.money;
             currentDay = data.day > 0 ? data.day : 1;
             businessDoneToday = data.businessDoneToday;
+            upgradedToday = data.upgradedToday;
+            shopLevel = data.shopLevel < 0 ? 0 : (data.shopLevel > MaxShopLevel ? MaxShopLevel : data.shopLevel);
             dayIncome = data.dayIncome;
             dayExpense = data.dayExpense;
 
@@ -271,7 +396,7 @@ namespace WJ.Gameplay
         }
 
         /// <summary>
-        /// 进入下一天：待收货水果到货写入物品栏，清空当日收支、重置营业标记、天数 +1。
+        /// 进入下一天：待收货水果到货写入物品栏，清空当日收支、重置营业 / 升级标记、天数 +1。
         /// </summary>
         public static void AdvanceDay()
         {
@@ -290,6 +415,7 @@ namespace WJ.Gameplay
             pendingDeliveries.Clear();
             currentDay++;
             businessDoneToday = false;
+            upgradedToday = false;
             dayIncome = 0;
             dayExpense = 0;
 

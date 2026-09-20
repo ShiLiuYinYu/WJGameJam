@@ -25,6 +25,12 @@ namespace WJ.Data
         /// <summary>当天是否已经营业过。</summary>
         public bool businessDoneToday;
 
+        /// <summary>当天是否已经升级过店铺。</summary>
+        public bool upgradedToday;
+
+        /// <summary>商店升级等级（0 ~ 3）。</summary>
+        public int shopLevel;
+
         /// <summary>当日累计收入。</summary>
         public int dayIncome;
 

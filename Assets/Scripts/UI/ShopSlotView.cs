@@ -20,6 +20,9 @@ namespace WJ.UI
         /// <summary>该格子对应的水果种类，未绑定时为 null。</summary>
         public FruitDefinition Definition { get; private set; }
 
+        /// <summary>该格子是否处于未解锁锁定态（锁定态不可拖出购买）。</summary>
+        public bool IsLocked { get; private set; }
+
         /// <summary>该格子图标使用的精灵图，未配置时为 null（此时回退为色块）。</summary>
         public Sprite IconSprite
         {
@@ -43,9 +46,11 @@ namespace WJ.UI
         /// <param name="definition">水果种类。</param>
         /// <param name="value">附带文本（果摊显示价格，购物车显示数量）。</param>
         /// <param name="dim">是否压暗（数量为 0 的购物车格子）。</param>
-        public void Bind(FruitDefinition definition, string value, bool dim)
+        /// <param name="locked">是否处于未解锁锁定态。</param>
+        public void Bind(FruitDefinition definition, string value, bool dim, bool locked = false)
         {
             Definition = definition;
+            IsLocked = locked;
 
             bool hasSprite = icon != null && icon.sprite != null;
 
@@ -57,16 +62,17 @@ namespace WJ.UI
 
             if (icon != null && definition != null)
             {
+                float alpha = locked ? 0.25f : (dim ? 0.35f : 1f);
                 if (hasSprite)
                 {
-                    icon.color = new Color(1f, 1f, 1f, dim ? 0.35f : 1f);
+                    icon.color = new Color(1f, 1f, 1f, alpha);
                 }
                 else
                 {
                     Color color = definition.Color;
-                    if (dim)
+                    if (locked || dim)
                     {
-                        color *= 0.4f;
+                        color *= locked ? 0.3f : 0.4f;
                     }
 
                     color.a = 1f;

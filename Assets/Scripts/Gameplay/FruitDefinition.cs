@@ -27,7 +27,13 @@ namespace WJ.Gameplay
         /// <summary>商店进货单价（= 果盘出售价格的一半）。</summary>
         public int BuyPrice { get; }
 
-        public FruitDefinition(string id, string displayName, Color color, int initialCount, int price, int buyPrice)
+        /// <summary>果盘占用体积（格）；果盘容量也以格计。</summary>
+        public int Volume { get; }
+
+        /// <summary>解锁所需天数：<see cref="WJ.Gameplay.PlayerProfile.CurrentDay"/> 达到该天才可购买 / 点单。</summary>
+        public int UnlockDay { get; }
+
+        public FruitDefinition(string id, string displayName, Color color, int initialCount, int price, int buyPrice, int volume, int unlockDay)
         {
             Id = id;
             DisplayName = displayName;
@@ -35,6 +41,8 @@ namespace WJ.Gameplay
             InitialCount = initialCount;
             Price = price;
             BuyPrice = buyPrice;
+            Volume = volume;
+            UnlockDay = unlockDay;
         }
     }
 }

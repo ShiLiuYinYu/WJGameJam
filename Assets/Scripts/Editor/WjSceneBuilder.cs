@@ -334,6 +334,7 @@ namespace WJ.EditorTools
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
             var saveLoadInstance = InstantiatePanel(saveLoadPrefab, canvas.transform);
+            var upgradePanel = BuildUpgradePanelObject(canvas.transform);
 
             var screen = canvas.gameObject.AddComponent<MainMenuScreen>();
             SetReference(screen, "moneyLabel", money);
@@ -345,6 +346,7 @@ namespace WJ.EditorTools
             SetReference(screen, "settingsButton", settingsButton);
             SetReference(screen, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
             SetReference(screen, "saveLoadPanel", saveLoadInstance.GetComponent<SaveLoadPanel>());
+            SetReference(screen, "upgradePanel", upgradePanel);
         }
 
         private static void BuildGameScene(GameObject panelPrefab)
@@ -371,9 +373,9 @@ namespace WJ.EditorTools
             TextMeshProUGUI statusLabel;
             var inventoryView = BuildInventoryPanel(inventoryRoot, out settingsButton, out statusLabel);
 
-            // 右：出餐台（占屏幕 3/4）= 上方出餐口 + 中间可拖动果盘 + 下方当日收入
+            // 右：出餐台（占屏幕 3/4）= 上方出餐口（顾客立绘 + 点单 + 耐心）+ 中间可拖动果盘 + 下方当日收入
             var serviceRoot = NewUiObject("ServiceAreaPanel", canvas.transform);
-            var platterView = BuildServiceAreaPanel(serviceRoot, out var servingStation);
+            var platterView = BuildServiceAreaPanel(serviceRoot, out var servingStation, out var fruitHintLabel);
 
             // 跟随鼠标的水果图标（位于物品栏/拼果盘之上）
             var dragLayer = NewUiObject("DragLayer", canvas.transform);
@@ -398,6 +400,7 @@ namespace WJ.EditorTools
             SetReference(controller, "dragIconImage", dragImage);
             SetReference(controller, "dragIconLabel", dragLabel);
             SetReference(controller, "settingsPanel", panelInstance.GetComponent<SettingsPanel>());
+            SetReference(controller, "hintLabel", fruitHintLabel);
 
             var screen = canvas.gameObject.AddComponent<GameScreen>();
             SetReference(screen, "settingsButton", settingsButton);
@@ -631,9 +634,58 @@ namespace WJ.EditorTools
         }
 
         /// <summary>
-        /// 构建右侧 3/4 出餐台：上方 1/5 出餐口、下方 1/5 当日收入、中间为可拖动的果盘。
+        /// 顾客立绘顺序（下标 = 种类 × 2 + 性别）：小孩 / 青年 / 老人 / 深肤色，各男、女。
+        /// 与 <see cref="CustomerDefinition.PortraitIndex"/> 对应。
         /// </summary>
-        private static PlatterView BuildServiceAreaPanel(GameObject root, out ServingStationView servingStation)
+        private static readonly string[] CustomerPortraitKeys =
+        {
+            "small_boy", "small_girl",
+            "middle_boy", "middle_girl",
+            "old_boy", "old_girl",
+            "dark_boy", "dark_girl",
+        };
+
+        /// <summary>
+        /// 加载全部顾客立绘帧：8 张立绘 × 每张 <see cref="CustomerView.FramesPerPortrait"/> 帧，
+        /// 排列为「立绘下标 × 每张帧数 + 帧序号」的扁平数组；缺帧的位置为 null（界面回退占位色）。
+        /// </summary>
+        private static Sprite[] LoadCustomerFrames()
+        {
+            int per = CustomerView.FramesPerPortrait;
+            var frames = new Sprite[CustomerPortraitKeys.Length * per];
+            for (int i = 0; i < CustomerPortraitKeys.Length; i++)
+            {
+                string path = "Assets/Art/Sprites/customer/" + CustomerPortraitKeys[i] + ".png";
+                var assets = AssetDatabase.LoadAllAssetsAtPath(path);
+                for (int f = 0; f < per; f++)
+                {
+                    frames[i * per + f] = FindSprite(assets, CustomerPortraitKeys[i] + "_" + f);
+                }
+            }
+
+            return frames;
+        }
+
+        /// <summary>在资源集合中按名查找精灵；找不到返回 null。</summary>
+        private static Sprite FindSprite(Object[] assets, string name)
+        {
+            for (int i = 0; i < assets.Length; i++)
+            {
+                var sprite = assets[i] as Sprite;
+                if (sprite != null && sprite.name == name)
+                {
+                    return sprite;
+                }
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// 构建右侧 3/4 出餐台：上方 1/5 出餐口（顾客立绘 + 点单 + 耐心倒计时）、
+        /// 下方 1/5 当日收入、中间为可拖动的果盘。
+        /// </summary>
+        private static PlatterView BuildServiceAreaPanel(GameObject root, out ServingStationView servingStation, out TextMeshProUGUI fruitHintLabel)
         {
             var background = root.AddComponent<Image>();
             background.color = WithAlpha(PlatterColor, GameOverlayAlpha);
@@ -641,19 +693,61 @@ namespace WJ.EditorTools
 
             Anchor(Rect(root), new Vector2(0.25f, 0f), new Vector2(1f, 1f));
 
-            // 上 1/5：出餐口（后续显示顾客头像与需求对话框）
+            // 上 1/5：出餐口（顾客立绘 + 点单对话 + 耐心倒计时）
             var hatch = NewUiObject("ServingHatch", root.transform);
             var hatchImage = hatch.AddComponent<Image>();
             hatchImage.color = WithAlpha(ServingHatchColor, GameHatchAlpha);
             hatchImage.raycastTarget = false;
             Anchor(Rect(hatch), new Vector2(0f, 1f - ServingHatchRatio), new Vector2(1f, 1f));
 
-            var hatchTitle = CreateLabel("TitleLabel", hatch.transform, "出餐口", 44f, TextAlignmentOptions.Center);
-            Place(Rect(hatchTitle.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(600f, 60f));
+            var customerView = hatch.AddComponent<CustomerView>();
 
-            var hatchHint = CreateLabel("HintLabel", hatch.transform, "把果盘拖到这里结算", 28f, TextAlignmentOptions.Center);
-            hatchHint.color = MutedTextColor;
-            Place(Rect(hatchHint.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 32f), new Vector2(900f, 44f));
+            var portrait = NewUiObject("Portrait", hatch.transform);
+            var portraitImage = portrait.AddComponent<Image>();
+            portraitImage.preserveAspect = true;
+            portraitImage.color = NeutralColor;
+            portraitImage.raycastTarget = false;
+            Place(Rect(portrait), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 0f), new Vector2(240f, 138f));
+
+            var customerName = CreateLabel("NameLabel", hatch.transform, string.Empty, 28f, TextAlignmentOptions.Left);
+            customerName.color = MutedTextColor;
+            Place(Rect(customerName.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(300f, -12f), new Vector2(600f, 36f));
+
+            var dialogue = CreateLabel("DialogueLabel", hatch.transform, string.Empty, 38f, TextAlignmentOptions.Left);
+            Place(Rect(dialogue.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(300f, -52f), new Vector2(1000f, 48f));
+
+            var patienceBar = NewUiObject("PatienceBar", hatch.transform);
+            var patienceBarImage = patienceBar.AddComponent<Image>();
+            patienceBarImage.color = new Color(0f, 0f, 0f, 0.35f);
+            patienceBarImage.raycastTarget = false;
+            Place(Rect(patienceBar), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(300f, -112f), new Vector2(420f, 22f));
+
+            var patienceFill = NewUiObject("Fill", patienceBar.transform);
+            var patienceFillImage = patienceFill.AddComponent<Image>();
+            patienceFillImage.color = new Color(0.29f, 0.62f, 0.42f, 1f);
+            patienceFillImage.raycastTarget = false;
+            patienceFillImage.type = Image.Type.Filled;
+            patienceFillImage.fillMethod = Image.FillMethod.Horizontal;
+            patienceFillImage.fillOrigin = (int)Image.OriginHorizontal.Left;
+            patienceFillImage.fillAmount = 1f;
+            Stretch(Rect(patienceFill));
+
+            var patienceLabel = CreateLabel("PatienceLabel", hatch.transform, string.Empty, 28f, TextAlignmentOptions.Left);
+            patienceLabel.color = MutedTextColor;
+            Place(Rect(patienceLabel.gameObject), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(736f, -108f), new Vector2(140f, 32f));
+
+            // 反馈行（满足 / 未满足 / 超时 / 今日接待完）
+            var feedbackLabel = CreateLabel("HintLabel", hatch.transform, string.Empty, 30f, TextAlignmentOptions.Center);
+            feedbackLabel.color = MutedTextColor;
+            Place(Rect(feedbackLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 16f), new Vector2(1300f, 40f));
+
+            SetReference(customerView, "portrait", portraitImage);
+            SetReference(customerView, "nameLabel", customerName);
+            SetReference(customerView, "dialogueLabel", dialogue);
+            SetReference(customerView, "patienceFill", patienceFillImage);
+            SetReference(customerView, "patienceLabel", patienceLabel);
+            SetReference(customerView, "hintLabel", feedbackLabel);
+            SetObjectArray(customerView, "frames", LoadCustomerFrames());
 
             // 下 1/5：当日收入
             var revenue = NewUiObject("RevenuePanel", root.transform);
@@ -680,9 +774,19 @@ namespace WJ.EditorTools
             plateImage.raycastTarget = false;
             Place(Rect(plate), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(PlateWidth, PlateHeight));
 
+            // 果盘右侧：常驻容量提示 + 放不下时的短暂提示
+            var capacityLabel = CreateLabel("CapacityLabel", root.transform, "果盘 0/9 格", 30f, TextAlignmentOptions.Right);
+            capacityLabel.color = TextColor;
+            Place(Rect(capacityLabel.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-30f, 56f), new Vector2(320f, 44f));
+
+            fruitHintLabel = CreateLabel("FruitHintLabel", root.transform, string.Empty, 28f, TextAlignmentOptions.Right);
+            fruitHintLabel.color = new Color(0.92f, 0.72f, 0.36f, 1f);
+            Place(Rect(fruitHintLabel.gameObject), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-30f, 6f), new Vector2(320f, 44f));
+
             var view = root.AddComponent<PlatterView>();
             SetReference(view, "plateRect", Rect(plate));
             SetReference(view, "fruitFont", fontAsset);
+            SetReference(view, "capacityLabel", capacityLabel);
 
             servingStation = root.AddComponent<ServingStationView>();
             SetReference(servingStation, "hatchRect", Rect(hatch));
@@ -690,6 +794,7 @@ namespace WJ.EditorTools
             SetColor(servingStation, "normalColor", WithAlpha(ServingHatchColor, GameHatchAlpha));
             SetColor(servingStation, "readyColor", WithAlpha(ServingHatchReadyColor, 0.75f));
             SetReference(servingStation, "platterView", view);
+            SetReference(servingStation, "customerView", customerView);
             SetReference(servingStation, "revenueLabel", revenueLabel);
 
             return view;
@@ -757,7 +862,7 @@ namespace WJ.EditorTools
 
             var valueLabel = CreateLabel("ValueLabel", slot.transform, string.Empty, 24f, TextAlignmentOptions.Center);
             Place(Rect(valueLabel.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, ShopSlotHeight * 0.03f), new Vector2(ShopSlotWidth - 12f, 32f));
-            valueLabel.color = DragLabelColor;
+            valueLabel.color = TextColor;
             valueLabel.fontStyle = FontStyles.Bold;
 
             var slotView = slot.AddComponent<ShopSlotView>();
@@ -899,6 +1004,43 @@ namespace WJ.EditorTools
             SetReference(panel, "confirmNoButton", noButton);
 
             return root;
+        }
+
+        /// <summary>构建主菜单的「店铺升级」确认弹窗（木纹板 + 文案 + 确认 / 取消），初始隐藏。</summary>
+        private static UpgradePanel BuildUpgradePanelObject(Transform parent)
+        {
+            var root = NewUiObject("UpgradePanel", parent);
+            Stretch(Rect(root));
+
+            var dim = NewUiObject("Dim", root.transform);
+            dim.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.72f);
+            Stretch(Rect(dim));
+
+            var window = NewUiObject("Window", root.transform);
+            var windowImage = window.AddComponent<Image>();
+            var boardSprite = LoadUiSprite("confirm_board");
+            windowImage.sprite = boardSprite;
+            windowImage.preserveAspect = false;
+            windowImage.color = boardSprite != null ? Color.white : PanelColor;
+            Place(Rect(window), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(800f, 478f));
+
+            var message = CreateLabel("MessageLabel", window.transform, string.Empty, 32f, TextAlignmentOptions.Center);
+            message.color = SettingsTextColor;
+            Place(Rect(message.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 66f), new Vector2(720f, 170f));
+
+            var confirmButton = CreateButton("ConfirmButton", window.transform, "确认升级", PrimaryColor, new Vector2(240f, 80f), 32f);
+            Place(Rect(confirmButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(-130f, -112f), new Vector2(240f, 80f));
+
+            var cancelButton = CreateButton("CancelButton", window.transform, "取消", NeutralColor, new Vector2(200f, 80f), 32f);
+            Place(Rect(cancelButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(140f, -112f), new Vector2(200f, 80f));
+
+            var panel = root.AddComponent<UpgradePanel>();
+            SetReference(panel, "messageLabel", message);
+            SetReference(panel, "confirmButton", confirmButton);
+            SetReference(panel, "cancelButton", cancelButton);
+
+            root.SetActive(false);
+            return panel;
         }
 
         private static SaveSlotView CreateSaveSlotRow(Transform parent, int index, float topY)

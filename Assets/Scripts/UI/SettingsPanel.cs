@@ -31,6 +31,9 @@ namespace WJ.UI
         private bool initialized;
         private bool opened;
 
+        /// <summary>面板关闭时触发（可用于恢复被暂停的计时）。</summary>
+        public event Action Closed;
+
         /// <summary>面板是否处于打开状态。</summary>
         public bool IsOpen => gameObject.activeSelf;
 
@@ -108,6 +111,11 @@ namespace WJ.UI
         public void Close()
         {
             gameObject.SetActive(false);
+
+            if (Closed != null)
+            {
+                Closed();
+            }
         }
 
         private void OnBgmSliderChanged(float value)

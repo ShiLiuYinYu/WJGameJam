@@ -1,11 +1,13 @@
 # AGENTS.md — WJ
 
 Unity 6 (URP 2D) 模拟经营游戏：卖水果拼盘，水果拼成的形状影响售价，含多关卡与存档读档。
-当前为**骨架阶段**：封面场景（游戏最外层入口：开始游戏 / 读取存档 / 游戏设置 / 退出游戏）+ 主菜单（枢纽：开始营业 / 进货 / 店铺升级占位 / 存档读档）+ 营业场景（拼果盘出餐）+ 商店场景（拖货进货）+ 结算场景（按任意键下一天）+ 通用设置面板（BGM / 音效音量）。
+当前为**骨架阶段**：封面场景（游戏最外层入口：开始游戏 / 读取存档 / 游戏设置 / 退出游戏）+ 主菜单（枢纽：开始营业 / 进货 / 店铺升级 / 存档读档）+ 营业场景（顾客点单 → 拼果盘出餐）+ 商店场景（拖货进货）+ 结算场景（按任意键下一天）+ 通用设置面板（BGM / 音效音量）。
 音频系统已接入：每场景独立 BGM（封面 Cover / 主菜单 MainMenu / 营业·商店 Gameplay / 结算 Settlement）+ 点击 / 放置水果 / 收钱 / 付钱音效（`WJ.Audio.AudioManager`，资源在 `Assets/Resources/Audio/`）。
-10 种水果，玩家金钱 / 天数 / 物品栏由 `WJ.Gameplay.PlayerProfile` 跨场景承载。
+10 种水果，各有**体积**（占果盘格数）与**解锁天**：第 1 天解锁苹果/草莓/樱桃/葡萄（初始各 2 个），其余逐日解锁、需商店进货。玩家金钱 / 天数 / 物品栏由 `WJ.Gameplay.PlayerProfile` 跨场景承载。
+顾客系统已接入：每日按天数 / 升级生成顾客队列（外观 roll + 1~2 种偏好水果），顾客立绘为 25 帧雪碧图、按 25s 耐心逐帧播放，出餐按满足比例计酬（全满足 1.5×、满足一半 1.0×、全不满足 0.5×）；判定在 `WJ.Gameplay.CustomerOrder`，不在 View。
+商店升级已接入（主菜单「店铺升级」，每天限一次、不可跳级）：L1 果盘 3×3→3×4（9→12 格）、L2 解锁全部顾客种类、L3 每日顾客数 +1。
 存档读档已接入：3 个槽位（槽 0 自动存档），JSON 落盘 `<persistentDataPath>/saves/`（`WJ.Data.SaveSystem`），存档读档面板 `WJ.UI.SaveLoadPanel`。
-UI 美术已接入：各场景全屏背景图（`Assets/Art/Sprites/background/`：cover / main_menu / game / shop / settlement）+ 水果贴图（`fruit/`）+ UI 图（`ui/`：按钮 / 篮子 / 格子 `slot_cell` / 设置面板纸板 `settings_paper` / 确认窗木板 `confirm_board` / 存档纸签 / 图标）。缺图时各构建函数会回退纯色块。
+UI 美术已接入：各场景全屏背景图（`Assets/Art/Sprites/background/`：cover / main_menu / game / shop / settlement）+ 水果贴图（`fruit/`）+ 顾客立绘（`customer/`：`small/middle/old/dark` × `boy/girl`）+ UI 图（`ui/`：按钮 / 篮子 / 格子 `slot_cell` / 设置面板纸板 `settings_paper` / 确认窗木板 `confirm_board` / 存档纸签 / 图标）。缺图时各构建函数会回退纯色块。
 
 ## 技术栈
 
@@ -42,6 +44,10 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 ## 常见坑
 
 - `SettingsPanel` 首次 `Open()`：必须**先**置 `opened = true` **再** `SetActive(true)`，否则会被随后触发的 `Awake` 立刻收起
+- `UpgradePanel`（店铺升级确认窗）与设置面板同款约定：场景中初始非激活，`Open()` 先置 `opened` 再激活
+- 顾客立绘数组顺序固定 `种类 × 2 + 性别` × 每张 25 帧（5×5 雪碧图）；`CustomerDefinition.PortraitIndex`、`WjSceneBuilder.CustomerPortraitKeys`、`CustomerView.FramesPerPortrait` 三处必须一致（立绘按耐心 25s/25 帧逐帧播放）
+- 顾客耐心 25s 在 `BusinessSession.Update` 递减，打开设置面板时置 `Paused` 暂停
+- 果盘按**体积之和**限容（默认 9 格，第 1 次升级后 12 格），**水果显示尺寸固定、不随体积缩放**；果盘旁常驻「果盘 已用/总容量 格」提示（只校验体积，不做格子形状拼合）
 - `FindObjectsByType` 默认不含非激活对象，要取到设置面板需 `FindObjectsInactive.Include`
 - MCP `execute_code` 默认 codedom 编译器（**仅 C# 6**），不能用 C# 7+ 语法
 - MCP 配置仅在 opencode 启动时加载；Unity 侧需 `Window > MCP for Unity` 启动 HTTP 服务（端口 8080）
