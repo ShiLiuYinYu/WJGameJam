@@ -5,7 +5,7 @@ Unity 6 (URP 2D) 模拟经营游戏：卖水果拼盘，水果拼成的形状影
 音频系统已接入：每场景独立 BGM（封面 Cover / 主菜单 MainMenu / 营业·商店 Gameplay / 结算 Settlement）+ 点击 / 放置水果 / 收钱 / 付钱音效（`WJ.Audio.AudioManager`，资源在 `Assets/Resources/Audio/`）。
 10 种水果，玩家金钱 / 天数 / 物品栏由 `WJ.Gameplay.PlayerProfile` 跨场景承载。
 存档读档已接入：3 个槽位（槽 0 自动存档），JSON 落盘 `<persistentDataPath>/saves/`（`WJ.Data.SaveSystem`），存档读档面板 `WJ.UI.SaveLoadPanel`。
-UI 美术已接入：各场景全屏背景图（`Assets/Art/Sprites/background/`：cover / main_menu / game / shop）+ 水果贴图（`fruit/`）+ UI 图（`ui/`：按钮 / 篮子 / 格子 `slot_cell` / 设置面板纸板 `settings_paper` / 确认窗木板 `confirm_board` / 存档纸签 / 图标）。缺图时各构建函数会回退纯色块。
+UI 美术已接入：各场景全屏背景图（`Assets/Art/Sprites/background/`：cover / main_menu / game / shop / settlement）+ 水果贴图（`fruit/`）+ UI 图（`ui/`：按钮 / 篮子 / 格子 `slot_cell` / 设置面板纸板 `settings_paper` / 确认窗木板 `confirm_board` / 存档纸签 / 图标）。缺图时各构建函数会回退纯色块。
 
 ## 技术栈
 
@@ -24,7 +24,7 @@ Unity 6000.0.74f1 · URP 17.0.4（2D）· uGUI + TextMeshPro · Input System 1.1
 
 - 依赖只能沿 `Core ← Data/Audio/Levels ← Gameplay ← UI` 自上而下，禁止反向引用与循环依赖
 - 场景名只引用 `WJ.Core.SceneNames` 常量；场景切换只走 `WJ.Core.SceneFlow`，UI 不直接调 `SceneManager`
-- **不要手改** `Assets/Scenes/*.unity` 和 `Assets/Prefabs/UI/*.prefab` 的 UI 结构 —— 它们由 `WJ/Setup/3. 生成场景与预制体` 覆盖重建，手改必丢。要改就改 `Assets/Scripts/Editor/WjSceneBuilder.cs` 再重新生成
+- `Assets/Scenes/*.unity` 与 `Assets/Prefabs/UI/*.prefab` 由 `WjSceneBuilder` **一次性脚手架**生成后即转为人工维护：`WJ/Setup/3. 生成场景与预制体` 只补齐缺失资产，已存在的一律跳过（可在 Unity 里直接调位置并提交 git）。只有 `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` 会覆盖重建、丢弃手改，别误点
 - 新增脚本先定归属：目录 = `.asmdef` = 命名空间 `WJ.<模块>`
 - 公开类型/公开成员必须有中文 XML 注释；注释统一中文
 - 文件 UTF-8（无 BOM）、行尾 CRLF、4 空格缩进

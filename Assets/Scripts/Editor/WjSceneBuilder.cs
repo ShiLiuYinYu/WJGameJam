@@ -13,8 +13,9 @@ using Object = UnityEngine.Object;
 namespace WJ.EditorTools
 {
     /// <summary>
-    /// 一键生成骨架资源：SettingsPanel 预制体 + Cover / MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
-    /// 该工具是可重复执行的「项目脚手架」，修改 UI 结构后重新执行即可覆盖重建。
+    /// 一次性脚手架：生成 SettingsPanel / SaveLoadPanel 预制体 + Cover / MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
+    /// <para>「3. 生成场景与预制体」只补齐缺失的资产，已存在的一律跳过，此后这些资产由人工在 Unity 中维护；</para>
+    /// <para>需要推倒重来时执行「4. 强制重建场景与预制体（覆盖手改）」，它会丢弃手工修改。</para>
     /// </summary>
     public static class WjSceneBuilder
     {
@@ -90,8 +91,39 @@ namespace WJ.EditorTools
 
         private static TMP_FontAsset fontAsset;
 
+        /// <summary>
+        /// 一次性脚手架：只生成**尚不存在**的预制体与场景，已存在的一律跳过。
+        /// 跳过即代表这些资产开始由人工在 Unity 里维护，重新执行本菜单不会覆盖。
+        /// 需要推倒重来时执行「4. 强制重建场景与预制体（覆盖手改）」。
+        /// </summary>
         [MenuItem(WjSetupMenus.MenuRoot + "/3. 生成场景与预制体")]
         public static void BuildScenesAndPrefabs()
+        {
+            BuildMissing(force: false);
+        }
+
+        /// <summary>
+        /// 强制覆盖重建全部预制体与场景：会丢弃在 Unity 里的手工修改，执行前弹确认窗。
+        /// </summary>
+        [MenuItem(WjSetupMenus.MenuRoot + "/4. 强制重建场景与预制体（覆盖手改）")]
+        public static void ForceRebuildScenesAndPrefabs()
+        {
+            bool confirmed = EditorUtility.DisplayDialog(
+                "强制重建场景与预制体",
+                "将覆盖重建 2 个 UI 预制体与 5 个场景，\n在这些资产上做过的手工修改会全部丢失。\n\n确定继续吗？",
+                "覆盖重建",
+                "取消");
+
+            if (!confirmed)
+            {
+                return;
+            }
+
+            BuildMissing(force: true);
+        }
+
+        /// <summary>按需生成骨架资源；<paramref name="force"/> 为真时无条件覆盖重建。</summary>
+        private static void BuildMissing(bool force)
         {
             fontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(WjSetupMenus.FontAssetPath);
             if (fontAsset == null)
@@ -104,55 +136,65 @@ namespace WJ.EditorTools
 
             EditorSceneManager.SaveOpenScenes();
 
-            // 1) 生成设置面板预制体
-            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            var panelRoot = BuildSettingsPanelObject();
-            var panelPrefab = PrefabUtility.SaveAsPrefabAsset(panelRoot, SettingsPanelPrefabPath);
-            Object.DestroyImmediate(panelRoot);
-
+            // 1) 设置面板预制体
+            var panelPrefab = ResolvePrefab(SettingsPanelPrefabPath, force, BuildSettingsPanelObject);
             if (panelPrefab == null)
             {
                 Debug.LogError("[WJ] 设置面板预制体生成失败，已中止。");
                 return;
             }
 
-            // 2) 生成存档读档面板预制体
-            var saveLoadRoot = BuildSaveLoadPanelObject();
-            var saveLoadPrefab = PrefabUtility.SaveAsPrefabAsset(saveLoadRoot, SaveLoadPanelPrefabPath);
-            Object.DestroyImmediate(saveLoadRoot);
-
+            // 2) 存档读档面板预制体
+            var saveLoadPrefab = ResolvePrefab(SaveLoadPanelPrefabPath, force, BuildSaveLoadPanelObject);
             if (saveLoadPrefab == null)
             {
                 Debug.LogError("[WJ] 存档读档面板预制体生成失败，已中止。");
                 return;
             }
 
-            // 3) 封面场景（游戏启动入口）
-            var coverScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildCoverScene(panelPrefab, saveLoadPrefab);
-            EditorSceneManager.SaveScene(coverScene, CoverScenePath);
+            // 3) 五个场景：已存在则跳过（改为人工维护）
+            int built = 0;
+            if (ForceScene(CoverScenePath, force))
+            {
+                var coverScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildCoverScene(panelPrefab, saveLoadPrefab);
+                EditorSceneManager.SaveScene(coverScene, CoverScenePath);
+                built++;
+            }
 
-            // 4) 主菜单场景
-            var mainMenuScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildMainMenuScene(panelPrefab, saveLoadPrefab);
-            EditorSceneManager.SaveScene(mainMenuScene, MainMenuScenePath);
+            if (ForceScene(MainMenuScenePath, force))
+            {
+                var mainMenuScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildMainMenuScene(panelPrefab, saveLoadPrefab);
+                EditorSceneManager.SaveScene(mainMenuScene, MainMenuScenePath);
+                built++;
+            }
 
-            // 5) 营业场景
-            var gameScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildGameScene(panelPrefab);
-            EditorSceneManager.SaveScene(gameScene, GameScenePath);
+            if (ForceScene(GameScenePath, force))
+            {
+                var gameScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildGameScene(panelPrefab);
+                EditorSceneManager.SaveScene(gameScene, GameScenePath);
+                built++;
+            }
 
-            // 6) 商店场景
-            var shopScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildShopScene();
-            EditorSceneManager.SaveScene(shopScene, ShopScenePath);
+            if (ForceScene(ShopScenePath, force))
+            {
+                var shopScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildShopScene();
+                EditorSceneManager.SaveScene(shopScene, ShopScenePath);
+                built++;
+            }
 
-            // 7) 结算场景
-            var settlementScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            BuildSettlementScene();
-            EditorSceneManager.SaveScene(settlementScene, SettlementScenePath);
+            if (ForceScene(SettlementScenePath, force))
+            {
+                var settlementScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildSettlementScene();
+                EditorSceneManager.SaveScene(settlementScene, SettlementScenePath);
+                built++;
+            }
 
-            // 8) Build Settings
+            // 4) Build Settings 始终按固定顺序重写（幂等，不涉及布局）
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene(CoverScenePath, true),
@@ -162,10 +204,54 @@ namespace WJ.EditorTools
                 new EditorBuildSettingsScene(SettlementScenePath, true),
             };
 
-            EditorSceneManager.OpenScene(CoverScenePath);
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[WJ] 场景与预制体生成完成。");
+
+            if (built == 0 && !force)
+            {
+                Debug.Log("[WJ] 场景与预制体均已存在，跳过生成（如需覆盖重建请执行「WJ/Setup/4. 强制重建场景与预制体（覆盖手改）」）。");
+                return;
+            }
+
+            EditorSceneManager.OpenScene(CoverScenePath);
+            Debug.Log("[WJ] 场景与预制体生成完成（本次重建场景数：" + built + "）。");
+        }
+
+        /// <summary>获取预制体：已存在且非强制重建时直接复用，否则重新生成。</summary>
+        private static GameObject ResolvePrefab(string path, bool force, System.Func<GameObject> factory)
+        {
+            if (!force)
+            {
+                var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (existing != null)
+                {
+                    Debug.Log("[WJ] 预制体已存在，跳过生成：" + path);
+                    return existing;
+                }
+            }
+
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var root = factory();
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>判断某场景是否需要（重新）生成：强制重建、或该场景资产尚不存在时返回真。</summary>
+        private static bool ForceScene(string path, bool force)
+        {
+            if (force)
+            {
+                return true;
+            }
+
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(path) != null)
+            {
+                Debug.Log("[WJ] 场景已存在，跳过生成：" + path);
+                return false;
+            }
+
+            return true;
         }
 
         // ---------------------------------------------------------------- 场景
@@ -185,16 +271,16 @@ namespace WJ.EditorTools
 
             // 按钮统一放在右侧「小镇果商」logo 下方
             var startButton = CreateButton("StartButton", canvas.transform, "开始游戏", PrimaryColor, new Vector2(420f, 104f), 40f);
-            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -120f), new Vector2(420f, 104f));
+            Place(Rect(startButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(300f, -120f), new Vector2(420f, 104f));
 
             var loadButton = CreateButton("LoadButton", canvas.transform, "读取存档", NeutralColor, new Vector2(420f, 104f), 40f);
-            Place(Rect(loadButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -234f), new Vector2(420f, 104f));
+            Place(Rect(loadButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(300f, -234f), new Vector2(420f, 104f));
 
             var settingsButton = CreateButton("SettingsButton", canvas.transform, "游戏设置", NeutralColor, new Vector2(420f, 104f), 40f);
-            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -348f), new Vector2(420f, 104f));
+            Place(Rect(settingsButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(300f, -348f), new Vector2(420f, 104f));
 
             var quitButton = CreateButton("QuitButton", canvas.transform, "退出游戏", NeutralColor, new Vector2(420f, 104f), 40f);
-            Place(Rect(quitButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(400f, -462f), new Vector2(420f, 104f));
+            Place(Rect(quitButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(300f, -462f), new Vector2(420f, 104f));
 
             var panelInstance = InstantiatePanel(panelPrefab, canvas.transform);
             var saveLoadInstance = InstantiatePanel(saveLoadPrefab, canvas.transform);
@@ -217,8 +303,7 @@ namespace WJ.EditorTools
 
             CreateBackground(canvas.transform, "main_menu", BackgroundColor);
 
-            var title = CreateLabel("TitleLabel", canvas.transform, "水果拼盘", 110f, TextAlignmentOptions.Center);
-            Place(Rect(title.gameObject), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -50f), new Vector2(1200f, 140f));
+            // 标题、人物立绘均已包含在主菜单背景图中，不再单独放置占位。
 
             // 额度显示（玩家持有金钱，落在背景「额度显示」木牌上）
             var money = CreateLabel("MoneyLabel", canvas.transform, "￥0", 44f, TextAlignmentOptions.Left);
@@ -346,7 +431,8 @@ namespace WJ.EditorTools
             Anchor(Rect(cartRoot), new Vector2(0.492f, 0.412f), new Vector2(0.994f, 0.860f));
             var cartView = BuildShopPanel(cartRoot, "购物车", -33f);
 
-            // 右下纸片：列竖式（目前金钱 - 所需金钱 = 余额；减号与横线由背景图提供）
+            // 右下纸片：列竖式（金钱 - 所需金钱 = 余额；减号与横线由背景图提供）
+            // 三个数字右对齐并共用同一条右边线（x = 0.9402）
             var moneyLabel = CreateLabel("MoneyValueLabel", canvas.transform, "￥0", 44f, TextAlignmentOptions.Right);
             moneyLabel.color = PaperTextColor;
             moneyLabel.fontStyle = FontStyles.Bold;
@@ -357,10 +443,10 @@ namespace WJ.EditorTools
             costLabel.fontStyle = FontStyles.Bold;
             Place(Rect(costLabel.gameObject), new Vector2(0.9402f, 0.2484f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(560f, 64f));
 
-            var balanceLabel = CreateLabel("BalanceValueLabel", canvas.transform, "￥0", 44f, TextAlignmentOptions.Left);
+            var balanceLabel = CreateLabel("BalanceValueLabel", canvas.transform, "￥0", 44f, TextAlignmentOptions.Right);
             balanceLabel.color = PaperTextColor;
             balanceLabel.fontStyle = FontStyles.Bold;
-            Place(Rect(balanceLabel.gameObject), new Vector2(0.652f, 0.1590f), new Vector2(0f, 0.5f), Vector2.zero, new Vector2(420f, 64f));
+            Place(Rect(balanceLabel.gameObject), new Vector2(0.9402f, 0.1590f), new Vector2(1f, 0.5f), Vector2.zero, new Vector2(560f, 64f));
 
             // 左侧深色面板底部：返回 / 确认结算 / 下一天
             var hintLabel = CreateLabel("HintLabel", stallRoot.transform, string.Empty, 24f, TextAlignmentOptions.Center);
@@ -418,28 +504,36 @@ namespace WJ.EditorTools
             var canvas = CreateCanvas("Canvas");
 
             var backdrop = NewUiObject("Backdrop", canvas.transform);
-            backdrop.AddComponent<Image>().color = BackgroundColor;
+            var backdropImage = backdrop.AddComponent<Image>();
+            backdropImage.sprite = LoadBackgroundSprite("settlement");
+            backdropImage.preserveAspect = false;
+            backdropImage.color = backdropImage.sprite != null ? Color.white : BackgroundColor;
+            backdropImage.raycastTarget = false;
             Stretch(Rect(backdrop));
 
+            // 结算背景为浅色木板，文字统一用深棕，保证可读（区别于其它场景的深底浅字）
             var title = CreateLabel("TitleLabel", canvas.transform, "第 1 天结算", 68f, TextAlignmentOptions.Center);
+            title.color = PaperTextColor;
             Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 220f), new Vector2(1000f, 100f));
 
             var incomeTitle = CreateLabel("IncomeTitleLabel", canvas.transform, "当日收入", 36f, TextAlignmentOptions.Right);
-            incomeTitle.color = MutedTextColor;
+            incomeTitle.color = PaperMutedColor;
             Place(Rect(incomeTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 80f), new Vector2(320f, 60f));
 
             var incomeValue = CreateLabel("IncomeValueLabel", canvas.transform, "￥0", 56f, TextAlignmentOptions.Left);
+            incomeValue.color = PaperTextColor;
             Place(Rect(incomeValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 80f), new Vector2(420f, 70f));
 
             var expenseTitle = CreateLabel("ExpenseTitleLabel", canvas.transform, "当日支出", 36f, TextAlignmentOptions.Right);
-            expenseTitle.color = MutedTextColor;
+            expenseTitle.color = PaperMutedColor;
             Place(Rect(expenseTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, -20f), new Vector2(320f, 60f));
 
             var expenseValue = CreateLabel("ExpenseValueLabel", canvas.transform, "￥0", 56f, TextAlignmentOptions.Left);
+            expenseValue.color = PaperTextColor;
             Place(Rect(expenseValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, -20f), new Vector2(420f, 70f));
 
             var hint = CreateLabel("HintLabel", canvas.transform, "按任意键进入下一天", 32f, TextAlignmentOptions.Center);
-            hint.color = MutedTextColor;
+            hint.color = PaperMutedColor;
             Place(Rect(hint.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -200f), new Vector2(1000f, 60f));
 
             var screen = canvas.gameObject.AddComponent<SettlementScreen>();

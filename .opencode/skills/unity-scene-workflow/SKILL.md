@@ -5,30 +5,45 @@ description: 修改或新增 WJ 项目的 Unity 场景与 UI（按钮、面板�
 
 # Unity 场景 / UI 改动与验证
 
-WJ 项目的场景与 UI 预制体是**代码生成**的，不是手工搭的。核心流程：**改构建代码 → 重新生成 → 用 MCP 验证**。
+WJ 项目的场景与 UI 预制体**已由 `WjSceneBuilder` 一次性脚手架生成完毕**，此后作为人工资产维护（可直接在 Unity 里摆位置并提交 git）。核心流程：**改场景/预制体（或改构建代码）→ 用 MCP 验证**。
 
 ---
 
 ## 铁律
 
-- 生成物（**手改必丢**）：
+- 人工维护资产（**别再跑脚手架覆盖**）：
   - `Assets/Scenes/Cover.unity`、`Assets/Scenes/MainMenu.unity`、`Assets/Scenes/Game.unity`、`Assets/Scenes/Shop.unity`、`Assets/Scenes/Settlement.unity`
   - `Assets/Prefabs/UI/SettingsPanel.prefab`、`Assets/Prefabs/UI/SaveLoadPanel.prefab`
-- 唯一事实来源：`Assets/Scripts/Editor/WjSceneBuilder.cs`（UI 结构 + 场景装配）
-- 运行时交互逻辑在 `Assets/Scripts/UI/*.cs`，与构建代码分开改
+- `WJ/Setup/3. 生成场景与预制体` 只补齐**缺失**资产，已存在的一律跳过 → 日常调布局不会丢
+- `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` 会覆盖重建并**丢弃全部手改**，仅在需要重搭骨架时用
+- `WjSceneBuilder.cs` 仍是**新增**场景/预制体的脚手架：要新建资产时在里面补构建代码
+- 运行时交互逻辑在 `Assets/Scripts/UI/*.cs`，与场景资产分开改
 
 ---
 
 ## 改 UI 的标准流程
 
-1. 改 `Assets/Scripts/Editor/WjSceneBuilder.cs`（结构/布局）和/或 `Assets/Scripts/UI/*.cs`（行为）
-2. `refresh_unity(compile="request", scope="all", wait_for_ready=true)`
-3. `read_console(types=["error","warning"], format="detailed")` → **必须 0 error**，有错先修再继续
-4. `execute_menu_item(menu_path="WJ/Setup/3. 生成场景与预制体")`
-5. `read_console` 确认出现 `[WJ] 场景与预制体生成完成。`
-6. 走下面的「验证」步骤
+**A. 只调布局/换图/挪位置（最常见）** —— 直接在 Unity 里手改：
 
-> 改了运行时脚本（`Scripts/*/`）但没动 UI 结构时，**不需要**重跑第 4 步。
+1. 打开对应场景，调整 Transform / RectTransform / 图片 / 文字
+2. 保存场景（`manage_scene(action="save")`）→ 直接进「验证」
+3. 运行时字段绑定没变，不需要改任何代码
+
+**B. 改运行时行为** —— 改 `Assets/Scripts/UI/*.cs`：
+
+1. `refresh_unity(compile="request", scope="all", wait_for_ready=true)`
+2. `read_console(types=["error","warning"], format="detailed")` → **必须 0 error**
+3. 进「验证」
+
+**C. 新增场景/预制体，或旧资产损坏需重搭** —— 改 `Assets/Scripts/Editor/WjSceneBuilder.cs`：
+
+1. 补/改构建代码（新增资产走「3」；重搭已有资产才走「4」）
+2. `refresh_unity(...)` + `read_console` 0 error
+3. `execute_menu_item(menu_path="WJ/Setup/3. 生成场景与预制体")`（强制重建选「4」）
+4. `read_console` 确认 `[WJ] 场景与预制体生成完成（本次重建场景数：N）。`
+5. 进「验证」
+
+> 手改场景后若又跑了菜单「3」，日志会打印 `场景已存在，跳过生成` —— 属预期，手改仍在。
 
 ---
 
@@ -38,9 +53,10 @@ WJ 项目的场景与 UI 预制体是**代码生成**的，不是手工搭的。
 |------|------|--------|
 | `WJ/Setup/1. 导入 TMP 基础资源` | 导入 TMP Settings / 默认字体 / 着色器 | 已存在则跳过 |
 | `WJ/Setup/2. 生成中文字体资源` | 由 `Art/Fonts/Deng.ttf` 生成动态 TMP 字体资源 | 已存在则跳过 |
-| `WJ/Setup/3. 生成场景与预制体` | 重建 SettingsPanel / SaveLoadPanel 预制体 + Cover/MainMenu/Game/Shop/Settlement 五个场景 + 写 Build Settings（Cover 为 index 0） | **覆盖重建** |
+| `WJ/Setup/3. 生成场景与预制体` | **只补齐缺失**：缺哪个预制体/场景就生成哪个，已存在的跳过；并重写 Build Settings（Cover 为 index 0） | **增量** |
+| `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` | 覆盖重建 2 个 UI 预制体 + 5 个场景（执行前弹确认窗） | **覆盖重建** |
 
-> 首次进入项目或字体/中文显示异常时，按 1 → 2 → 3 顺序执行一次。
+> 首次进入项目或字体/中文显示异常时，按 1 → 2 → 3 顺序执行一次。骨架已生成后，日常改布局**不需要**再跑 3/4。
 
 ---
 
@@ -98,7 +114,9 @@ manage_editor(action="stop")
 - **Play 循环要真的在跑**：若 Unity 编辑器失焦（或卡在 `playmode_transition`），游戏循环可能不推进，
   表现为 `Time.frameCount` 不增长、`Start` 不执行、`onClick` 的运行时监听器缺失。
   测试前先把 Unity 窗口切到前台，并用 `execute_code` 确认 `Time.frameCount` 持续增长，再断言行为。
-- **改完 UI 若布局没变**：确认第 4 步真的执行成功（看控制台是否打印完成日志），以及当前没有处于 Play 模式。
+- **手改后布局没变、或手改疑似丢了**：看控制台日志 —— 打印 `场景已存在，跳过生成` 说明手改还在（只是没生效，多半是没保存场景、或还停在 Play 模式）；只有误点了菜单「4. 强制重建」才会真的丢手改（可从 git 恢复）。
+- **`WJ/Setup/4. 强制重建…` 会弹模态确认窗阻塞编辑器**：不要用 `execute_menu_item` 触发「4」，
+  会让 Unity 卡住等人点按钮（MCP 侧表现为超时/无响应）。需要覆盖重建时由人工在 Unity 里执行。
 
 ---
 
