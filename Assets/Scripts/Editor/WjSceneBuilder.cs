@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace WJ.EditorTools
 {
     /// <summary>
-    /// 一次性脚手架：生成 SettingsPanel / SaveLoadPanel 预制体 + Cover / MainMenu / Game / Shop / Settlement 场景，并写入 Build Settings。
+    /// 一次性脚手架：生成 SettingsPanel / SaveLoadPanel 预制体 + Cover / MainMenu / Game / Shop / Settlement / Clear 场景，并写入 Build Settings。
     /// <para>「3. 生成场景与预制体」只补齐缺失的资产，已存在的一律跳过，此后这些资产由人工在 Unity 中维护；</para>
     /// <para>需要推倒重来时执行「4. 强制重建场景与预制体（覆盖手改）」，它会丢弃手工修改。</para>
     /// </summary>
@@ -26,6 +26,7 @@ namespace WJ.EditorTools
         private const string GameScenePath = "Assets/Scenes/Game.unity";
         private const string ShopScenePath = "Assets/Scenes/Shop.unity";
         private const string SettlementScenePath = "Assets/Scenes/Settlement.unity";
+        private const string ClearScenePath = "Assets/Scenes/Clear.unity";
 
         private static readonly Color BackgroundColor = new Color(0.12f, 0.16f, 0.19f, 1f);
         private static readonly Color PanelColor = new Color(0.19f, 0.24f, 0.28f, 0.98f);
@@ -110,7 +111,7 @@ namespace WJ.EditorTools
         {
             bool confirmed = EditorUtility.DisplayDialog(
                 "强制重建场景与预制体",
-                "将覆盖重建 2 个 UI 预制体与 5 个场景，\n在这些资产上做过的手工修改会全部丢失。\n\n确定继续吗？",
+                "将覆盖重建 2 个 UI 预制体与 6 个场景，\n在这些资产上做过的手工修改会全部丢失。\n\n确定继续吗？",
                 "覆盖重建",
                 "取消");
 
@@ -194,6 +195,14 @@ namespace WJ.EditorTools
                 built++;
             }
 
+            if (ForceScene(ClearScenePath, force))
+            {
+                var clearScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                BuildClearScene();
+                EditorSceneManager.SaveScene(clearScene, ClearScenePath);
+                built++;
+            }
+
             // 4) Build Settings 始终按固定顺序重写（幂等，不涉及布局）
             EditorBuildSettings.scenes = new[]
             {
@@ -202,6 +211,7 @@ namespace WJ.EditorTools
                 new EditorBuildSettingsScene(GameScenePath, true),
                 new EditorBuildSettingsScene(ShopScenePath, true),
                 new EditorBuildSettingsScene(SettlementScenePath, true),
+                new EditorBuildSettingsScene(ClearScenePath, true),
             };
 
             AssetDatabase.SaveAssets();
@@ -544,6 +554,73 @@ namespace WJ.EditorTools
             SetReference(screen, "incomeLabel", incomeValue);
             SetReference(screen, "expenseLabel", expenseValue);
             SetReference(screen, "hintLabel", hint);
+        }
+
+        /// <summary>
+        /// 构建通关场景：背景与结算场景一致（浅色木板），展示本轮游玩的三项统计
+        /// （持有最多的金钱 / 接待顾客数 / 卖出水果数），并提供返回封面按钮。
+        /// </summary>
+        private static void BuildClearScene()
+        {
+            CreateCamera();
+            CreateEventSystem();
+
+            var canvas = CreateCanvas("Canvas");
+
+            var backdrop = NewUiObject("Backdrop", canvas.transform);
+            var backdropImage = backdrop.AddComponent<Image>();
+            backdropImage.sprite = LoadBackgroundSprite("settlement");
+            backdropImage.preserveAspect = false;
+            backdropImage.color = backdropImage.sprite != null ? Color.white : BackgroundColor;
+            backdropImage.raycastTarget = false;
+            Stretch(Rect(backdrop));
+
+            // 通关背景沿用结算场景的浅色木板，文字统一用深棕。
+            var title = CreateLabel("TitleLabel", canvas.transform, "恭喜通关", 76f, TextAlignmentOptions.Center);
+            title.color = PaperTextColor;
+            Place(Rect(title.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 300f), new Vector2(1000f, 110f));
+
+            var subtitle = CreateLabel("SubtitleLabel", canvas.transform, "第 10 天达成，本次经营统计如下", 32f, TextAlignmentOptions.Center);
+            subtitle.color = PaperMutedColor;
+            Place(Rect(subtitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 208f), new Vector2(1000f, 56f));
+
+            var maxMoneyTitle = CreateLabel("MaxMoneyTitleLabel", canvas.transform, "持有最多的金钱", 36f, TextAlignmentOptions.Right);
+            maxMoneyTitle.color = PaperMutedColor;
+            Place(Rect(maxMoneyTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 110f), new Vector2(400f, 60f));
+
+            var maxMoneyValue = CreateLabel("MaxMoneyValueLabel", canvas.transform, "￥0", 56f, TextAlignmentOptions.Left);
+            maxMoneyValue.color = PaperTextColor;
+            Place(Rect(maxMoneyValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 110f), new Vector2(460f, 70f));
+
+            var servedTitle = CreateLabel("ServedTitleLabel", canvas.transform, "接待顾客", 36f, TextAlignmentOptions.Right);
+            servedTitle.color = PaperMutedColor;
+            Place(Rect(servedTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, 10f), new Vector2(400f, 60f));
+
+            var servedValue = CreateLabel("ServedValueLabel", canvas.transform, "0 位", 56f, TextAlignmentOptions.Left);
+            servedValue.color = PaperTextColor;
+            Place(Rect(servedValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, 10f), new Vector2(460f, 70f));
+
+            var soldTitle = CreateLabel("SoldTitleLabel", canvas.transform, "卖出水果", 36f, TextAlignmentOptions.Right);
+            soldTitle.color = PaperMutedColor;
+            Place(Rect(soldTitle.gameObject), new Vector2(0.5f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-40f, -90f), new Vector2(400f, 60f));
+
+            var soldValue = CreateLabel("SoldValueLabel", canvas.transform, "0 个", 56f, TextAlignmentOptions.Left);
+            soldValue.color = PaperTextColor;
+            Place(Rect(soldValue.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0f, 0.5f), new Vector2(40f, -90f), new Vector2(460f, 70f));
+
+            var hint = CreateLabel("HintLabel", canvas.transform, "自动存档位（存档位 1）已清除", 28f, TextAlignmentOptions.Center);
+            hint.color = PaperMutedColor;
+            Place(Rect(hint.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -170f), new Vector2(1000f, 50f));
+
+            var backButton = CreateButton("BackButton", canvas.transform, "返回封面", PrimaryColor, new Vector2(360f, 92f), 38f);
+            Place(Rect(backButton.gameObject), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -260f), new Vector2(360f, 92f));
+
+            var screen = canvas.gameObject.AddComponent<ClearScreen>();
+            SetReference(screen, "titleLabel", title);
+            SetReference(screen, "maxMoneyLabel", maxMoneyValue);
+            SetReference(screen, "servedCustomersLabel", servedValue);
+            SetReference(screen, "soldFruitsLabel", soldValue);
+            SetReference(screen, "backButton", backButton);
         }
 
         // ------------------------------------------------------- 物品栏 / 出餐台

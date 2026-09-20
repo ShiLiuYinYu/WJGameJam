@@ -20,5 +20,8 @@ namespace WJ.Core
 
         /// <summary>结算场景：展示当日收支，按任意键进入下一天。</summary>
         public const string Settlement = "Settlement";
+
+        /// <summary>通关场景：进入第 10 天时展示本轮游玩统计，并清除自动存档。</summary>
+        public const string Clear = "Clear";
     }
 }

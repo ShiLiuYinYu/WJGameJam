@@ -1,6 +1,6 @@
 ---
 name: unity-scene-workflow
-description: 修改或新增 WJ 项目的 Unity 场景与 UI（按钮、面板、预制体），以及用 unity-mcp 验证改动是否生效。当需要改 Cover/MainMenu/Game/Shop/Settlement 场景、调 UI 布局、加界面元素、重建场景预制体、检查编译错误、或进 Play 模式截图验证时使用。
+description: 修改或新增 WJ 项目的 Unity 场景与 UI（按钮、面板、预制体），以及用 unity-mcp 验证改动是否生效。当需要改 Cover/MainMenu/Game/Shop/Settlement/Clear 场景、调 UI 布局、加界面元素、重建场景预制体、检查编译错误、或进 Play 模式截图验证时使用。
 ---
 
 # Unity 场景 / UI 改动与验证
@@ -12,7 +12,7 @@ WJ 项目的场景与 UI 预制体**已由 `WjSceneBuilder` 一次性脚手架�
 ## 铁律
 
 - 人工维护资产（**别再跑脚手架覆盖**）：
-  - `Assets/Scenes/Cover.unity`、`Assets/Scenes/MainMenu.unity`、`Assets/Scenes/Game.unity`、`Assets/Scenes/Shop.unity`、`Assets/Scenes/Settlement.unity`
+  - `Assets/Scenes/Cover.unity`、`Assets/Scenes/MainMenu.unity`、`Assets/Scenes/Game.unity`、`Assets/Scenes/Shop.unity`、`Assets/Scenes/Settlement.unity`、`Assets/Scenes/Clear.unity`
   - `Assets/Prefabs/UI/SettingsPanel.prefab`、`Assets/Prefabs/UI/SaveLoadPanel.prefab`
 - `WJ/Setup/3. 生成场景与预制体` 只补齐**缺失**资产，已存在的一律跳过 → 日常调布局不会丢
 - `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` 会覆盖重建并**丢弃全部手改**，仅在需要重搭骨架时用
@@ -52,9 +52,9 @@ WJ 项目的场景与 UI 预制体**已由 `WjSceneBuilder` 一次性脚手架�
 | 菜单 | 作用 | 幂等性 |
 |------|------|--------|
 | `WJ/Setup/1. 导入 TMP 基础资源` | 导入 TMP Settings / 默认字体 / 着色器 | 已存在则跳过 |
-| `WJ/Setup/2. 生成中文字体资源` | 由 `Art/Fonts/Deng.ttf` 生成动态 TMP 字体资源 | 已存在则跳过 |
+| `WJ/Setup/2. 生成中文字体资源` | 由 `Art/Fonts/ZCOOLQingKeHuangYou-Regular.ttf` 生成动态 TMP 字体资源 | 已存在则跳过 |
 | `WJ/Setup/3. 生成场景与预制体` | **只补齐缺失**：缺哪个预制体/场景就生成哪个，已存在的跳过；并重写 Build Settings（Cover 为 index 0） | **增量** |
-| `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` | 覆盖重建 2 个 UI 预制体 + 5 个场景（执行前弹确认窗） | **覆盖重建** |
+| `WJ/Setup/4. 强制重建场景与预制体（覆盖手改）` | 覆盖重建 2 个 UI 预制体 + 6 个场景（执行前弹确认窗） | **覆盖重建** |
 
 > 首次进入项目或字体/中文显示异常时，按 1 → 2 → 3 顺序执行一次。骨架已生成后，日常改布局**不需要**再跑 3/4。
 
@@ -67,7 +67,7 @@ manage_editor(action="play")
 （等 3~5 秒，让 Play 模式稳定）
 ```
 
-**进入其它场景**（需要时）：`execute_code` 调 `WJ.Core.SceneFlow.GoToCover()` / `GoToMainMenu()` / `GoToGame()` / `GoToShop()` / `GoToSettlement()`
+**进入其它场景**（需要时）：`execute_code` 调 `WJ.Core.SceneFlow.GoToCover()` / `GoToMainMenu()` / `GoToGame()` / `GoToShop()` / `GoToSettlement()` / `GoToClear()`
 （`LoadScene` 在本帧末才完成，切完场景等 1~2 秒再截图/查询）
 
 **打开设置面板**（面板初始为非激活，直接找会找不到）：
@@ -108,7 +108,7 @@ manage_editor(action="stop")
 - **首次激活才跑 `Awake`**：面板的初始化逻辑放在 `EnsureInitialized()`，由 `Awake` 与 `Open` 共同触发，保证只执行一次。
 - **`FindObjectsByType` 默认不含非激活对象**，取面板必须加 `FindObjectsInactive.Include`。
 - **`execute_code` 默认 codedom 编译器 = C# 6**：不要用 `out var`、元组、模式匹配、`=>` 表达式体成员等 C# 7+ 语法。
-- **中文显示为方块**：TMP 基础资源（`Assets/TextMesh Pro/`）或 `Assets/Art/Fonts/Deng SDF.asset` 缺失。
+- **中文显示为方块**：TMP 基础资源（`Assets/TextMesh Pro/`）或 `Assets/Art/Fonts/ZCOOLQingKeHuangYou SDF.asset` 缺失。
   用 `WjSceneBuilder` 新建的文本会自动挂字体；手写 `AddComponent<TextMeshProUGUI>()` 需自己指定 `font`。
 - **进 Play 模式会跑 `AudioManager`**：缺 `Resources/Audio/BGM/Cover` 时只有一条 Warning，属预期，不是错误。
 - **Play 循环要真的在跑**：若 Unity 编辑器失焦（或卡在 `playmode_transition`），游戏循环可能不推进，

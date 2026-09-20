@@ -58,7 +58,16 @@ namespace WJ.UI
             if (AnyKeyPressed())
             {
                 PlayerProfile.AdvanceDay();
-                SceneFlow.GoToMainMenu();
+
+                // 推进到第 10 天即通关：进入通关场景（不再回主菜单）。
+                if (PlayerProfile.HasReachedClearDay)
+                {
+                    SceneFlow.GoToClear();
+                }
+                else
+                {
+                    SceneFlow.GoToMainMenu();
+                }
             }
         }
 

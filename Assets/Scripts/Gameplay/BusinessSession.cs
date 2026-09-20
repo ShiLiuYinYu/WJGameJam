@@ -142,6 +142,7 @@ namespace WJ.Gameplay
             bool satisfied = order.IsFullySatisfied(fruits);
             int revenue = Mathf.RoundToInt(basePrice * order.GetSatisfactionMultiplier(fruits));
             PlayerProfile.CreditIncome(revenue);
+            PlayerProfile.RecordCustomerServed(fruits.Count);
 
             var result = new CustomerServeResult(order, matched, order.Preferences.Count, satisfied, basePrice, revenue);
             lastCustomerTimedOut = false;

@@ -38,6 +38,12 @@ namespace WJ.Core
             SceneManager.LoadScene(SceneNames.Settlement);
         }
 
+        /// <summary>进入通关场景（进入第 10 天时展示游玩统计）。</summary>
+        public static void GoToClear()
+        {
+            SceneManager.LoadScene(SceneNames.Clear);
+        }
+
         /// <summary>退出游戏（编辑器内停止播放，打包后结束进程）。</summary>
         public static void QuitGame()
         {

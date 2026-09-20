@@ -27,6 +27,9 @@ namespace WJ.Gameplay
         /// <summary>基础每日顾客数。</summary>
         public const int BaseCustomersPerDay = 3;
 
+        /// <summary>通关天数：推进到第 10 天即通关。</summary>
+        public const int ClearDay = 10;
+
         /// <summary>每日顾客数随天数增长：每 N 天 +1。</summary>
         public const int CustomerGrowthDays = 2;
 
@@ -40,6 +43,9 @@ namespace WJ.Gameplay
         private static int shopLevel;
         private static int dayIncome;
         private static int dayExpense;
+        private static int maxMoney;
+        private static int customersServed;
+        private static int fruitsSold;
         private static FruitInventory inventory;
         private static readonly Dictionary<string, int> pendingDeliveries = new Dictionary<string, int>();
 
@@ -158,6 +164,46 @@ namespace WJ.Gameplay
             }
         }
 
+        /// <summary>本轮游玩中持有过的最大金钱数额。</summary>
+        public static int MaxMoney
+        {
+            get
+            {
+                EnsureInitialized();
+                return maxMoney;
+            }
+        }
+
+        /// <summary>本轮游玩中累计接待的顾客数。</summary>
+        public static int CustomersServed
+        {
+            get
+            {
+                EnsureInitialized();
+                return customersServed;
+            }
+        }
+
+        /// <summary>本轮游玩中累计卖出的水果数。</summary>
+        public static int FruitsSold
+        {
+            get
+            {
+                EnsureInitialized();
+                return fruitsSold;
+            }
+        }
+
+        /// <summary>当前是否已推进到通关天数（第 10 天）。</summary>
+        public static bool HasReachedClearDay
+        {
+            get
+            {
+                EnsureInitialized();
+                return currentDay >= ClearDay;
+            }
+        }
+
         /// <summary>在进入播放模式时重置为初始状态（第一天、无金钱、初始水果）。</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetOnSubsystemRegistration()
@@ -185,6 +231,9 @@ namespace WJ.Gameplay
             shopLevel = 0;
             dayIncome = 0;
             dayExpense = 0;
+            maxMoney = 0;
+            customersServed = 0;
+            fruitsSold = 0;
             inventory = new FruitInventory();
             pendingDeliveries.Clear();
         }
@@ -231,6 +280,32 @@ namespace WJ.Gameplay
 
             money += amount;
             dayIncome += amount;
+
+            if (money > maxMoney)
+            {
+                maxMoney = money;
+            }
+        }
+
+        /// <summary>
+        /// 记录一次成功接待：顾客数 +1、卖出水果数累加。
+        /// </summary>
+        /// <param name="fruitCount">本次出餐卖出的水果数量。</param>
+        public static void RecordCustomerServed(int fruitCount)
+        {
+            EnsureInitialized();
+
+            customersServed++;
+            if (fruitCount > 0)
+            {
+                fruitsSold += fruitCount;
+            }
+        }
+
+        /// <summary>清除自动存档位（槽位 0，即界面上的「存档位 1」）。通关时调用。</summary>
+        public static void ClearAutoSave()
+        {
+            SaveSystem.Delete(SaveSystem.AutoSlotIndex);
         }
 
         /// <summary>标记今天已营业（同一天不能再次营业）。</summary>
@@ -324,6 +399,9 @@ namespace WJ.Gameplay
                 shopLevel = shopLevel,
                 dayIncome = dayIncome,
                 dayExpense = dayExpense,
+                maxMoney = maxMoney,
+                customersServed = customersServed,
+                fruitsSold = fruitsSold,
             };
 
             var fruits = FruitCatalog.Fruits;
@@ -363,6 +441,9 @@ namespace WJ.Gameplay
             shopLevel = data.shopLevel < 0 ? 0 : (data.shopLevel > MaxShopLevel ? MaxShopLevel : data.shopLevel);
             dayIncome = data.dayIncome;
             dayExpense = data.dayExpense;
+            maxMoney = data.maxMoney > money ? data.maxMoney : money;
+            customersServed = data.customersServed;
+            fruitsSold = data.fruitsSold;
 
             var fruits = FruitCatalog.Fruits;
             for (int i = 0; i < fruits.Count; i++)

@@ -42,6 +42,15 @@ namespace WJ.Data
 
         /// <summary>待收货队列各水果数量。</summary>
         public List<FruitCount> pendingDeliveries = new List<FruitCount>();
+
+        /// <summary>本轮游玩中持有过的最大金钱数额。</summary>
+        public int maxMoney;
+
+        /// <summary>本轮游玩中累计接待的顾客数。</summary>
+        public int customersServed;
+
+        /// <summary>本轮游玩中累计卖出的水果数。</summary>
+        public int fruitsSold;
     }
 
     /// <summary>水果标识与数量的键值对，用于存档中的物品栏与待收货队列。</summary>
