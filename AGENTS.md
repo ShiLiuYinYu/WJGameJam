@@ -5,6 +5,7 @@ Unity 6 (URP 2D) 模拟经营游戏：卖水果拼盘，水果拼成的形状影
 音频系统已接入：每场景独立 BGM（封面 Cover / 主菜单 MainMenu / 营业·商店 Gameplay / 结算 Settlement）+ 点击 / 放置水果 / 收钱 / 付钱音效（`WJ.Audio.AudioManager`，资源在 `Assets/Resources/Audio/`）。
 10 种水果，玩家金钱 / 天数 / 物品栏由 `WJ.Gameplay.PlayerProfile` 跨场景承载。
 存档读档已接入：3 个槽位（槽 0 自动存档），JSON 落盘 `<persistentDataPath>/saves/`（`WJ.Data.SaveSystem`），存档读档面板 `WJ.UI.SaveLoadPanel`。
+UI 美术已接入：各场景全屏背景图（`Assets/Art/Sprites/background/`：cover / main_menu / game / shop）+ 水果贴图（`fruit/`）+ UI 图（`ui/`：按钮 / 篮子 / 格子 `slot_cell` / 设置面板纸板 `settings_paper` / 确认窗木板 `confirm_board` / 存档纸签 / 图标）。缺图时各构建函数会回退纯色块。
 
 ## 技术栈
 

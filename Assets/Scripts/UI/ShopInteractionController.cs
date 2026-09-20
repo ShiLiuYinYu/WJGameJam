@@ -121,15 +121,37 @@ namespace WJ.UI
         {
             if (dragIconImage != null && definition != null)
             {
-                dragIconImage.color = definition.Color;
+                Sprite sprite = ResolveIconSprite(definition);
+                dragIconImage.sprite = sprite;
+                dragIconImage.preserveAspect = sprite != null;
+                dragIconImage.color = sprite != null ? Color.white : definition.Color;
             }
 
             if (dragIconLabel != null && definition != null)
             {
-                dragIconLabel.text = definition.DisplayName;
+                // 有水果贴图时不再叠加名称，避免压住贴图。
+                dragIconLabel.text = ResolveIconSprite(definition) != null ? string.Empty : definition.DisplayName;
             }
 
             SetDragIconVisible(true);
+        }
+
+        /// <summary>取该水果在果摊 / 购物车格子上的图标精灵；都没有时返回 null（回退色块）。</summary>
+        private Sprite ResolveIconSprite(FruitDefinition definition)
+        {
+            Sprite sprite;
+
+            if (stallView != null && stallView.TryGetIconSprite(definition, out sprite))
+            {
+                return sprite;
+            }
+
+            if (cartView != null && cartView.TryGetIconSprite(definition, out sprite))
+            {
+                return sprite;
+            }
+
+            return null;
         }
 
         private void FollowMouse()

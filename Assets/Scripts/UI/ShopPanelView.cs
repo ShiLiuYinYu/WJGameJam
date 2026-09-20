@@ -66,6 +66,28 @@ namespace WJ.UI
             }
         }
 
+        /// <summary>取某个水果种类对应格子的图标精灵；没有精灵时返回 false。</summary>
+        public bool TryGetIconSprite(FruitDefinition definition, out Sprite sprite)
+        {
+            sprite = null;
+
+            if (definition == null)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].Definition == definition)
+                {
+                    sprite = slots[i].IconSprite;
+                    return sprite != null;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>屏幕点是否落在该区域内。</summary>
         public bool ContainsScreenPoint(Vector2 screenPoint)
         {

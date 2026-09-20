@@ -6,8 +6,8 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 商店中的单个水果格子：显示水果色块、名称与附带文本（价格或数量）。
-    /// 果摊与购物车共用该视图。
+    /// 商店中的单个水果格子：底图为 物品栏格子，图标为水果贴图（缺图时回退色块），
+    /// 附带文本显示进货单价或数量。果摊与购物车共用该视图。
     /// </summary>
     public class ShopSlotView : MonoBehaviour
     {
@@ -19,6 +19,12 @@ namespace WJ.UI
 
         /// <summary>该格子对应的水果种类，未绑定时为 null。</summary>
         public FruitDefinition Definition { get; private set; }
+
+        /// <summary>该格子图标使用的精灵图，未配置时为 null（此时回退为色块）。</summary>
+        public Sprite IconSprite
+        {
+            get { return icon != null ? icon.sprite : null; }
+        }
 
         private RectTransform SlotRect
         {
@@ -41,21 +47,31 @@ namespace WJ.UI
         {
             Definition = definition;
 
+            bool hasSprite = icon != null && icon.sprite != null;
+
+            // 有水果贴图时不再叠加名称文字，避免压住贴图。
             if (nameLabel != null)
             {
-                nameLabel.text = definition != null ? definition.DisplayName : string.Empty;
+                nameLabel.text = definition != null && !hasSprite ? definition.DisplayName : string.Empty;
             }
 
             if (icon != null && definition != null)
             {
-                Color color = definition.Color;
-                if (dim)
+                if (hasSprite)
                 {
-                    color *= 0.4f;
+                    icon.color = new Color(1f, 1f, 1f, dim ? 0.35f : 1f);
                 }
+                else
+                {
+                    Color color = definition.Color;
+                    if (dim)
+                    {
+                        color *= 0.4f;
+                    }
 
-                color.a = 1f;
-                icon.color = color;
+                    color.a = 1f;
+                    icon.color = color;
+                }
             }
 
             SetValue(value);

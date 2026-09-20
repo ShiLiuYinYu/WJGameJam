@@ -8,7 +8,7 @@ using WJ.Gameplay;
 namespace WJ.UI
 {
     /// <summary>
-    /// 商店界面控制器：管理购物车、金钱与所需金钱显示、确认结算与下一天。
+    /// 商店界面控制器：管理购物车、右下纸片的列竖式（目前金钱 - 所需金钱 = 余额）、确认结算与下一天。
     /// 确认结算时立即扣款（货款 + 运费），水果计入待收货队列，次日到货。
     /// </summary>
     public class ShopScreen : MonoBehaviour
@@ -17,9 +17,10 @@ namespace WJ.UI
         [SerializeField] private ShopPanelView stallView;
         [SerializeField] private ShopPanelView cartView;
 
-        [Header("信息显示")]
+        [Header("列竖式显示")]
         [SerializeField] private TextMeshProUGUI moneyLabel;
         [SerializeField] private TextMeshProUGUI costLabel;
+        [SerializeField] private TextMeshProUGUI balanceLabel;
         [SerializeField] private TextMeshProUGUI hintLabel;
 
         [Header("按钮")]
@@ -140,15 +141,23 @@ namespace WJ.UI
                 cartView.RefreshCart(cart);
             }
 
+            int money = PlayerProfile.Money;
+            int cost = cart.ItemCount > 0 ? cart.CalculateCost() + PlayerProfile.ShippingFee : 0;
+
+            // 列竖式：被减数（目前金钱）在上，减数（所需金钱）在下，横线下方为余额。
             if (moneyLabel != null)
             {
-                moneyLabel.text = "￥" + PlayerProfile.Money;
+                moneyLabel.text = "￥" + money;
             }
 
-            int cost = cart.ItemCount > 0 ? cart.CalculateCost() + PlayerProfile.ShippingFee : 0;
             if (costLabel != null)
             {
                 costLabel.text = "￥" + cost;
+            }
+
+            if (balanceLabel != null)
+            {
+                balanceLabel.text = "￥" + (money - cost);
             }
 
             if (checkoutButton != null)
